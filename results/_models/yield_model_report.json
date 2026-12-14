@@ -1,0 +1,26 @@
+{
+  "paths_checked": {
+    "bh_xgb_pretrained": true,
+    "bh_xlsx": true,
+    "suzuki_splits": true
+  },
+  "bh_training": {
+    "status": "ok",
+    "n_total": 3955,
+    "n_test": 1187,
+    "r2": 0.9534,
+    "mae": 3.91,
+    "note": "학습 70% / 검증 30% 무작위 분할. 검증 세트 성능.",
+    "model_path": "C:\\Users\\DS\\ai-organic1259\\final-project\\results\\_models\\bh-xgb-own.json"
+  },
+  "suzuki_training": {
+    "status": "ok",
+    "n_total": 5760,
+    "n_test": 1728,
+    "r2": 0.8433,
+    "mae": 7.63,
+    "note": "학습 70% / 검증 30% 무작위 분할. 검증 세트 성능.",
+    "condition_block_size": 9,
+    "model_path": "C:\\Users\\DS\\ai-organic1259\\final-project\\results\\_models\\suzuki-xgb-own.json"
+  }
+}

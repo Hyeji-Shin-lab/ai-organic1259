@@ -1,0 +1,317 @@
+{
+  "n": 12,
+  "records": [
+    {
+      "file": "mol_01.out",
+      "heat_of_formation_kcal": 19.52013,
+      "homo_ev": -8.61,
+      "lumo_ev": 0.062,
+      "gap_ev": 8.672,
+      "n_atoms_parsed": 16,
+      "normal_termination": true,
+      "smiles": "Cc1ccc(N)nc1",
+      "roles": [
+        "reactant"
+      ],
+      "reaction_class": "친핵성 방향족 치환(SNAr) — Buchwald–Hartwig 아민화와 경쟁",
+      "predicted_yield": 80.5,
+      "steps": [
+        "abemaciclib_r2_s2"
+      ],
+      "charge_range": {
+        "min": -0.6107,
+        "max": 0.3871
+      }
+    },
+    {
+      "file": "mol_02.out",
+      "heat_of_formation_kcal": -9.36583,
+      "homo_ev": -10.752,
+      "lumo_ev": -1.609,
+      "gap_ev": 9.143,
+      "n_atoms_parsed": 10,
+      "normal_termination": true,
+      "smiles": "Clc1ncc(F)c(Cl)n1",
+      "roles": [
+        "reactant"
+      ],
+      "reaction_class": "Suzuki–Miyaura 크로스 커플링",
+      "predicted_yield": 20.4,
+      "steps": [
+        "abemaciclib-literature_r1_s1"
+      ],
+      "reaction_site": {
+        "halogen": "Cl",
+        "carbon_atom_number": 2,
+        "carbon_symbol": "C",
+        "carbon_charge": 0.294943
+      },
+      "charge_range": {
+        "min": -0.3892,
+        "max": 0.2949
+      }
+    },
+    {
+      "file": "mol_03.out",
+      "heat_of_formation_kcal": 105.43764,
+      "homo_ev": -10.134,
+      "lumo_ev": -1.462,
+      "gap_ev": 8.672,
+      "n_atoms_parsed": 17,
+      "normal_termination": true,
+      "smiles": "Brc1ccccc1-c1nnn[nH]1",
+      "roles": [
+        "reactant"
+      ],
+      "reaction_class": "Suzuki–Miyaura 크로스 커플링",
+      "predicted_yield": 13.9,
+      "steps": [
+        "losartan_r1_s2"
+      ],
+      "reaction_site": {
+        "halogen": "Br",
+        "carbon_atom_number": 2,
+        "carbon_symbol": "C",
+        "carbon_charge": -0.015903
+      },
+      "charge_range": {
+        "min": -0.2692,
+        "max": 0.3513
+      }
+    },
+    {
+      "file": "mol_04.out",
+      "heat_of_formation_kcal": 32.38249,
+      "homo_ev": -8.57,
+      "lumo_ev": 0.092,
+      "gap_ev": 8.662,
+      "n_atoms_parsed": 36,
+      "normal_termination": true,
+      "smiles": "CCN1CCN(Cc2ccc(N)nc2)CC1",
+      "roles": [
+        "reactant"
+      ],
+      "reaction_class": "친핵성 방향족 치환(SNAr) — Buchwald–Hartwig 아민화와 경쟁",
+      "predicted_yield": 80.5,
+      "steps": [
+        "abemaciclib-literature_r1_s3"
+      ],
+      "charge_range": {
+        "min": -0.6153,
+        "max": 0.403
+      }
+    },
+    {
+      "file": "mol_05.out",
+      "heat_of_formation_kcal": -51.06233,
+      "homo_ev": -10.049,
+      "lumo_ev": -1.23,
+      "gap_ev": 8.819,
+      "n_atoms_parsed": 21,
+      "normal_termination": true,
+      "smiles": "OB(O)c1ccccc1-c1nnn[nH]1",
+      "roles": [
+        "reactant"
+      ],
+      "reaction_class": "Suzuki–Miyaura 크로스 커플링",
+      "predicted_yield": 14.2,
+      "steps": [
+        "losartan_r2_s2",
+        "losartan_r3_s2"
+      ],
+      "charge_range": {
+        "min": -0.5429,
+        "max": 0.4941
+      }
+    },
+    {
+      "file": "mol_06.out",
+      "heat_of_formation_kcal": 34.27641,
+      "homo_ev": -8.894,
+      "lumo_ev": -0.488,
+      "gap_ev": 8.406,
+      "n_atoms_parsed": 34,
+      "normal_termination": true,
+      "smiles": "CCN1CCN(Cc2ccc(Br)nc2)CC1",
+      "roles": [
+        "reactant"
+      ],
+      "reaction_class": "친핵성 방향족 치환(SNAr) — Buchwald–Hartwig 아민화와 경쟁",
+      "predicted_yield": 86.8,
+      "steps": [
+        "abemaciclib_r1_s6",
+        "abemaciclib_r3_s7"
+      ],
+      "reaction_site": {
+        "halogen": "Br",
+        "carbon_atom_number": 11,
+        "carbon_symbol": "C",
+        "carbon_charge": 0.136787
+      },
+      "charge_range": {
+        "min": -0.4451,
+        "max": 0.1964
+      }
+    },
+    {
+      "file": "mol_07.out",
+      "heat_of_formation_kcal": -17.96515,
+      "homo_ev": -9.2,
+      "lumo_ev": -0.621,
+      "gap_ev": 8.579,
+      "n_atoms_parsed": 38,
+      "normal_termination": true,
+      "smiles": "CCCCc1nc(Cl)c(CO)n1Cc1ccc(Br)cc1",
+      "roles": [
+        "reactant"
+      ],
+      "reaction_class": "Suzuki–Miyaura 크로스 커플링",
+      "predicted_yield": 14.2,
+      "steps": [
+        "losartan_r2_s2",
+        "losartan_r3_s2"
+      ],
+      "reaction_site": {
+        "halogen": "Cl",
+        "carbon_atom_number": 7,
+        "carbon_symbol": "C",
+        "carbon_charge": 0.039922
+      },
+      "charge_range": {
+        "min": -0.5444,
+        "max": 0.3222
+      }
+    },
+    {
+      "file": "mol_08.out",
+      "heat_of_formation_kcal": -171.85029,
+      "homo_ev": -9.215,
+      "lumo_ev": -0.583,
+      "gap_ev": 8.632,
+      "n_atoms_parsed": 42,
+      "normal_termination": true,
+      "smiles": "CCCCc1nc(Cl)c(CO)n1Cc1ccc(B(O)O)cc1",
+      "roles": [
+        "reactant"
+      ],
+      "reaction_class": "Suzuki–Miyaura 크로스 커플링",
+      "predicted_yield": 13.9,
+      "steps": [
+        "losartan_r1_s2"
+      ],
+      "reaction_site": {
+        "halogen": "Cl",
+        "carbon_atom_number": 7,
+        "carbon_symbol": "C",
+        "carbon_charge": 0.040913
+      },
+      "charge_range": {
+        "min": -0.5463,
+        "max": 0.4892
+      }
+    },
+    {
+      "file": "mol_09.out",
+      "heat_of_formation_kcal": -4.35223,
+      "homo_ev": -9.413,
+      "lumo_ev": -1.515,
+      "gap_ev": 7.898,
+      "n_atoms_parsed": 26,
+      "normal_termination": true,
+      "smiles": "Cc1nc2c(F)cc(-c3nc(Cl)ncc3F)cc2[nH]1",
+      "roles": [
+        "reactant"
+      ],
+      "reaction_class": "친핵성 방향족 치환(SNAr) — Buchwald–Hartwig 아민화와 경쟁",
+      "predicted_yield": 80.5,
+      "steps": [
+        "abemaciclib_r2_s2"
+      ],
+      "reaction_site": {
+        "halogen": "Cl",
+        "carbon_atom_number": 11,
+        "carbon_symbol": "C",
+        "carbon_charge": 0.288767
+      },
+      "charge_range": {
+        "min": -0.4515,
+        "max": 0.3252
+      }
+    },
+    {
+      "file": "mol_10.out",
+      "heat_of_formation_kcal": -20.10362,
+      "homo_ev": -8.987,
+      "lumo_ev": -0.967,
+      "gap_ev": 8.02,
+      "n_atoms_parsed": 37,
+      "normal_termination": true,
+      "smiles": "Cc1nc2c(F)cc(-c3nc(N)ncc3F)cc2n1C(C)C",
+      "roles": [
+        "reactant"
+      ],
+      "reaction_class": "친핵성 방향족 치환(SNAr) — Buchwald–Hartwig 아민화와 경쟁",
+      "predicted_yield": 86.8,
+      "steps": [
+        "abemaciclib_r1_s6",
+        "abemaciclib_r3_s7"
+      ],
+      "charge_range": {
+        "min": -0.5727,
+        "max": 0.5095
+      }
+    },
+    {
+      "file": "mol_11.out",
+      "heat_of_formation_kcal": -18.7544,
+      "homo_ev": -9.196,
+      "lumo_ev": -1.462,
+      "gap_ev": 7.734,
+      "n_atoms_parsed": 35,
+      "normal_termination": true,
+      "smiles": "Clc1ncc(F)c(-c2cc(F)c3nc(C)n(C(C)C)c3c2)n1",
+      "roles": [
+        "product",
+        "reactant"
+      ],
+      "reaction_class": "Suzuki–Miyaura 크로스 커플링",
+      "predicted_yield": 20.4,
+      "steps": [
+        "abemaciclib-literature_r1_s1",
+        "abemaciclib-literature_r1_s3"
+      ],
+      "reaction_site": {
+        "halogen": "Cl",
+        "carbon_atom_number": 2,
+        "carbon_symbol": "C",
+        "carbon_charge": 0.289091
+      },
+      "charge_range": {
+        "min": -0.4822,
+        "max": 0.3133
+      }
+    },
+    {
+      "file": "mol_12.out",
+      "heat_of_formation_kcal": -191.22825,
+      "homo_ev": -8.674,
+      "lumo_ev": -0.5,
+      "gap_ev": 8.174,
+      "n_atoms_parsed": 47,
+      "normal_termination": true,
+      "smiles": "CC1(C)OB(c2cc(F)c3nc(C)n(C(C)C)c3c2)OC1(C)C",
+      "roles": [
+        "reactant"
+      ],
+      "reaction_class": "Suzuki–Miyaura 크로스 커플링",
+      "predicted_yield": 20.4,
+      "steps": [
+        "abemaciclib-literature_r1_s1"
+      ],
+      "charge_range": {
+        "min": -0.486,
+        "max": 0.3734
+      }
+    }
+  ]
+}

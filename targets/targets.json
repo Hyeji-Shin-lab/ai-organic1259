@@ -1,0 +1,26 @@
+{
+  "description": "유기합성 기말 프로젝트 대상 물질. 난이도 3단 설계 — 메인 물질, 쉬운 대조군, 실패 사례 후보.",
+  "targets": [
+    {
+      "name": "abemaciclib",
+      "display_name_ko": "아베마시클립",
+      "smiles": "CCN1CCN(Cc2ccc(Nc3ncc(F)c(-c4cc(F)c5nc(C)n(C(C)C)c5c4)n3)nc2)CC1",
+      "role": "main",
+      "rationale": "CDK4/6 억제 유방암 표적치료제. 합성 경로에 Suzuki-Miyaura 커플링과 Buchwald-Hartwig 아민화가 모두 포함되어, 산출율 모델(rxn_yields)의 두 학습 도메인을 동시에 평가할 수 있는 드문 사례."
+    },
+    {
+      "name": "losartan",
+      "display_name_ko": "로사르탄",
+      "smiles": "CCCCc1nc(Cl)c(CO)n1Cc1ccc(-c2ccccc2-c2nnn[nH]2)cc1",
+      "role": "easy_control",
+      "rationale": "안지오텐신 II 수용체 차단 고혈압 치료제. 비페닐 골격을 Suzuki-Miyaura 커플링으로 형성하는 대표 사례이며 경로가 짧아, 모델이 잘 작동하는 조건에서의 성능 기준선으로 사용."
+    },
+    {
+      "name": "paclitaxel",
+      "display_name_ko": "파클리탁셀",
+      "smiles": "CC1=C2[C@@H](C(=O)[C@@]3([C@H](C[C@@H]4[C@]([C@H]3[C@@H]([C@@](C2(C)C)(C[C@@H]1OC(=O)[C@@H]([C@H](c1ccccc1)NC(=O)c1ccccc1)O)O)OC(=O)c1ccccc1)(CO4)OC(=O)C)O)C)OC(=O)C",
+      "role": "failure_case",
+      "rationale": "탁세인 골격 천연물 항암제. 다수의 입체중심과 가교 고리를 포함하여 USPTO 템플릿 기반 역합성으로는 해를 찾기 어려울 것으로 예상되며, 경로 탐색 모델의 한계를 드러내는 사례로 사용."
+    }
+  ]
+}

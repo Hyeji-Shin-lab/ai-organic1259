@@ -1,0 +1,127 @@
+
+A module that was compiled using NumPy 1.x cannot be run in
+NumPy 2.2.6 as it may crash. To support both 1.x and 2.x
+versions of NumPy, modules must be compiled with NumPy 2.0.
+Some module may need to rebuild instead e.g. with 'pybind11>=2.12'.
+
+If you are a user of the module, the easiest solution will be to
+downgrade to 'numpy<2' or try to upgrade the affected module.
+We expect that some modules will need time to support NumPy 2.
+
+Traceback (most recent call last):  File "C:\Users\DS\ai-organic1259\final-project\skill\scripts\refresh_yields.py", line 94, in <module>
+    main()
+  File "C:\Users\DS\ai-organic1259\final-project\skill\scripts\refresh_yields.py", line 85, in main
+    res = refresh(d)
+  File "C:\Users\DS\ai-organic1259\final-project\skill\scripts\refresh_yields.py", line 50, in refresh
+    new_routes.append(pipeline.analyze_route(route, dirpath, route_dir))
+  File "C:\Users\DS\ai-organic1259\final-project\skill\scripts\pipeline.py", line 68, in analyze_route
+    yld = adapters.predict_yield(rxn_smiles, rxn_class)
+  File "C:\Users\DS\ai-organic1259\final-project\skill\scripts\adapters.py", line 468, in predict_yield
+    res = yield_drfp.predict(rxn_smiles, domain=domain)
+  File "C:\Users\DS\ai-organic1259\final-project\skill\scripts\yield_drfp.py", line 341, in predict
+    return _predict_bh(rxn_smiles, paths, t0)
+  File "C:\Users\DS\ai-organic1259\final-project\skill\scripts\yield_drfp.py", line 353, in _predict_bh
+    model = _load(model_path)
+  File "C:\Users\DS\ai-organic1259\final-project\skill\scripts\yield_drfp.py", line 192, in _load
+    import xgboost as xgb
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\xgboost\__init__.py", line 6, in <module>
+    from . import tracker  # noqa
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\xgboost\tracker.py", line 9, in <module>
+    from .core import _LIB, _check_call, _deprecate_positional_args, make_jcargs
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\xgboost\core.py", line 41, in <module>
+    from ._data_utils import (
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\xgboost\_data_utils.py", line 37, in <module>
+    from .compat import import_cupy, import_pyarrow, lazy_isinstance
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\xgboost\compat.py", line 41, in <module>
+    from sklearn import __version__ as _sklearn_version
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\sklearn\__init__.py", line 70, in <module>
+    from sklearn.base import clone  # noqa: E402
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\sklearn\base.py", line 20, in <module>
+    from sklearn.utils._metadata_requests import _MetadataRequester, _routing_enabled
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\sklearn\utils\__init__.py", line 9, in <module>
+    from sklearn.utils._chunking import gen_batches, gen_even_slices
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\sklearn\utils\_chunking.py", line 11, in <module>
+    from sklearn.utils._param_validation import Interval, validate_params
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\sklearn\utils\_param_validation.py", line 17, in <module>
+    from sklearn.utils.validation import _is_arraylike_not_scalar
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\sklearn\utils\validation.py", line 24, in <module>
+    from sklearn.utils._array_api import (
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\sklearn\utils\_array_api.py", line 23, in <module>
+    from sklearn.utils.fixes import parse_version
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\sklearn\utils\fixes.py", line 19, in <module>
+    import pandas as pd
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\pandas\__init__.py", line 38, in <module>
+    from pandas.compat import (
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\pandas\compat\__init__.py", line 29, in <module>
+    from pandas.compat.pyarrow import (
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\pandas\compat\pyarrow.py", line 8, in <module>
+    import pyarrow as pa
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\pyarrow\__init__.py", line 65, in <module>
+    import pyarrow.lib as _lib
+AttributeError: _ARRAY_API not found
+
+A module that was compiled using NumPy 1.x cannot be run in
+NumPy 2.2.6 as it may crash. To support both 1.x and 2.x
+versions of NumPy, modules must be compiled with NumPy 2.0.
+Some module may need to rebuild instead e.g. with 'pybind11>=2.12'.
+
+If you are a user of the module, the easiest solution will be to
+downgrade to 'numpy<2' or try to upgrade the affected module.
+We expect that some modules will need time to support NumPy 2.
+
+Traceback (most recent call last):  File "C:\Users\DS\ai-organic1259\final-project\skill\scripts\refresh_yields.py", line 94, in <module>
+    main()
+  File "C:\Users\DS\ai-organic1259\final-project\skill\scripts\refresh_yields.py", line 85, in main
+    res = refresh(d)
+  File "C:\Users\DS\ai-organic1259\final-project\skill\scripts\refresh_yields.py", line 50, in refresh
+    new_routes.append(pipeline.analyze_route(route, dirpath, route_dir))
+  File "C:\Users\DS\ai-organic1259\final-project\skill\scripts\pipeline.py", line 68, in analyze_route
+    yld = adapters.predict_yield(rxn_smiles, rxn_class)
+  File "C:\Users\DS\ai-organic1259\final-project\skill\scripts\adapters.py", line 468, in predict_yield
+    res = yield_drfp.predict(rxn_smiles, domain=domain)
+  File "C:\Users\DS\ai-organic1259\final-project\skill\scripts\yield_drfp.py", line 341, in predict
+    return _predict_bh(rxn_smiles, paths, t0)
+  File "C:\Users\DS\ai-organic1259\final-project\skill\scripts\yield_drfp.py", line 353, in _predict_bh
+    model = _load(model_path)
+  File "C:\Users\DS\ai-organic1259\final-project\skill\scripts\yield_drfp.py", line 192, in _load
+    import xgboost as xgb
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\xgboost\__init__.py", line 6, in <module>
+    from . import tracker  # noqa
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\xgboost\tracker.py", line 9, in <module>
+    from .core import _LIB, _check_call, _deprecate_positional_args, make_jcargs
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\xgboost\core.py", line 41, in <module>
+    from ._data_utils import (
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\xgboost\_data_utils.py", line 37, in <module>
+    from .compat import import_cupy, import_pyarrow, lazy_isinstance
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\xgboost\compat.py", line 41, in <module>
+    from sklearn import __version__ as _sklearn_version
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\sklearn\__init__.py", line 70, in <module>
+    from sklearn.base import clone  # noqa: E402
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\sklearn\base.py", line 20, in <module>
+    from sklearn.utils._metadata_requests import _MetadataRequester, _routing_enabled
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\sklearn\utils\__init__.py", line 9, in <module>
+    from sklearn.utils._chunking import gen_batches, gen_even_slices
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\sklearn\utils\_chunking.py", line 11, in <module>
+    from sklearn.utils._param_validation import Interval, validate_params
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\sklearn\utils\_param_validation.py", line 17, in <module>
+    from sklearn.utils.validation import _is_arraylike_not_scalar
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\sklearn\utils\validation.py", line 24, in <module>
+    from sklearn.utils._array_api import (
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\sklearn\utils\_array_api.py", line 23, in <module>
+    from sklearn.utils.fixes import parse_version
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\sklearn\utils\fixes.py", line 19, in <module>
+    import pandas as pd
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\pandas\__init__.py", line 61, in <module>
+    from pandas.core.api import (
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\pandas\core\api.py", line 9, in <module>
+    from pandas.core.dtypes.dtypes import (
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\pandas\core\dtypes\dtypes.py", line 24, in <module>
+    from pandas._libs import (
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\pyarrow\__init__.py", line 65, in <module>
+    import pyarrow.lib as _lib
+AttributeError: _ARRAY_API not found
+  abemaciclib              경로 3개 · 단계 18개 · 산출율 예측 성공 3개
+  abemaciclib-literature   경로 1개 · 단계 3개 · 산출율 예측 성공 2개
+  losartan                 경로 3개 · 단계 6개 · 산출율 예측 성공 3개
+  paclitaxel               경로 3개 · 단계 15개 · 산출율 예측 성공 0개
+ALL_FINISHED 

@@ -1,0 +1,13 @@
+{
+  "suzuki_condition_block": [
+    "CC(=O)O",
+    "CC(=O)O",
+    "CCc1cccc(CC)c1",
+    "CN(C)C=O",
+    "O",
+    "[Cs+]",
+    "[F-]",
+    "[Pd]",
+    "c1ccc(P(c2ccccc2)c2ccccc2)cc1"
+  ]
+}

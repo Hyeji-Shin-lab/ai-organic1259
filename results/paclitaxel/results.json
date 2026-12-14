@@ -1,0 +1,2886 @@
+{
+  "meta": {
+    "generated_at": "2026-12-14T16:28:01",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "python": "3.11.9",
+    "device": "CPU (CUDA 비활성화)",
+    "environment": {
+      "rdkit": true,
+      "aizynthfinder": true,
+      "synthex": false,
+      "parrot": false,
+      "rxn_yields": false,
+      "drfp": true,
+      "simpletransformers": false,
+      "torch": false,
+      "xgboost": true,
+      "AIZYNTH_CONFIG": "",
+      "PARROT_CMD": "",
+      "RXN_YIELDS_MODEL_DIR": "",
+      "cuda_available": false,
+      "gpu_name": ""
+    },
+    "total_runtime_s": 54.46
+  },
+  "target": {
+    "name": "paclitaxel",
+    "properties": {
+      "smiles": "CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@H](O)[C@@H](NC(=O)c4ccccc4)c4ccccc4)C(C)=C1C3(C)C)[C@]1(OC(C)=O)CO[C@@H]1C[C@@H]2O",
+      "valid": true,
+      "formula": "C47H51NO14",
+      "mw": 853.92,
+      "logp": 3.74,
+      "tpsa": 221.29,
+      "hbd": 4,
+      "hba": 14,
+      "rotatable_bonds": 10,
+      "rings": 7,
+      "aromatic_rings": 3,
+      "stereocenters": 11,
+      "heavy_atoms": 62
+    },
+    "figure": "target.png"
+  },
+  "stages": {
+    "route": {
+      "stage": "route",
+      "backend": "aizynthfinder",
+      "status": "ok",
+      "data": {
+        "routes": [
+          {
+            "route_id": 1,
+            "n_steps": 5,
+            "steps": [
+              {
+                "depth": 4,
+                "product": "CC1=C2[C@H](O)C(=O)[C@@]3(C)[C@H]([C@H](O)[C@](O)(C[C@@H]1OC(=O)[C@H](OC(=O)c1ccccc1)[C@@H](NC(=O)c1ccccc1)c1ccccc1)C2(C)C)[C@]1(O)CO[C@@H]1C[C@@H]3O",
+                "reactants": [
+                  "O=C(O)c1ccccc1",
+                  "CC1=C2[C@H](O)C(=O)[C@@]3(C)[C@H]([C@H](O)[C@](O)(C[C@@H]1OC(=O)[C@H](O)[C@@H](NC(=O)c1ccccc1)c1ccccc1)C2(C)C)[C@]1(O)CO[C@@H]1C[C@@H]3O"
+                ],
+                "rxn_smiles": "O=C(O)c1ccccc1.CC1=C2[C@H](O)C(=O)[C@@]3(C)[C@H]([C@H](O)[C@](O)(C[C@@H]1OC(=O)[C@H](O)[C@@H](NC(=O)c1ccccc1)c1ccccc1)C2(C)C)[C@]1(O)CO[C@@H]1C[C@@H]3O>>CC1=C2[C@H](O)C(=O)[C@@]3(C)[C@H]([C@H](O)[C@](O)(C[C@@H]1OC(=O)[C@H](OC(=O)c1ccccc1)[C@@H](NC(=O)c1ccccc1)c1ccccc1)C2(C)C)[C@]1(O)CO[C@@H]1C[C@@H]3O",
+                "metadata": {
+                  "template_hash": "bf6bd9047791f3252d0082f87523bda9bf230f930fe417ac7de9fa8c502cbf89",
+                  "classification": "0.0 Unrecognized",
+                  "library_occurence": 6214,
+                  "policy_probability": 0.004000000189989805,
+                  "policy_probability_rank": 7,
+                  "policy_name": "uspto",
+                  "template_code": 31869,
+                  "template": "[C:4]-[O;H0;D2;+0:5]-[C;H0;D3;+0:1](=[O;D1;H0:2])-[c:3]>>O-[C;H0;D3;+0:1](=[O;D1;H0:2])-[c:3].[C:4]-[OH;D1;+0:5]",
+                  "mapped_reaction_smiles": "[OH:4][C@@H:5]1[C:6](=[O:7])[C@@:8]2([CH3:9])[C@H:10]([C@H:11]([OH:12])[C@:21]3([OH:22])[CH2:23][C@H:24]([O:25][C:26](=[O:27])[C@H:28]([O:29][C:63](=[O:64])[c:65]4[cH:66][cH:67][cH:68][cH:69][cH:70]4)[C@@H:30]([NH:31][C:32](=[O:33])[c:34]4[cH:35][cH:36][cH:37][cH:38][cH:39]4)[c:40]4[cH:41][cH:42][cH:43][cH:44][cH:45]4)[C:46]([CH3:47])=[C:48]1[C:49]3([CH3:50])[CH3:51])[C@:52]1([OH:53])[CH2:57][O:58][C@@H:59]1[CH2:60][C@@H:61]2[OH:62]>>[C:63](=[O:64])([c:65]1[cH:66][cH:67][cH:68][cH:69][cH:70]1)[OH:71].[OH:4][C@@H:5]1[C:6](=[O:7])[C@@:8]2([CH3:9])[C@H:10]([C@H:11]([OH:12])[C@:21]3([OH:22])[CH2:23][C@H:24]([O:25][C:26](=[O:27])[C@H:28]([OH:29])[C@@H:30]([NH:31][C:32](=[O:33])[c:34]4[cH:35][cH:36][cH:37][cH:38][cH:39]4)[c:40]4[cH:41][cH:42][cH:43][cH:44][cH:45]4)[C:46]([CH3:47])=[C:48]1[C:49]3([CH3:50])[CH3:51])[C@:52]1([OH:53])[CH2:57][O:58][C@@H:59]1[CH2:60][C@@H:61]2[OH:62]"
+                },
+                "step_no": 1
+              },
+              {
+                "depth": 3,
+                "product": "CC1=C2[C@H](O)C(=O)[C@@]3(C)[C@H]([C@H](OC(=O)c4ccccc4)[C@](O)(C[C@@H]1OC(=O)[C@H](OC(=O)c1ccccc1)[C@@H](NC(=O)c1ccccc1)c1ccccc1)C2(C)C)[C@]1(O)CO[C@@H]1C[C@@H]3O",
+                "reactants": [
+                  "O=C(O)c1ccccc1",
+                  "CC1=C2[C@H](O)C(=O)[C@@]3(C)[C@H]([C@H](O)[C@](O)(C[C@@H]1OC(=O)[C@H](OC(=O)c1ccccc1)[C@@H](NC(=O)c1ccccc1)c1ccccc1)C2(C)C)[C@]1(O)CO[C@@H]1C[C@@H]3O"
+                ],
+                "rxn_smiles": "O=C(O)c1ccccc1.CC1=C2[C@H](O)C(=O)[C@@]3(C)[C@H]([C@H](O)[C@](O)(C[C@@H]1OC(=O)[C@H](OC(=O)c1ccccc1)[C@@H](NC(=O)c1ccccc1)c1ccccc1)C2(C)C)[C@]1(O)CO[C@@H]1C[C@@H]3O>>CC1=C2[C@H](O)C(=O)[C@@]3(C)[C@H]([C@H](OC(=O)c4ccccc4)[C@](O)(C[C@@H]1OC(=O)[C@H](OC(=O)c1ccccc1)[C@@H](NC(=O)c1ccccc1)c1ccccc1)C2(C)C)[C@]1(O)CO[C@@H]1C[C@@H]3O",
+                "metadata": {
+                  "template_hash": "bf6bd9047791f3252d0082f87523bda9bf230f930fe417ac7de9fa8c502cbf89",
+                  "classification": "0.0 Unrecognized",
+                  "library_occurence": 6214,
+                  "policy_probability": 0.004600000102072954,
+                  "policy_probability_rank": 3,
+                  "policy_name": "uspto",
+                  "template_code": 31869,
+                  "template": "[C:4]-[O;H0;D2;+0:5]-[C;H0;D3;+0:1](=[O;D1;H0:2])-[c:3]>>O-[C;H0;D3;+0:1](=[O;D1;H0:2])-[c:3].[C:4]-[OH;D1;+0:5]",
+                  "mapped_reaction_smiles": "[OH:4][C@@H:5]1[C:6](=[O:7])[C@@:8]2([CH3:9])[C@H:10]([C@H:11]([O:12][C:13](=[O:14])[c:15]3[cH:16][cH:17][cH:18][cH:19][cH:20]3)[C@:21]3([OH:22])[CH2:23][C@H:24]([O:25][C:26](=[O:27])[C@H:28]([O:29][C:63](=[O:64])[c:65]4[cH:66][cH:67][cH:68][cH:69][cH:70]4)[C@@H:30]([NH:31][C:32](=[O:33])[c:34]4[cH:35][cH:36][cH:37][cH:38][cH:39]4)[c:40]4[cH:41][cH:42][cH:43][cH:44][cH:45]4)[C:46]([CH3:47])=[C:48]1[C:49]3([CH3:50])[CH3:51])[C@:52]1([OH:53])[CH2:57][O:58][C@@H:59]1[CH2:60][C@@H:61]2[OH:62]>>[C:13](=[O:14])([c:15]1[cH:16][cH:17][cH:18][cH:19][cH:20]1)[OH:54].[OH:4][C@@H:5]1[C:6](=[O:7])[C@@:8]2([CH3:9])[C@H:10]([C@H:11]([OH:12])[C@:21]3([OH:22])[CH2:23][C@H:24]([O:25][C:26](=[O:27])[C@H:28]([O:29][C:63](=[O:64])[c:65]4[cH:66][cH:67][cH:68][cH:69][cH:70]4)[C@@H:30]([NH:31][C:32](=[O:33])[c:34]4[cH:35][cH:36][cH:37][cH:38][cH:39]4)[c:40]4[cH:41][cH:42][cH:43][cH:44][cH:45]4)[C:46]([CH3:47])=[C:48]1[C:49]3([CH3:50])[CH3:51])[C@:52]1([OH:53])[CH2:57][O:58][C@@H:59]1[CH2:60][C@@H:61]2[OH:62]"
+                },
+                "step_no": 2
+              },
+              {
+                "depth": 2,
+                "product": "CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@H](OC(=O)c4ccccc4)[C@@H](NC(=O)c4ccccc4)c4ccccc4)C(C)=C1C3(C)C)[C@]1(O)CO[C@@H]1C[C@@H]2O",
+                "reactants": [
+                  "CC(=O)OC(C)=O",
+                  "CC1=C2[C@H](O)C(=O)[C@@]3(C)[C@H]([C@H](OC(=O)c4ccccc4)[C@](O)(C[C@@H]1OC(=O)[C@H](OC(=O)c1ccccc1)[C@@H](NC(=O)c1ccccc1)c1ccccc1)C2(C)C)[C@]1(O)CO[C@@H]1C[C@@H]3O"
+                ],
+                "rxn_smiles": "CC(=O)OC(C)=O.CC1=C2[C@H](O)C(=O)[C@@]3(C)[C@H]([C@H](OC(=O)c4ccccc4)[C@](O)(C[C@@H]1OC(=O)[C@H](OC(=O)c1ccccc1)[C@@H](NC(=O)c1ccccc1)c1ccccc1)C2(C)C)[C@]1(O)CO[C@@H]1C[C@@H]3O>>CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@H](OC(=O)c4ccccc4)[C@@H](NC(=O)c4ccccc4)c4ccccc4)C(C)=C1C3(C)C)[C@]1(O)CO[C@@H]1C[C@@H]2O",
+                "metadata": {
+                  "template_hash": "f388b9ae68760cceebac1ffb451da0d99ece81faca55723aee198c8da8b813f3",
+                  "classification": "0.0 Unrecognized",
+                  "library_occurence": 2220,
+                  "policy_probability": 0.07540000230073929,
+                  "policy_probability_rank": 1,
+                  "policy_name": "uspto",
+                  "template_code": 40432,
+                  "template": "[C:4]-[O;H0;D2;+0:5]-[C;H0;D3;+0:1](-[C;D1;H3:2])=[O;D1;H0:3]>>C-C(=O)-O-[C;H0;D3;+0:1](-[C;D1;H3:2])=[O;D1;H0:3].[C:4]-[OH;D1;+0:5]",
+                  "mapped_reaction_smiles": "[CH3:1][C:2](=[O:3])[O:4][C@@H:5]1[C:6](=[O:7])[C@@:8]2([CH3:9])[C@H:10]([C@H:11]([O:12][C:13](=[O:14])[c:15]3[cH:16][cH:17][cH:18][cH:19][cH:20]3)[C@:21]3([OH:22])[CH2:23][C@H:24]([O:25][C:26](=[O:27])[C@H:28]([O:29][C:63](=[O:64])[c:65]4[cH:66][cH:67][cH:68][cH:69][cH:70]4)[C@@H:30]([NH:31][C:32](=[O:33])[c:34]4[cH:35][cH:36][cH:37][cH:38][cH:39]4)[c:40]4[cH:41][cH:42][cH:43][cH:44][cH:45]4)[C:46]([CH3:47])=[C:48]1[C:49]3([CH3:50])[CH3:51])[C@:52]1([OH:53])[CH2:57][O:58][C@@H:59]1[CH2:60][C@@H:61]2[OH:62]>>[CH3:1][C:2](=[O:3])[O:54][C:55]([CH3:56])=[O:71].[OH:4][C@@H:5]1[C:6](=[O:7])[C@@:8]2([CH3:9])[C@H:10]([C@H:11]([O:12][C:13](=[O:14])[c:15]3[cH:16][cH:17][cH:18][cH:19][cH:20]3)[C@:21]3([OH:22])[CH2:23][C@H:24]([O:25][C:26](=[O:27])[C@H:28]([O:29][C:63](=[O:64])[c:65]4[cH:66][cH:67][cH:68][cH:69][cH:70]4)[C@@H:30]([NH:31][C:32](=[O:33])[c:34]4[cH:35][cH:36][cH:37][cH:38][cH:39]4)[c:40]4[cH:41][cH:42][cH:43][cH:44][cH:45]4)[C:46]([CH3:47])=[C:48]1[C:49]3([CH3:50])[CH3:51])[C@:52]1([OH:53])[CH2:57][O:58][C@@H:59]1[CH2:60][C@@H:61]2[OH:62]"
+                },
+                "step_no": 3
+              },
+              {
+                "depth": 1,
+                "product": "CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@H](O)[C@@H](NC(=O)c4ccccc4)c4ccccc4)C(C)=C1C3(C)C)[C@]1(O)CO[C@@H]1C[C@@H]2O",
+                "reactants": [
+                  "CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@H](OC(=O)c4ccccc4)[C@@H](NC(=O)c4ccccc4)c4ccccc4)C(C)=C1C3(C)C)[C@]1(O)CO[C@@H]1C[C@@H]2O"
+                ],
+                "rxn_smiles": "CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@H](OC(=O)c4ccccc4)[C@@H](NC(=O)c4ccccc4)c4ccccc4)C(C)=C1C3(C)C)[C@]1(O)CO[C@@H]1C[C@@H]2O>>CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@H](O)[C@@H](NC(=O)c4ccccc4)c4ccccc4)C(C)=C1C3(C)C)[C@]1(O)CO[C@@H]1C[C@@H]2O",
+                "metadata": {
+                  "template_hash": "bee8e77cdbf744e7fc960d5d79ff52c1e2359682550c2b28069abbad6957e5bd",
+                  "classification": "0.0 Unrecognized",
+                  "library_occurence": 271,
+                  "policy_probability": 0.049300000071525574,
+                  "policy_probability_rank": 2,
+                  "policy_name": "uspto",
+                  "template_code": 31778,
+                  "template": "[C:3]-[C:2](-[C:4])-[OH;D1;+0:1]>>O=C(-[O;H0;D2;+0:1]-[C:2](-[C:3])-[C:4])-c1:c:c:c:c:c:1",
+                  "mapped_reaction_smiles": "[CH3:1][C:2](=[O:3])[O:4][C@@H:5]1[C:6](=[O:7])[C@@:8]2([CH3:9])[C@H:10]([C@H:11]([O:12][C:13](=[O:14])[c:15]3[cH:16][cH:17][cH:18][cH:19][cH:20]3)[C@:21]3([OH:22])[CH2:23][C@H:24]([O:25][C:26](=[O:27])[C@H:28]([OH:29])[C@@H:30]([NH:31][C:32](=[O:33])[c:34]4[cH:35][cH:36][cH:37][cH:38][cH:39]4)[c:40]4[cH:41][cH:42][cH:43][cH:44][cH:45]4)[C:46]([CH3:47])=[C:48]1[C:49]3([CH3:50])[CH3:51])[C@:52]1([OH:53])[CH2:57][O:58][C@@H:59]1[CH2:60][C@@H:61]2[OH:62]>>[CH3:1][C:2](=[O:3])[O:4][C@@H:5]1[C:6](=[O:7])[C@@:8]2([CH3:9])[C@H:10]([C@H:11]([O:12][C:13](=[O:14])[c:15]3[cH:16][cH:17][cH:18][cH:19][cH:20]3)[C@:21]3([OH:22])[CH2:23][C@H:24]([O:25][C:26](=[O:27])[C@H:28]([O:29][C:63](=[O:64])[c:65]4[cH:66][cH:67][cH:68][cH:69][cH:70]4)[C@@H:30]([NH:31][C:32](=[O:33])[c:34]4[cH:35][cH:36][cH:37][cH:38][cH:39]4)[c:40]4[cH:41][cH:42][cH:43][cH:44][cH:45]4)[C:46]([CH3:47])=[C:48]1[C:49]3([CH3:50])[CH3:51])[C@:52]1([OH:53])[CH2:57][O:58][C@@H:59]1[CH2:60][C@@H:61]2[OH:62]"
+                },
+                "step_no": 4
+              },
+              {
+                "depth": 0,
+                "product": "CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@H](O)[C@@H](NC(=O)c4ccccc4)c4ccccc4)C(C)=C1C3(C)C)[C@]1(OC(C)=O)CO[C@@H]1C[C@@H]2O",
+                "reactants": [
+                  "CC(=O)OC(C)=O",
+                  "CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@H](O)[C@@H](NC(=O)c4ccccc4)c4ccccc4)C(C)=C1C3(C)C)[C@]1(O)CO[C@@H]1C[C@@H]2O"
+                ],
+                "rxn_smiles": "CC(=O)OC(C)=O.CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@H](O)[C@@H](NC(=O)c4ccccc4)c4ccccc4)C(C)=C1C3(C)C)[C@]1(O)CO[C@@H]1C[C@@H]2O>>CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@H](O)[C@@H](NC(=O)c4ccccc4)c4ccccc4)C(C)=C1C3(C)C)[C@]1(OC(C)=O)CO[C@@H]1C[C@@H]2O",
+                "metadata": {
+                  "template_hash": "f388b9ae68760cceebac1ffb451da0d99ece81faca55723aee198c8da8b813f3",
+                  "classification": "0.0 Unrecognized",
+                  "library_occurence": 2220,
+                  "policy_probability": 0.03319999948143959,
+                  "policy_probability_rank": 2,
+                  "policy_name": "uspto",
+                  "template_code": 40432,
+                  "template": "[C:4]-[O;H0;D2;+0:5]-[C;H0;D3;+0:1](-[C;D1;H3:2])=[O;D1;H0:3]>>C-C(=O)-O-[C;H0;D3;+0:1](-[C;D1;H3:2])=[O;D1;H0:3].[C:4]-[OH;D1;+0:5]",
+                  "mapped_reaction_smiles": "[CH3:1][C:2](=[O:3])[O:4][C@@H:5]1[C:6](=[O:7])[C@@:8]2([CH3:9])[C@H:10]([C@H:11]([O:12][C:13](=[O:14])[c:15]3[cH:16][cH:17][cH:18][cH:19][cH:20]3)[C@:21]3([OH:22])[CH2:23][C@H:24]([O:25][C:26](=[O:27])[C@H:28]([OH:29])[C@@H:30]([NH:31][C:32](=[O:33])[c:34]4[cH:35][cH:36][cH:37][cH:38][cH:39]4)[c:40]4[cH:41][cH:42][cH:43][cH:44][cH:45]4)[C:46]([CH3:47])=[C:48]1[C:49]3([CH3:50])[CH3:51])[C@:52]1([O:53][C:54]([CH3:55])=[O:56])[CH2:57][O:58][C@@H:59]1[CH2:60][C@@H:61]2[OH:62]>>[C:54]([CH3:55])(=[O:56])[O:63][C:64]([CH3:65])=[O:66].[CH3:1][C:2](=[O:3])[O:4][C@@H:5]1[C:6](=[O:7])[C@@:8]2([CH3:9])[C@H:10]([C@H:11]([O:12][C:13](=[O:14])[c:15]3[cH:16][cH:17][cH:18][cH:19][cH:20]3)[C@:21]3([OH:22])[CH2:23][C@H:24]([O:25][C:26](=[O:27])[C@H:28]([OH:29])[C@@H:30]([NH:31][C:32](=[O:33])[c:34]4[cH:35][cH:36][cH:37][cH:38][cH:39]4)[c:40]4[cH:41][cH:42][cH:43][cH:44][cH:45]4)[C:46]([CH3:47])=[C:48]1[C:49]3([CH3:50])[CH3:51])[C@:52]1([OH:53])[CH2:57][O:58][C@@H:59]1[CH2:60][C@@H:61]2[OH:62]"
+                },
+                "step_no": 5
+              }
+            ],
+            "starting_materials": [
+              "CC(=O)OC(C)=O",
+              "CC(=O)OC(C)=O",
+              "O=C(O)c1ccccc1",
+              "O=C(O)c1ccccc1",
+              "CC1=C2[C@H](O)C(=O)[C@@]3(C)[C@H]([C@H](O)[C@](O)(C[C@@H]1OC(=O)[C@H](O)[C@@H](NC(=O)c1ccccc1)c1ccccc1)C2(C)C)[C@]1(O)CO[C@@H]1C[C@@H]3O"
+            ],
+            "scores": {
+              "state score": 0.7734470710684997
+            },
+            "tree": {
+              "type": "mol",
+              "hide": false,
+              "smiles": "CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@H](O)[C@@H](NC(=O)c4ccccc4)c4ccccc4)C(C)=C1C3(C)C)[C@]1(OC(C)=O)CO[C@@H]1C[C@@H]2O",
+              "is_chemical": true,
+              "in_stock": false,
+              "children": [
+                {
+                  "type": "reaction",
+                  "hide": false,
+                  "smiles": "[C:1]([CH3:2])(=[O:3])[O:5][CH3:4]>>CC(=O)O[C:1]([CH3:2])=[O:3].[CH3:4][O:5]",
+                  "is_reaction": true,
+                  "metadata": {
+                    "template_hash": "f388b9ae68760cceebac1ffb451da0d99ece81faca55723aee198c8da8b813f3",
+                    "classification": "0.0 Unrecognized",
+                    "library_occurence": 2220,
+                    "policy_probability": 0.03319999948143959,
+                    "policy_probability_rank": 2,
+                    "policy_name": "uspto",
+                    "template_code": 40432,
+                    "template": "[C:4]-[O;H0;D2;+0:5]-[C;H0;D3;+0:1](-[C;D1;H3:2])=[O;D1;H0:3]>>C-C(=O)-O-[C;H0;D3;+0:1](-[C;D1;H3:2])=[O;D1;H0:3].[C:4]-[OH;D1;+0:5]",
+                    "mapped_reaction_smiles": "[CH3:1][C:2](=[O:3])[O:4][C@@H:5]1[C:6](=[O:7])[C@@:8]2([CH3:9])[C@H:10]([C@H:11]([O:12][C:13](=[O:14])[c:15]3[cH:16][cH:17][cH:18][cH:19][cH:20]3)[C@:21]3([OH:22])[CH2:23][C@H:24]([O:25][C:26](=[O:27])[C@H:28]([OH:29])[C@@H:30]([NH:31][C:32](=[O:33])[c:34]4[cH:35][cH:36][cH:37][cH:38][cH:39]4)[c:40]4[cH:41][cH:42][cH:43][cH:44][cH:45]4)[C:46]([CH3:47])=[C:48]1[C:49]3([CH3:50])[CH3:51])[C@:52]1([O:53][C:54]([CH3:55])=[O:56])[CH2:57][O:58][C@@H:59]1[CH2:60][C@@H:61]2[OH:62]>>[C:54]([CH3:55])(=[O:56])[O:63][C:64]([CH3:65])=[O:66].[CH3:1][C:2](=[O:3])[O:4][C@@H:5]1[C:6](=[O:7])[C@@:8]2([CH3:9])[C@H:10]([C@H:11]([O:12][C:13](=[O:14])[c:15]3[cH:16][cH:17][cH:18][cH:19][cH:20]3)[C@:21]3([OH:22])[CH2:23][C@H:24]([O:25][C:26](=[O:27])[C@H:28]([OH:29])[C@@H:30]([NH:31][C:32](=[O:33])[c:34]4[cH:35][cH:36][cH:37][cH:38][cH:39]4)[c:40]4[cH:41][cH:42][cH:43][cH:44][cH:45]4)[C:46]([CH3:47])=[C:48]1[C:49]3([CH3:50])[CH3:51])[C@:52]1([OH:53])[CH2:57][O:58][C@@H:59]1[CH2:60][C@@H:61]2[OH:62]"
+                  },
+                  "children": [
+                    {
+                      "type": "mol",
+                      "hide": false,
+                      "smiles": "CC(=O)OC(C)=O",
+                      "is_chemical": true,
+                      "in_stock": true
+                    },
+                    {
+                      "type": "mol",
+                      "hide": false,
+                      "smiles": "CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@H](O)[C@@H](NC(=O)c4ccccc4)c4ccccc4)C(C)=C1C3(C)C)[C@]1(O)CO[C@@H]1C[C@@H]2O",
+                      "is_chemical": true,
+                      "in_stock": false,
+                      "children": [
+                        {
+                          "type": "reaction",
+                          "hide": false,
+                          "smiles": "[O:1][CH:2]([CH3:3])[CH3:4]>>O=C(c1ccccc1)[O:1][CH:2]([CH3:3])[CH3:4]",
+                          "is_reaction": true,
+                          "metadata": {
+                            "template_hash": "bee8e77cdbf744e7fc960d5d79ff52c1e2359682550c2b28069abbad6957e5bd",
+                            "classification": "0.0 Unrecognized",
+                            "library_occurence": 271,
+                            "policy_probability": 0.049300000071525574,
+                            "policy_probability_rank": 2,
+                            "policy_name": "uspto",
+                            "template_code": 31778,
+                            "template": "[C:3]-[C:2](-[C:4])-[OH;D1;+0:1]>>O=C(-[O;H0;D2;+0:1]-[C:2](-[C:3])-[C:4])-c1:c:c:c:c:c:1",
+                            "mapped_reaction_smiles": "[CH3:1][C:2](=[O:3])[O:4][C@@H:5]1[C:6](=[O:7])[C@@:8]2([CH3:9])[C@H:10]([C@H:11]([O:12][C:13](=[O:14])[c:15]3[cH:16][cH:17][cH:18][cH:19][cH:20]3)[C@:21]3([OH:22])[CH2:23][C@H:24]([O:25][C:26](=[O:27])[C@H:28]([OH:29])[C@@H:30]([NH:31][C:32](=[O:33])[c:34]4[cH:35][cH:36][cH:37][cH:38][cH:39]4)[c:40]4[cH:41][cH:42][cH:43][cH:44][cH:45]4)[C:46]([CH3:47])=[C:48]1[C:49]3([CH3:50])[CH3:51])[C@:52]1([OH:53])[CH2:57][O:58][C@@H:59]1[CH2:60][C@@H:61]2[OH:62]>>[CH3:1][C:2](=[O:3])[O:4][C@@H:5]1[C:6](=[O:7])[C@@:8]2([CH3:9])[C@H:10]([C@H:11]([O:12][C:13](=[O:14])[c:15]3[cH:16][cH:17][cH:18][cH:19][cH:20]3)[C@:21]3([OH:22])[CH2:23][C@H:24]([O:25][C:26](=[O:27])[C@H:28]([O:29][C:63](=[O:64])[c:65]4[cH:66][cH:67][cH:68][cH:69][cH:70]4)[C@@H:30]([NH:31][C:32](=[O:33])[c:34]4[cH:35][cH:36][cH:37][cH:38][cH:39]4)[c:40]4[cH:41][cH:42][cH:43][cH:44][cH:45]4)[C:46]([CH3:47])=[C:48]1[C:49]3([CH3:50])[CH3:51])[C@:52]1([OH:53])[CH2:57][O:58][C@@H:59]1[CH2:60][C@@H:61]2[OH:62]"
+                          },
+                          "children": [
+                            {
+                              "type": "mol",
+                              "hide": false,
+                              "smiles": "CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@H](OC(=O)c4ccccc4)[C@@H](NC(=O)c4ccccc4)c4ccccc4)C(C)=C1C3(C)C)[C@]1(O)CO[C@@H]1C[C@@H]2O",
+                              "is_chemical": true,
+                              "in_stock": false,
+                              "children": [
+                                {
+                                  "type": "reaction",
+                                  "hide": false,
+                                  "smiles": "[C:1]([CH3:2])(=[O:3])[O:5][CH3:4]>>CC(=O)O[C:1]([CH3:2])=[O:3].[CH3:4][O:5]",
+                                  "is_reaction": true,
+                                  "metadata": {
+                                    "template_hash": "f388b9ae68760cceebac1ffb451da0d99ece81faca55723aee198c8da8b813f3",
+                                    "classification": "0.0 Unrecognized",
+                                    "library_occurence": 2220,
+                                    "policy_probability": 0.07540000230073929,
+                                    "policy_probability_rank": 1,
+                                    "policy_name": "uspto",
+                                    "template_code": 40432,
+                                    "template": "[C:4]-[O;H0;D2;+0:5]-[C;H0;D3;+0:1](-[C;D1;H3:2])=[O;D1;H0:3]>>C-C(=O)-O-[C;H0;D3;+0:1](-[C;D1;H3:2])=[O;D1;H0:3].[C:4]-[OH;D1;+0:5]",
+                                    "mapped_reaction_smiles": "[CH3:1][C:2](=[O:3])[O:4][C@@H:5]1[C:6](=[O:7])[C@@:8]2([CH3:9])[C@H:10]([C@H:11]([O:12][C:13](=[O:14])[c:15]3[cH:16][cH:17][cH:18][cH:19][cH:20]3)[C@:21]3([OH:22])[CH2:23][C@H:24]([O:25][C:26](=[O:27])[C@H:28]([O:29][C:63](=[O:64])[c:65]4[cH:66][cH:67][cH:68][cH:69][cH:70]4)[C@@H:30]([NH:31][C:32](=[O:33])[c:34]4[cH:35][cH:36][cH:37][cH:38][cH:39]4)[c:40]4[cH:41][cH:42][cH:43][cH:44][cH:45]4)[C:46]([CH3:47])=[C:48]1[C:49]3([CH3:50])[CH3:51])[C@:52]1([OH:53])[CH2:57][O:58][C@@H:59]1[CH2:60][C@@H:61]2[OH:62]>>[CH3:1][C:2](=[O:3])[O:54][C:55]([CH3:56])=[O:71].[OH:4][C@@H:5]1[C:6](=[O:7])[C@@:8]2([CH3:9])[C@H:10]([C@H:11]([O:12][C:13](=[O:14])[c:15]3[cH:16][cH:17][cH:18][cH:19][cH:20]3)[C@:21]3([OH:22])[CH2:23][C@H:24]([O:25][C:26](=[O:27])[C@H:28]([O:29][C:63](=[O:64])[c:65]4[cH:66][cH:67][cH:68][cH:69][cH:70]4)[C@@H:30]([NH:31][C:32](=[O:33])[c:34]4[cH:35][cH:36][cH:37][cH:38][cH:39]4)[c:40]4[cH:41][cH:42][cH:43][cH:44][cH:45]4)[C:46]([CH3:47])=[C:48]1[C:49]3([CH3:50])[CH3:51])[C@:52]1([OH:53])[CH2:57][O:58][C@@H:59]1[CH2:60][C@@H:61]2[OH:62]"
+                                  },
+                                  "children": [
+                                    {
+                                      "type": "mol",
+                                      "hide": false,
+                                      "smiles": "CC(=O)OC(C)=O",
+                                      "is_chemical": true,
+                                      "in_stock": true
+                                    },
+                                    {
+                                      "type": "mol",
+                                      "hide": false,
+                                      "smiles": "CC1=C2[C@H](O)C(=O)[C@@]3(C)[C@H]([C@H](OC(=O)c4ccccc4)[C@](O)(C[C@@H]1OC(=O)[C@H](OC(=O)c1ccccc1)[C@@H](NC(=O)c1ccccc1)c1ccccc1)C2(C)C)[C@]1(O)CO[C@@H]1C[C@@H]3O",
+                                      "is_chemical": true,
+                                      "in_stock": false,
+                                      "children": [
+                                        {
+                                          "type": "reaction",
+                                          "hide": false,
+                                          "smiles": "[C:1](=[O:2])([cH3:3])[O:5][CH3:4]>>O[C:1](=[O:2])[cH3:3].[CH3:4][O:5]",
+                                          "is_reaction": true,
+                                          "metadata": {
+                                            "template_hash": "bf6bd9047791f3252d0082f87523bda9bf230f930fe417ac7de9fa8c502cbf89",
+                                            "classification": "0.0 Unrecognized",
+                                            "library_occurence": 6214,
+                                            "policy_probability": 0.004600000102072954,
+                                            "policy_probability_rank": 3,
+                                            "policy_name": "uspto",
+                                            "template_code": 31869,
+                                            "template": "[C:4]-[O;H0;D2;+0:5]-[C;H0;D3;+0:1](=[O;D1;H0:2])-[c:3]>>O-[C;H0;D3;+0:1](=[O;D1;H0:2])-[c:3].[C:4]-[OH;D1;+0:5]",
+                                            "mapped_reaction_smiles": "[OH:4][C@@H:5]1[C:6](=[O:7])[C@@:8]2([CH3:9])[C@H:10]([C@H:11]([O:12][C:13](=[O:14])[c:15]3[cH:16][cH:17][cH:18][cH:19][cH:20]3)[C@:21]3([OH:22])[CH2:23][C@H:24]([O:25][C:26](=[O:27])[C@H:28]([O:29][C:63](=[O:64])[c:65]4[cH:66][cH:67][cH:68][cH:69][cH:70]4)[C@@H:30]([NH:31][C:32](=[O:33])[c:34]4[cH:35][cH:36][cH:37][cH:38][cH:39]4)[c:40]4[cH:41][cH:42][cH:43][cH:44][cH:45]4)[C:46]([CH3:47])=[C:48]1[C:49]3([CH3:50])[CH3:51])[C@:52]1([OH:53])[CH2:57][O:58][C@@H:59]1[CH2:60][C@@H:61]2[OH:62]>>[C:13](=[O:14])([c:15]1[cH:16][cH:17][cH:18][cH:19][cH:20]1)[OH:54].[OH:4][C@@H:5]1[C:6](=[O:7])[C@@:8]2([CH3:9])[C@H:10]([C@H:11]([OH:12])[C@:21]3([OH:22])[CH2:23][C@H:24]([O:25][C:26](=[O:27])[C@H:28]([O:29][C:63](=[O:64])[c:65]4[cH:66][cH:67][cH:68][cH:69][cH:70]4)[C@@H:30]([NH:31][C:32](=[O:33])[c:34]4[cH:35][cH:36][cH:37][cH:38][cH:39]4)[c:40]4[cH:41][cH:42][cH:43][cH:44][cH:45]4)[C:46]([CH3:47])=[C:48]1[C:49]3([CH3:50])[CH3:51])[C@:52]1([OH:53])[CH2:57][O:58][C@@H:59]1[CH2:60][C@@H:61]2[OH:62]"
+                                          },
+                                          "children": [
+                                            {
+                                              "type": "mol",
+                                              "hide": false,
+                                              "smiles": "O=C(O)c1ccccc1",
+                                              "is_chemical": true,
+                                              "in_stock": true
+                                            },
+                                            {
+                                              "type": "mol",
+                                              "hide": false,
+                                              "smiles": "CC1=C2[C@H](O)C(=O)[C@@]3(C)[C@H]([C@H](O)[C@](O)(C[C@@H]1OC(=O)[C@H](OC(=O)c1ccccc1)[C@@H](NC(=O)c1ccccc1)c1ccccc1)C2(C)C)[C@]1(O)CO[C@@H]1C[C@@H]3O",
+                                              "is_chemical": true,
+                                              "in_stock": false,
+                                              "children": [
+                                                {
+                                                  "type": "reaction",
+                                                  "hide": false,
+                                                  "smiles": "[C:1](=[O:2])([cH3:3])[O:5][CH3:4]>>O[C:1](=[O:2])[cH3:3].[CH3:4][O:5]",
+                                                  "is_reaction": true,
+                                                  "metadata": {
+                                                    "template_hash": "bf6bd9047791f3252d0082f87523bda9bf230f930fe417ac7de9fa8c502cbf89",
+                                                    "classification": "0.0 Unrecognized",
+                                                    "library_occurence": 6214,
+                                                    "policy_probability": 0.004000000189989805,
+                                                    "policy_probability_rank": 7,
+                                                    "policy_name": "uspto",
+                                                    "template_code": 31869,
+                                                    "template": "[C:4]-[O;H0;D2;+0:5]-[C;H0;D3;+0:1](=[O;D1;H0:2])-[c:3]>>O-[C;H0;D3;+0:1](=[O;D1;H0:2])-[c:3].[C:4]-[OH;D1;+0:5]",
+                                                    "mapped_reaction_smiles": "[OH:4][C@@H:5]1[C:6](=[O:7])[C@@:8]2([CH3:9])[C@H:10]([C@H:11]([OH:12])[C@:21]3([OH:22])[CH2:23][C@H:24]([O:25][C:26](=[O:27])[C@H:28]([O:29][C:63](=[O:64])[c:65]4[cH:66][cH:67][cH:68][cH:69][cH:70]4)[C@@H:30]([NH:31][C:32](=[O:33])[c:34]4[cH:35][cH:36][cH:37][cH:38][cH:39]4)[c:40]4[cH:41][cH:42][cH:43][cH:44][cH:45]4)[C:46]([CH3:47])=[C:48]1[C:49]3([CH3:50])[CH3:51])[C@:52]1([OH:53])[CH2:57][O:58][C@@H:59]1[CH2:60][C@@H:61]2[OH:62]>>[C:63](=[O:64])([c:65]1[cH:66][cH:67][cH:68][cH:69][cH:70]1)[OH:71].[OH:4][C@@H:5]1[C:6](=[O:7])[C@@:8]2([CH3:9])[C@H:10]([C@H:11]([OH:12])[C@:21]3([OH:22])[CH2:23][C@H:24]([O:25][C:26](=[O:27])[C@H:28]([OH:29])[C@@H:30]([NH:31][C:32](=[O:33])[c:34]4[cH:35][cH:36][cH:37][cH:38][cH:39]4)[c:40]4[cH:41][cH:42][cH:43][cH:44][cH:45]4)[C:46]([CH3:47])=[C:48]1[C:49]3([CH3:50])[CH3:51])[C@:52]1([OH:53])[CH2:57][O:58][C@@H:59]1[CH2:60][C@@H:61]2[OH:62]"
+                                                  },
+                                                  "children": [
+                                                    {
+                                                      "type": "mol",
+                                                      "hide": false,
+                                                      "smiles": "O=C(O)c1ccccc1",
+                                                      "is_chemical": true,
+                                                      "in_stock": true
+                                                    },
+                                                    {
+                                                      "type": "mol",
+                                                      "hide": false,
+                                                      "smiles": "CC1=C2[C@H](O)C(=O)[C@@]3(C)[C@H]([C@H](O)[C@](O)(C[C@@H]1OC(=O)[C@H](O)[C@@H](NC(=O)c1ccccc1)c1ccccc1)C2(C)C)[C@]1(O)CO[C@@H]1C[C@@H]3O",
+                                                      "is_chemical": true,
+                                                      "in_stock": false
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "route_id": 2,
+            "n_steps": 5,
+            "steps": [
+              {
+                "depth": 4,
+                "product": "CC1=C2[C@H](O)C(=O)[C@@]3(C)[C@H]([C@H](OC(=O)c4ccccc4)[C@](O)(C[C@@H]1OC(=O)[C@H](O)[C@H](c1ccccc1)[N+](=O)[O-])C2(C)C)[C@]1(O)CO[C@@H]1C[C@@H]3O",
+                "reactants": [
+                  "O=C(O)c1ccccc1",
+                  "CC1=C2[C@H](O)C(=O)[C@@]3(C)[C@H]([C@H](O)[C@](O)(C[C@@H]1OC(=O)[C@H](O)[C@H](c1ccccc1)[N+](=O)[O-])C2(C)C)[C@]1(O)CO[C@@H]1C[C@@H]3O"
+                ],
+                "rxn_smiles": "O=C(O)c1ccccc1.CC1=C2[C@H](O)C(=O)[C@@]3(C)[C@H]([C@H](O)[C@](O)(C[C@@H]1OC(=O)[C@H](O)[C@H](c1ccccc1)[N+](=O)[O-])C2(C)C)[C@]1(O)CO[C@@H]1C[C@@H]3O>>CC1=C2[C@H](O)C(=O)[C@@]3(C)[C@H]([C@H](OC(=O)c4ccccc4)[C@](O)(C[C@@H]1OC(=O)[C@H](O)[C@H](c1ccccc1)[N+](=O)[O-])C2(C)C)[C@]1(O)CO[C@@H]1C[C@@H]3O",
+                "metadata": {
+                  "template_hash": "bf6bd9047791f3252d0082f87523bda9bf230f930fe417ac7de9fa8c502cbf89",
+                  "classification": "0.0 Unrecognized",
+                  "library_occurence": 6214,
+                  "policy_probability": 0.006300000008195639,
+                  "policy_probability_rank": 2,
+                  "policy_name": "uspto",
+                  "template_code": 31869,
+                  "template": "[C:4]-[O;H0;D2;+0:5]-[C;H0;D3;+0:1](=[O;D1;H0:2])-[c:3]>>O-[C;H0;D3;+0:1](=[O;D1;H0:2])-[c:3].[C:4]-[OH;D1;+0:5]",
+                  "mapped_reaction_smiles": "[OH:4][C@@H:5]1[C:6](=[O:7])[C@@:8]2([CH3:9])[C@H:10]([C@H:11]([O:12][C:13](=[O:14])[c:15]3[cH:16][cH:17][cH:18][cH:19][cH:20]3)[C@:21]3([OH:22])[CH2:23][C@H:24]([O:25][C:26](=[O:27])[C@H:28]([OH:29])[C@@H:30]([N+:31](=[O:63])[O-:64])[c:40]4[cH:41][cH:42][cH:43][cH:44][cH:45]4)[C:46]([CH3:47])=[C:48]1[C:49]3([CH3:50])[CH3:51])[C@:52]1([OH:53])[CH2:57][O:58][C@@H:59]1[CH2:60][C@@H:61]2[OH:62]>>[C:13](=[O:14])([c:15]1[cH:16][cH:17][cH:18][cH:19][cH:20]1)[OH:32].[OH:4][C@@H:5]1[C:6](=[O:7])[C@@:8]2([CH3:9])[C@H:10]([C@H:11]([OH:12])[C@:21]3([OH:22])[CH2:23][C@H:24]([O:25][C:26](=[O:27])[C@H:28]([OH:29])[C@@H:30]([N+:31](=[O:63])[O-:64])[c:40]4[cH:41][cH:42][cH:43][cH:44][cH:45]4)[C:46]([CH3:47])=[C:48]1[C:49]3([CH3:50])[CH3:51])[C@:52]1([OH:53])[CH2:57][O:58][C@@H:59]1[CH2:60][C@@H:61]2[OH:62]"
+                },
+                "step_no": 1
+              },
+              {
+                "depth": 3,
+                "product": "CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@H](O)[C@H](c4ccccc4)[N+](=O)[O-])C(C)=C1C3(C)C)[C@]1(O)CO[C@@H]1C[C@@H]2O",
+                "reactants": [
+                  "CC(=O)OC(C)=O",
+                  "CC1=C2[C@H](O)C(=O)[C@@]3(C)[C@H]([C@H](OC(=O)c4ccccc4)[C@](O)(C[C@@H]1OC(=O)[C@H](O)[C@H](c1ccccc1)[N+](=O)[O-])C2(C)C)[C@]1(O)CO[C@@H]1C[C@@H]3O"
+                ],
+                "rxn_smiles": "CC(=O)OC(C)=O.CC1=C2[C@H](O)C(=O)[C@@]3(C)[C@H]([C@H](OC(=O)c4ccccc4)[C@](O)(C[C@@H]1OC(=O)[C@H](O)[C@H](c1ccccc1)[N+](=O)[O-])C2(C)C)[C@]1(O)CO[C@@H]1C[C@@H]3O>>CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@H](O)[C@H](c4ccccc4)[N+](=O)[O-])C(C)=C1C3(C)C)[C@]1(O)CO[C@@H]1C[C@@H]2O",
+                "metadata": {
+                  "template_hash": "f388b9ae68760cceebac1ffb451da0d99ece81faca55723aee198c8da8b813f3",
+                  "classification": "0.0 Unrecognized",
+                  "library_occurence": 2220,
+                  "policy_probability": 0.03500000014901161,
+                  "policy_probability_rank": 3,
+                  "policy_name": "uspto",
+                  "template_code": 40432,
+                  "template": "[C:4]-[O;H0;D2;+0:5]-[C;H0;D3;+0:1](-[C;D1;H3:2])=[O;D1;H0:3]>>C-C(=O)-O-[C;H0;D3;+0:1](-[C;D1;H3:2])=[O;D1;H0:3].[C:4]-[OH;D1;+0:5]",
+                  "mapped_reaction_smiles": "[CH3:1][C:2](=[O:3])[O:4][C@@H:5]1[C:6](=[O:7])[C@@:8]2([CH3:9])[C@H:10]([C@H:11]([O:12][C:13](=[O:14])[c:15]3[cH:16][cH:17][cH:18][cH:19][cH:20]3)[C@:21]3([OH:22])[CH2:23][C@H:24]([O:25][C:26](=[O:27])[C@H:28]([OH:29])[C@@H:30]([N+:31](=[O:63])[O-:64])[c:40]4[cH:41][cH:42][cH:43][cH:44][cH:45]4)[C:46]([CH3:47])=[C:48]1[C:49]3([CH3:50])[CH3:51])[C@:52]1([OH:53])[CH2:57][O:58][C@@H:59]1[CH2:60][C@@H:61]2[OH:62]>>[CH3:1][C:2](=[O:3])[O:32][C:33]([CH3:34])=[O:35].[OH:4][C@@H:5]1[C:6](=[O:7])[C@@:8]2([CH3:9])[C@H:10]([C@H:11]([O:12][C:13](=[O:14])[c:15]3[cH:16][cH:17][cH:18][cH:19][cH:20]3)[C@:21]3([OH:22])[CH2:23][C@H:24]([O:25][C:26](=[O:27])[C@H:28]([OH:29])[C@@H:30]([N+:31](=[O:63])[O-:64])[c:40]4[cH:41][cH:42][cH:43][cH:44][cH:45]4)[C:46]([CH3:47])=[C:48]1[C:49]3([CH3:50])[CH3:51])[C@:52]1([OH:53])[CH2:57][O:58][C@@H:59]1[CH2:60][C@@H:61]2[OH:62]"
+                },
+                "step_no": 2
+              },
+              {
+                "depth": 2,
+                "product": "CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@H](O)[C@H](c4ccccc4)[N+](=O)[O-])C(C)=C1C3(C)C)[C@]1(OC(C)=O)CO[C@@H]1C[C@@H]2O",
+                "reactants": [
+                  "CC(=O)OC(C)=O",
+                  "CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@H](O)[C@H](c4ccccc4)[N+](=O)[O-])C(C)=C1C3(C)C)[C@]1(O)CO[C@@H]1C[C@@H]2O"
+                ],
+                "rxn_smiles": "CC(=O)OC(C)=O.CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@H](O)[C@H](c4ccccc4)[N+](=O)[O-])C(C)=C1C3(C)C)[C@]1(O)CO[C@@H]1C[C@@H]2O>>CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@H](O)[C@H](c4ccccc4)[N+](=O)[O-])C(C)=C1C3(C)C)[C@]1(OC(C)=O)CO[C@@H]1C[C@@H]2O",
+                "metadata": {
+                  "template_hash": "f388b9ae68760cceebac1ffb451da0d99ece81faca55723aee198c8da8b813f3",
+                  "classification": "0.0 Unrecognized",
+                  "library_occurence": 2220,
+                  "policy_probability": 0.026200000196695328,
+                  "policy_probability_rank": 3,
+                  "policy_name": "uspto",
+                  "template_code": 40432,
+                  "template": "[C:4]-[O;H0;D2;+0:5]-[C;H0;D3;+0:1](-[C;D1;H3:2])=[O;D1;H0:3]>>C-C(=O)-O-[C;H0;D3;+0:1](-[C;D1;H3:2])=[O;D1;H0:3].[C:4]-[OH;D1;+0:5]",
+                  "mapped_reaction_smiles": "[CH3:1][C:2](=[O:3])[O:4][C@@H:5]1[C:6](=[O:7])[C@@:8]2([CH3:9])[C@H:10]([C@H:11]([O:12][C:13](=[O:14])[c:15]3[cH:16][cH:17][cH:18][cH:19][cH:20]3)[C@:21]3([OH:22])[CH2:23][C@H:24]([O:25][C:26](=[O:27])[C@H:28]([OH:29])[C@@H:30]([N+:31](=[O:63])[O-:64])[c:40]4[cH:41][cH:42][cH:43][cH:44][cH:45]4)[C:46]([CH3:47])=[C:48]1[C:49]3([CH3:50])[CH3:51])[C@:52]1([O:53][C:54]([CH3:55])=[O:56])[CH2:57][O:58][C@@H:59]1[CH2:60][C@@H:61]2[OH:62]>>[C:54]([CH3:55])(=[O:56])[O:65][C:66]([CH3:67])=[O:68].[CH3:1][C:2](=[O:3])[O:4][C@@H:5]1[C:6](=[O:7])[C@@:8]2([CH3:9])[C@H:10]([C@H:11]([O:12][C:13](=[O:14])[c:15]3[cH:16][cH:17][cH:18][cH:19][cH:20]3)[C@:21]3([OH:22])[CH2:23][C@H:24]([O:25][C:26](=[O:27])[C@H:28]([OH:29])[C@@H:30]([N+:31](=[O:63])[O-:64])[c:40]4[cH:41][cH:42][cH:43][cH:44][cH:45]4)[C:46]([CH3:47])=[C:48]1[C:49]3([CH3:50])[CH3:51])[C@:52]1([OH:53])[CH2:57][O:58][C@@H:59]1[CH2:60][C@@H:61]2[OH:62]"
+                },
+                "step_no": 3
+              },
+              {
+                "depth": 1,
+                "product": "CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@H](O)[C@@H](N)c4ccccc4)C(C)=C1C3(C)C)[C@]1(OC(C)=O)CO[C@@H]1C[C@@H]2O",
+                "reactants": [
+                  "CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@H](O)[C@H](c4ccccc4)[N+](=O)[O-])C(C)=C1C3(C)C)[C@]1(OC(C)=O)CO[C@@H]1C[C@@H]2O"
+                ],
+                "rxn_smiles": "CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@H](O)[C@H](c4ccccc4)[N+](=O)[O-])C(C)=C1C3(C)C)[C@]1(OC(C)=O)CO[C@@H]1C[C@@H]2O>>CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@H](O)[C@@H](N)c4ccccc4)C(C)=C1C3(C)C)[C@]1(OC(C)=O)CO[C@@H]1C[C@@H]2O",
+                "metadata": {
+                  "template_hash": "09d37e55a41fc10470894a260ae9ac2aee55483bb9feff6cb8a06e6608e74159",
+                  "classification": "0.0 Unrecognized",
+                  "library_occurence": 990,
+                  "policy_probability": 0.11100000143051147,
+                  "policy_probability_rank": 4,
+                  "policy_name": "uspto",
+                  "template_code": 1633,
+                  "template": "[C:2]-[NH2;D1;+0:1]>>O=[N+;H0;D3:1](-[C:2])-[O-]",
+                  "mapped_reaction_smiles": "[CH3:1][C:2](=[O:3])[O:4][C@@H:5]1[C:6](=[O:7])[C@@:8]2([CH3:9])[C@H:10]([C@H:11]([O:12][C:13](=[O:14])[c:15]3[cH:16][cH:17][cH:18][cH:19][cH:20]3)[C@:21]3([OH:22])[CH2:23][C@H:24]([O:25][C:26](=[O:27])[C@H:28]([OH:29])[C@@H:30]([NH2:31])[c:40]4[cH:41][cH:42][cH:43][cH:44][cH:45]4)[C:46]([CH3:47])=[C:48]1[C:49]3([CH3:50])[CH3:51])[C@:52]1([O:53][C:54]([CH3:55])=[O:56])[CH2:57][O:58][C@@H:59]1[CH2:60][C@@H:61]2[OH:62]>>[CH3:1][C:2](=[O:3])[O:4][C@@H:5]1[C:6](=[O:7])[C@@:8]2([CH3:9])[C@H:10]([C@H:11]([O:12][C:13](=[O:14])[c:15]3[cH:16][cH:17][cH:18][cH:19][cH:20]3)[C@:21]3([OH:22])[CH2:23][C@H:24]([O:25][C:26](=[O:27])[C@H:28]([OH:29])[C@@H:30]([N+:31](=[O:63])[O-:64])[c:40]4[cH:41][cH:42][cH:43][cH:44][cH:45]4)[C:46]([CH3:47])=[C:48]1[C:49]3([CH3:50])[CH3:51])[C@:52]1([O:53][C:54]([CH3:55])=[O:56])[CH2:57][O:58][C@@H:59]1[CH2:60][C@@H:61]2[OH:62]"
+                },
+                "step_no": 4
+              },
+              {
+                "depth": 0,
+                "product": "CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@H](O)[C@@H](NC(=O)c4ccccc4)c4ccccc4)C(C)=C1C3(C)C)[C@]1(OC(C)=O)CO[C@@H]1C[C@@H]2O",
+                "reactants": [
+                  "O=C(O)c1ccccc1",
+                  "CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@H](O)[C@@H](N)c4ccccc4)C(C)=C1C3(C)C)[C@]1(OC(C)=O)CO[C@@H]1C[C@@H]2O"
+                ],
+                "rxn_smiles": "O=C(O)c1ccccc1.CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@H](O)[C@@H](N)c4ccccc4)C(C)=C1C3(C)C)[C@]1(OC(C)=O)CO[C@@H]1C[C@@H]2O>>CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@H](O)[C@@H](NC(=O)c4ccccc4)c4ccccc4)C(C)=C1C3(C)C)[C@]1(OC(C)=O)CO[C@@H]1C[C@@H]2O",
+                "metadata": {
+                  "template_hash": "6edddb96acff29882c350d455506be3262813b4f8d724f3b689c4f37027e384c",
+                  "classification": "0.0 Unrecognized",
+                  "library_occurence": 15277,
+                  "policy_probability": 0.021199999377131462,
+                  "policy_probability_rank": 3,
+                  "policy_name": "uspto",
+                  "template_code": 18509,
+                  "template": "[C:4]-[NH;D2;+0:5]-[C;H0;D3;+0:1](=[O;D1;H0:2])-[c:3]>>O-[C;H0;D3;+0:1](=[O;D1;H0:2])-[c:3].[C:4]-[NH2;D1;+0:5]",
+                  "mapped_reaction_smiles": "[CH3:1][C:2](=[O:3])[O:4][C@@H:5]1[C:6](=[O:7])[C@@:8]2([CH3:9])[C@H:10]([C@H:11]([O:12][C:13](=[O:14])[c:15]3[cH:16][cH:17][cH:18][cH:19][cH:20]3)[C@:21]3([OH:22])[CH2:23][C@H:24]([O:25][C:26](=[O:27])[C@H:28]([OH:29])[C@@H:30]([NH:31][C:32](=[O:33])[c:34]4[cH:35][cH:36][cH:37][cH:38][cH:39]4)[c:40]4[cH:41][cH:42][cH:43][cH:44][cH:45]4)[C:46]([CH3:47])=[C:48]1[C:49]3([CH3:50])[CH3:51])[C@:52]1([O:53][C:54]([CH3:55])=[O:56])[CH2:57][O:58][C@@H:59]1[CH2:60][C@@H:61]2[OH:62]>>[C:32](=[O:33])([c:34]1[cH:35][cH:36][cH:37][cH:38][cH:39]1)[OH:63].[CH3:1][C:2](=[O:3])[O:4][C@@H:5]1[C:6](=[O:7])[C@@:8]2([CH3:9])[C@H:10]([C@H:11]([O:12][C:13](=[O:14])[c:15]3[cH:16][cH:17][cH:18][cH:19][cH:20]3)[C@:21]3([OH:22])[CH2:23][C@H:24]([O:25][C:26](=[O:27])[C@H:28]([OH:29])[C@@H:30]([NH2:31])[c:40]4[cH:41][cH:42][cH:43][cH:44][cH:45]4)[C:46]([CH3:47])=[C:48]1[C:49]3([CH3:50])[CH3:51])[C@:52]1([O:53][C:54]([CH3:55])=[O:56])[CH2:57][O:58][C@@H:59]1[CH2:60][C@@H:61]2[OH:62]"
+                },
+                "step_no": 5
+              }
+            ],
+            "starting_materials": [
+              "O=C(O)c1ccccc1",
+              "CC(=O)OC(C)=O",
+              "CC(=O)OC(C)=O",
+              "O=C(O)c1ccccc1",
+              "CC1=C2[C@H](O)C(=O)[C@@]3(C)[C@H]([C@H](O)[C@](O)(C[C@@H]1OC(=O)[C@H](O)[C@H](c1ccccc1)[N+](=O)[O-])C2(C)C)[C@]1(O)CO[C@@H]1C[C@@H]3O"
+            ],
+            "scores": {
+              "state score": 0.7734470710684997
+            },
+            "tree": {
+              "type": "mol",
+              "hide": false,
+              "smiles": "CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@H](O)[C@@H](NC(=O)c4ccccc4)c4ccccc4)C(C)=C1C3(C)C)[C@]1(OC(C)=O)CO[C@@H]1C[C@@H]2O",
+              "is_chemical": true,
+              "in_stock": false,
+              "children": [
+                {
+                  "type": "reaction",
+                  "hide": false,
+                  "smiles": "[C:1](=[O:2])([cH3:3])[N:5][CH3:4]>>O[C:1](=[O:2])[cH3:3].[CH3:4][N:5]",
+                  "is_reaction": true,
+                  "metadata": {
+                    "template_hash": "6edddb96acff29882c350d455506be3262813b4f8d724f3b689c4f37027e384c",
+                    "classification": "0.0 Unrecognized",
+                    "library_occurence": 15277,
+                    "policy_probability": 0.021199999377131462,
+                    "policy_probability_rank": 3,
+                    "policy_name": "uspto",
+                    "template_code": 18509,
+                    "template": "[C:4]-[NH;D2;+0:5]-[C;H0;D3;+0:1](=[O;D1;H0:2])-[c:3]>>O-[C;H0;D3;+0:1](=[O;D1;H0:2])-[c:3].[C:4]-[NH2;D1;+0:5]",
+                    "mapped_reaction_smiles": "[CH3:1][C:2](=[O:3])[O:4][C@@H:5]1[C:6](=[O:7])[C@@:8]2([CH3:9])[C@H:10]([C@H:11]([O:12][C:13](=[O:14])[c:15]3[cH:16][cH:17][cH:18][cH:19][cH:20]3)[C@:21]3([OH:22])[CH2:23][C@H:24]([O:25][C:26](=[O:27])[C@H:28]([OH:29])[C@@H:30]([NH:31][C:32](=[O:33])[c:34]4[cH:35][cH:36][cH:37][cH:38][cH:39]4)[c:40]4[cH:41][cH:42][cH:43][cH:44][cH:45]4)[C:46]([CH3:47])=[C:48]1[C:49]3([CH3:50])[CH3:51])[C@:52]1([O:53][C:54]([CH3:55])=[O:56])[CH2:57][O:58][C@@H:59]1[CH2:60][C@@H:61]2[OH:62]>>[C:32](=[O:33])([c:34]1[cH:35][cH:36][cH:37][cH:38][cH:39]1)[OH:63].[CH3:1][C:2](=[O:3])[O:4][C@@H:5]1[C:6](=[O:7])[C@@:8]2([CH3:9])[C@H:10]([C@H:11]([O:12][C:13](=[O:14])[c:15]3[cH:16][cH:17][cH:18][cH:19][cH:20]3)[C@:21]3([OH:22])[CH2:23][C@H:24]([O:25][C:26](=[O:27])[C@H:28]([OH:29])[C@@H:30]([NH2:31])[c:40]4[cH:41][cH:42][cH:43][cH:44][cH:45]4)[C:46]([CH3:47])=[C:48]1[C:49]3([CH3:50])[CH3:51])[C@:52]1([O:53][C:54]([CH3:55])=[O:56])[CH2:57][O:58][C@@H:59]1[CH2:60][C@@H:61]2[OH:62]"
+                  },
+                  "children": [
+                    {
+                      "type": "mol",
+                      "hide": false,
+                      "smiles": "O=C(O)c1ccccc1",
+                      "is_chemical": true,
+                      "in_stock": true
+                    },
+                    {
+                      "type": "mol",
+                      "hide": false,
+                      "smiles": "CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@H](O)[C@@H](N)c4ccccc4)C(C)=C1C3(C)C)[C@]1(OC(C)=O)CO[C@@H]1C[C@@H]2O",
+                      "is_chemical": true,
+                      "in_stock": false,
+                      "children": [
+                        {
+                          "type": "reaction",
+                          "hide": false,
+                          "smiles": "[N:1][CH3:2]>>O=[N:1]([O-])[CH3:2]",
+                          "is_reaction": true,
+                          "metadata": {
+                            "template_hash": "09d37e55a41fc10470894a260ae9ac2aee55483bb9feff6cb8a06e6608e74159",
+                            "classification": "0.0 Unrecognized",
+                            "library_occurence": 990,
+                            "policy_probability": 0.11100000143051147,
+                            "policy_probability_rank": 4,
+                            "policy_name": "uspto",
+                            "template_code": 1633,
+                            "template": "[C:2]-[NH2;D1;+0:1]>>O=[N+;H0;D3:1](-[C:2])-[O-]",
+                            "mapped_reaction_smiles": "[CH3:1][C:2](=[O:3])[O:4][C@@H:5]1[C:6](=[O:7])[C@@:8]2([CH3:9])[C@H:10]([C@H:11]([O:12][C:13](=[O:14])[c:15]3[cH:16][cH:17][cH:18][cH:19][cH:20]3)[C@:21]3([OH:22])[CH2:23][C@H:24]([O:25][C:26](=[O:27])[C@H:28]([OH:29])[C@@H:30]([NH2:31])[c:40]4[cH:41][cH:42][cH:43][cH:44][cH:45]4)[C:46]([CH3:47])=[C:48]1[C:49]3([CH3:50])[CH3:51])[C@:52]1([O:53][C:54]([CH3:55])=[O:56])[CH2:57][O:58][C@@H:59]1[CH2:60][C@@H:61]2[OH:62]>>[CH3:1][C:2](=[O:3])[O:4][C@@H:5]1[C:6](=[O:7])[C@@:8]2([CH3:9])[C@H:10]([C@H:11]([O:12][C:13](=[O:14])[c:15]3[cH:16][cH:17][cH:18][cH:19][cH:20]3)[C@:21]3([OH:22])[CH2:23][C@H:24]([O:25][C:26](=[O:27])[C@H:28]([OH:29])[C@@H:30]([N+:31](=[O:63])[O-:64])[c:40]4[cH:41][cH:42][cH:43][cH:44][cH:45]4)[C:46]([CH3:47])=[C:48]1[C:49]3([CH3:50])[CH3:51])[C@:52]1([O:53][C:54]([CH3:55])=[O:56])[CH2:57][O:58][C@@H:59]1[CH2:60][C@@H:61]2[OH:62]"
+                          },
+                          "children": [
+                            {
+                              "type": "mol",
+                              "hide": false,
+                              "smiles": "CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@H](O)[C@H](c4ccccc4)[N+](=O)[O-])C(C)=C1C3(C)C)[C@]1(OC(C)=O)CO[C@@H]1C[C@@H]2O",
+                              "is_chemical": true,
+                              "in_stock": false,
+                              "children": [
+                                {
+                                  "type": "reaction",
+                                  "hide": false,
+                                  "smiles": "[C:1]([CH3:2])(=[O:3])[O:5][CH3:4]>>CC(=O)O[C:1]([CH3:2])=[O:3].[CH3:4][O:5]",
+                                  "is_reaction": true,
+                                  "metadata": {
+                                    "template_hash": "f388b9ae68760cceebac1ffb451da0d99ece81faca55723aee198c8da8b813f3",
+                                    "classification": "0.0 Unrecognized",
+                                    "library_occurence": 2220,
+                                    "policy_probability": 0.026200000196695328,
+                                    "policy_probability_rank": 3,
+                                    "policy_name": "uspto",
+                                    "template_code": 40432,
+                                    "template": "[C:4]-[O;H0;D2;+0:5]-[C;H0;D3;+0:1](-[C;D1;H3:2])=[O;D1;H0:3]>>C-C(=O)-O-[C;H0;D3;+0:1](-[C;D1;H3:2])=[O;D1;H0:3].[C:4]-[OH;D1;+0:5]",
+                                    "mapped_reaction_smiles": "[CH3:1][C:2](=[O:3])[O:4][C@@H:5]1[C:6](=[O:7])[C@@:8]2([CH3:9])[C@H:10]([C@H:11]([O:12][C:13](=[O:14])[c:15]3[cH:16][cH:17][cH:18][cH:19][cH:20]3)[C@:21]3([OH:22])[CH2:23][C@H:24]([O:25][C:26](=[O:27])[C@H:28]([OH:29])[C@@H:30]([N+:31](=[O:63])[O-:64])[c:40]4[cH:41][cH:42][cH:43][cH:44][cH:45]4)[C:46]([CH3:47])=[C:48]1[C:49]3([CH3:50])[CH3:51])[C@:52]1([O:53][C:54]([CH3:55])=[O:56])[CH2:57][O:58][C@@H:59]1[CH2:60][C@@H:61]2[OH:62]>>[C:54]([CH3:55])(=[O:56])[O:65][C:66]([CH3:67])=[O:68].[CH3:1][C:2](=[O:3])[O:4][C@@H:5]1[C:6](=[O:7])[C@@:8]2([CH3:9])[C@H:10]([C@H:11]([O:12][C:13](=[O:14])[c:15]3[cH:16][cH:17][cH:18][cH:19][cH:20]3)[C@:21]3([OH:22])[CH2:23][C@H:24]([O:25][C:26](=[O:27])[C@H:28]([OH:29])[C@@H:30]([N+:31](=[O:63])[O-:64])[c:40]4[cH:41][cH:42][cH:43][cH:44][cH:45]4)[C:46]([CH3:47])=[C:48]1[C:49]3([CH3:50])[CH3:51])[C@:52]1([OH:53])[CH2:57][O:58][C@@H:59]1[CH2:60][C@@H:61]2[OH:62]"
+                                  },
+                                  "children": [
+                                    {
+                                      "type": "mol",
+                                      "hide": false,
+                                      "smiles": "CC(=O)OC(C)=O",
+                                      "is_chemical": true,
+                                      "in_stock": true
+                                    },
+                                    {
+                                      "type": "mol",
+                                      "hide": false,
+                                      "smiles": "CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@H](O)[C@H](c4ccccc4)[N+](=O)[O-])C(C)=C1C3(C)C)[C@]1(O)CO[C@@H]1C[C@@H]2O",
+                                      "is_chemical": true,
+                                      "in_stock": false,
+                                      "children": [
+                                        {
+                                          "type": "reaction",
+                                          "hide": false,
+                                          "smiles": "[C:1]([CH3:2])(=[O:3])[O:5][CH3:4]>>CC(=O)O[C:1]([CH3:2])=[O:3].[CH3:4][O:5]",
+                                          "is_reaction": true,
+                                          "metadata": {
+                                            "template_hash": "f388b9ae68760cceebac1ffb451da0d99ece81faca55723aee198c8da8b813f3",
+                                            "classification": "0.0 Unrecognized",
+                                            "library_occurence": 2220,
+                                            "policy_probability": 0.03500000014901161,
+                                            "policy_probability_rank": 3,
+                                            "policy_name": "uspto",
+                                            "template_code": 40432,
+                                            "template": "[C:4]-[O;H0;D2;+0:5]-[C;H0;D3;+0:1](-[C;D1;H3:2])=[O;D1;H0:3]>>C-C(=O)-O-[C;H0;D3;+0:1](-[C;D1;H3:2])=[O;D1;H0:3].[C:4]-[OH;D1;+0:5]",
+                                            "mapped_reaction_smiles": "[CH3:1][C:2](=[O:3])[O:4][C@@H:5]1[C:6](=[O:7])[C@@:8]2([CH3:9])[C@H:10]([C@H:11]([O:12][C:13](=[O:14])[c:15]3[cH:16][cH:17][cH:18][cH:19][cH:20]3)[C@:21]3([OH:22])[CH2:23][C@H:24]([O:25][C:26](=[O:27])[C@H:28]([OH:29])[C@@H:30]([N+:31](=[O:63])[O-:64])[c:40]4[cH:41][cH:42][cH:43][cH:44][cH:45]4)[C:46]([CH3:47])=[C:48]1[C:49]3([CH3:50])[CH3:51])[C@:52]1([OH:53])[CH2:57][O:58][C@@H:59]1[CH2:60][C@@H:61]2[OH:62]>>[CH3:1][C:2](=[O:3])[O:32][C:33]([CH3:34])=[O:35].[OH:4][C@@H:5]1[C:6](=[O:7])[C@@:8]2([CH3:9])[C@H:10]([C@H:11]([O:12][C:13](=[O:14])[c:15]3[cH:16][cH:17][cH:18][cH:19][cH:20]3)[C@:21]3([OH:22])[CH2:23][C@H:24]([O:25][C:26](=[O:27])[C@H:28]([OH:29])[C@@H:30]([N+:31](=[O:63])[O-:64])[c:40]4[cH:41][cH:42][cH:43][cH:44][cH:45]4)[C:46]([CH3:47])=[C:48]1[C:49]3([CH3:50])[CH3:51])[C@:52]1([OH:53])[CH2:57][O:58][C@@H:59]1[CH2:60][C@@H:61]2[OH:62]"
+                                          },
+                                          "children": [
+                                            {
+                                              "type": "mol",
+                                              "hide": false,
+                                              "smiles": "CC(=O)OC(C)=O",
+                                              "is_chemical": true,
+                                              "in_stock": true
+                                            },
+                                            {
+                                              "type": "mol",
+                                              "hide": false,
+                                              "smiles": "CC1=C2[C@H](O)C(=O)[C@@]3(C)[C@H]([C@H](OC(=O)c4ccccc4)[C@](O)(C[C@@H]1OC(=O)[C@H](O)[C@H](c1ccccc1)[N+](=O)[O-])C2(C)C)[C@]1(O)CO[C@@H]1C[C@@H]3O",
+                                              "is_chemical": true,
+                                              "in_stock": false,
+                                              "children": [
+                                                {
+                                                  "type": "reaction",
+                                                  "hide": false,
+                                                  "smiles": "[C:1](=[O:2])([cH3:3])[O:5][CH3:4]>>O[C:1](=[O:2])[cH3:3].[CH3:4][O:5]",
+                                                  "is_reaction": true,
+                                                  "metadata": {
+                                                    "template_hash": "bf6bd9047791f3252d0082f87523bda9bf230f930fe417ac7de9fa8c502cbf89",
+                                                    "classification": "0.0 Unrecognized",
+                                                    "library_occurence": 6214,
+                                                    "policy_probability": 0.006300000008195639,
+                                                    "policy_probability_rank": 2,
+                                                    "policy_name": "uspto",
+                                                    "template_code": 31869,
+                                                    "template": "[C:4]-[O;H0;D2;+0:5]-[C;H0;D3;+0:1](=[O;D1;H0:2])-[c:3]>>O-[C;H0;D3;+0:1](=[O;D1;H0:2])-[c:3].[C:4]-[OH;D1;+0:5]",
+                                                    "mapped_reaction_smiles": "[OH:4][C@@H:5]1[C:6](=[O:7])[C@@:8]2([CH3:9])[C@H:10]([C@H:11]([O:12][C:13](=[O:14])[c:15]3[cH:16][cH:17][cH:18][cH:19][cH:20]3)[C@:21]3([OH:22])[CH2:23][C@H:24]([O:25][C:26](=[O:27])[C@H:28]([OH:29])[C@@H:30]([N+:31](=[O:63])[O-:64])[c:40]4[cH:41][cH:42][cH:43][cH:44][cH:45]4)[C:46]([CH3:47])=[C:48]1[C:49]3([CH3:50])[CH3:51])[C@:52]1([OH:53])[CH2:57][O:58][C@@H:59]1[CH2:60][C@@H:61]2[OH:62]>>[C:13](=[O:14])([c:15]1[cH:16][cH:17][cH:18][cH:19][cH:20]1)[OH:32].[OH:4][C@@H:5]1[C:6](=[O:7])[C@@:8]2([CH3:9])[C@H:10]([C@H:11]([OH:12])[C@:21]3([OH:22])[CH2:23][C@H:24]([O:25][C:26](=[O:27])[C@H:28]([OH:29])[C@@H:30]([N+:31](=[O:63])[O-:64])[c:40]4[cH:41][cH:42][cH:43][cH:44][cH:45]4)[C:46]([CH3:47])=[C:48]1[C:49]3([CH3:50])[CH3:51])[C@:52]1([OH:53])[CH2:57][O:58][C@@H:59]1[CH2:60][C@@H:61]2[OH:62]"
+                                                  },
+                                                  "children": [
+                                                    {
+                                                      "type": "mol",
+                                                      "hide": false,
+                                                      "smiles": "O=C(O)c1ccccc1",
+                                                      "is_chemical": true,
+                                                      "in_stock": true
+                                                    },
+                                                    {
+                                                      "type": "mol",
+                                                      "hide": false,
+                                                      "smiles": "CC1=C2[C@H](O)C(=O)[C@@]3(C)[C@H]([C@H](O)[C@](O)(C[C@@H]1OC(=O)[C@H](O)[C@H](c1ccccc1)[N+](=O)[O-])C2(C)C)[C@]1(O)CO[C@@H]1C[C@@H]3O",
+                                                      "is_chemical": true,
+                                                      "in_stock": false
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "route_id": 3,
+            "n_steps": 5,
+            "steps": [
+              {
+                "depth": 4,
+                "product": "CC1=C2[C@H](O)C(=O)[C@@]3(C)[C@H]([C@H](OC(=O)c4ccccc4)[C@](O)(C[C@@H]1OC(=O)[C@@H]1OC(=O)N[C@H]1c1ccccc1)C2(C)C)[C@]1(O)CO[C@@H]1C[C@@H]3O",
+                "reactants": [
+                  "O=C(O)c1ccccc1",
+                  "CC1=C2[C@H](O)C(=O)[C@@]3(C)[C@H]([C@H](O)[C@](O)(C[C@@H]1OC(=O)[C@@H]1OC(=O)N[C@H]1c1ccccc1)C2(C)C)[C@]1(O)CO[C@@H]1C[C@@H]3O"
+                ],
+                "rxn_smiles": "O=C(O)c1ccccc1.CC1=C2[C@H](O)C(=O)[C@@]3(C)[C@H]([C@H](O)[C@](O)(C[C@@H]1OC(=O)[C@@H]1OC(=O)N[C@H]1c1ccccc1)C2(C)C)[C@]1(O)CO[C@@H]1C[C@@H]3O>>CC1=C2[C@H](O)C(=O)[C@@]3(C)[C@H]([C@H](OC(=O)c4ccccc4)[C@](O)(C[C@@H]1OC(=O)[C@@H]1OC(=O)N[C@H]1c1ccccc1)C2(C)C)[C@]1(O)CO[C@@H]1C[C@@H]3O",
+                "metadata": {
+                  "template_hash": "bf6bd9047791f3252d0082f87523bda9bf230f930fe417ac7de9fa8c502cbf89",
+                  "classification": "0.0 Unrecognized",
+                  "library_occurence": 6214,
+                  "policy_probability": 0.03150000050663948,
+                  "policy_probability_rank": 1,
+                  "policy_name": "uspto",
+                  "template_code": 31869,
+                  "template": "[C:4]-[O;H0;D2;+0:5]-[C;H0;D3;+0:1](=[O;D1;H0:2])-[c:3]>>O-[C;H0;D3;+0:1](=[O;D1;H0:2])-[c:3].[C:4]-[OH;D1;+0:5]",
+                  "mapped_reaction_smiles": "[OH:4][C@@H:5]1[C:6](=[O:7])[C@@:8]2([CH3:9])[C@H:10]([C@H:11]([O:12][C:13](=[O:14])[c:15]3[cH:16][cH:17][cH:18][cH:19][cH:20]3)[C@:21]3([OH:22])[CH2:23][C@H:24]([O:25][C:26](=[O:27])[C@@H:28]4[O:29][C:63](=[O:64])[NH:31][C@H:30]4[c:40]4[cH:41][cH:42][cH:43][cH:44][cH:45]4)[C:46]([CH3:47])=[C:48]1[C:49]3([CH3:50])[CH3:51])[C@:52]1([OH:53])[CH2:57][O:58][C@@H:59]1[CH2:60][C@@H:61]2[OH:62]>>[C:13](=[O:14])([c:15]1[cH:16][cH:17][cH:18][cH:19][cH:20]1)[OH:32].[OH:4][C@@H:5]1[C:6](=[O:7])[C@@:8]2([CH3:9])[C@H:10]([C@H:11]([OH:12])[C@:21]3([OH:22])[CH2:23][C@H:24]([O:25][C:26](=[O:27])[C@@H:28]4[O:29][C:63](=[O:64])[NH:31][C@H:30]4[c:40]4[cH:41][cH:42][cH:43][cH:44][cH:45]4)[C:46]([CH3:47])=[C:48]1[C:49]3([CH3:50])[CH3:51])[C@:52]1([OH:53])[CH2:57][O:58][C@@H:59]1[CH2:60][C@@H:61]2[OH:62]"
+                },
+                "step_no": 1
+              },
+              {
+                "depth": 3,
+                "product": "CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@@H]4OC(=O)N[C@H]4c4ccccc4)C(C)=C1C3(C)C)[C@]1(O)CO[C@@H]1C[C@@H]2O",
+                "reactants": [
+                  "CC(=O)OC(C)=O",
+                  "CC1=C2[C@H](O)C(=O)[C@@]3(C)[C@H]([C@H](OC(=O)c4ccccc4)[C@](O)(C[C@@H]1OC(=O)[C@@H]1OC(=O)N[C@H]1c1ccccc1)C2(C)C)[C@]1(O)CO[C@@H]1C[C@@H]3O"
+                ],
+                "rxn_smiles": "CC(=O)OC(C)=O.CC1=C2[C@H](O)C(=O)[C@@]3(C)[C@H]([C@H](OC(=O)c4ccccc4)[C@](O)(C[C@@H]1OC(=O)[C@@H]1OC(=O)N[C@H]1c1ccccc1)C2(C)C)[C@]1(O)CO[C@@H]1C[C@@H]3O>>CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@@H]4OC(=O)N[C@H]4c4ccccc4)C(C)=C1C3(C)C)[C@]1(O)CO[C@@H]1C[C@@H]2O",
+                "metadata": {
+                  "template_hash": "c70310b513b456e3a2f1b530f0a36223ec587b28e8b269af2982a1c032133540",
+                  "classification": "0.0 Unrecognized",
+                  "library_occurence": 32,
+                  "policy_probability": 0.2410999983549118,
+                  "policy_probability_rank": 0,
+                  "policy_name": "uspto",
+                  "template_code": 33110,
+                  "template": "[C;D1;H3:2]-[C;H0;D3;+0:1](=[O;D1;H0:3])-[O;H0;D2;+0:7]-[C:6]-[C:5]=[O;D1;H0:4]>>C-C(=O)-O-[C;H0;D3;+0:1](-[C;D1;H3:2])=[O;D1;H0:3].[O;D1;H0:4]=[C:5]-[C:6]-[OH;D1;+0:7]",
+                  "mapped_reaction_smiles": "[CH3:1][C:2](=[O:3])[O:4][C@@H:5]1[C:6](=[O:7])[C@@:8]2([CH3:9])[C@H:10]([C@H:11]([O:12][C:13](=[O:14])[c:15]3[cH:16][cH:17][cH:18][cH:19][cH:20]3)[C@:21]3([OH:22])[CH2:23][C@H:24]([O:25][C:26](=[O:27])[C@@H:28]4[O:29][C:63](=[O:64])[NH:31][C@H:30]4[c:40]4[cH:41][cH:42][cH:43][cH:44][cH:45]4)[C:46]([CH3:47])=[C:48]1[C:49]3([CH3:50])[CH3:51])[C@:52]1([OH:53])[CH2:57][O:58][C@@H:59]1[CH2:60][C@@H:61]2[OH:62]>>[CH3:1][C:2](=[O:3])[O:32][C:33]([CH3:34])=[O:35].[OH:4][C@@H:5]1[C:6](=[O:7])[C@@:8]2([CH3:9])[C@H:10]([C@H:11]([O:12][C:13](=[O:14])[c:15]3[cH:16][cH:17][cH:18][cH:19][cH:20]3)[C@:21]3([OH:22])[CH2:23][C@H:24]([O:25][C:26](=[O:27])[C@@H:28]4[O:29][C:63](=[O:64])[NH:31][C@H:30]4[c:40]4[cH:41][cH:42][cH:43][cH:44][cH:45]4)[C:46]([CH3:47])=[C:48]1[C:49]3([CH3:50])[CH3:51])[C@:52]1([OH:53])[CH2:57][O:58][C@@H:59]1[CH2:60][C@@H:61]2[OH:62]"
+                },
+                "step_no": 2
+              },
+              {
+                "depth": 2,
+                "product": "CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@@H]4OC(=O)N[C@H]4c4ccccc4)C(C)=C1C3(C)C)[C@]1(OC(C)=O)CO[C@@H]1C[C@@H]2O",
+                "reactants": [
+                  "CC(=O)OC(C)=O",
+                  "CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@@H]4OC(=O)N[C@H]4c4ccccc4)C(C)=C1C3(C)C)[C@]1(O)CO[C@@H]1C[C@@H]2O"
+                ],
+                "rxn_smiles": "CC(=O)OC(C)=O.CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@@H]4OC(=O)N[C@H]4c4ccccc4)C(C)=C1C3(C)C)[C@]1(O)CO[C@@H]1C[C@@H]2O>>CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@@H]4OC(=O)N[C@H]4c4ccccc4)C(C)=C1C3(C)C)[C@]1(OC(C)=O)CO[C@@H]1C[C@@H]2O",
+                "metadata": {
+                  "template_hash": "f388b9ae68760cceebac1ffb451da0d99ece81faca55723aee198c8da8b813f3",
+                  "classification": "0.0 Unrecognized",
+                  "library_occurence": 2220,
+                  "policy_probability": 0.1704999953508377,
+                  "policy_probability_rank": 1,
+                  "policy_name": "uspto",
+                  "template_code": 40432,
+                  "template": "[C:4]-[O;H0;D2;+0:5]-[C;H0;D3;+0:1](-[C;D1;H3:2])=[O;D1;H0:3]>>C-C(=O)-O-[C;H0;D3;+0:1](-[C;D1;H3:2])=[O;D1;H0:3].[C:4]-[OH;D1;+0:5]",
+                  "mapped_reaction_smiles": "[CH3:1][C:2](=[O:3])[O:4][C@@H:5]1[C:6](=[O:7])[C@@:8]2([CH3:9])[C@H:10]([C@H:11]([O:12][C:13](=[O:14])[c:15]3[cH:16][cH:17][cH:18][cH:19][cH:20]3)[C@:21]3([OH:22])[CH2:23][C@H:24]([O:25][C:26](=[O:27])[C@@H:28]4[O:29][C:63](=[O:64])[NH:31][C@H:30]4[c:40]4[cH:41][cH:42][cH:43][cH:44][cH:45]4)[C:46]([CH3:47])=[C:48]1[C:49]3([CH3:50])[CH3:51])[C@:52]1([O:53][C:54]([CH3:55])=[O:56])[CH2:57][O:58][C@@H:59]1[CH2:60][C@@H:61]2[OH:62]>>[C:54]([CH3:55])(=[O:56])[O:65][C:66]([CH3:67])=[O:68].[CH3:1][C:2](=[O:3])[O:4][C@@H:5]1[C:6](=[O:7])[C@@:8]2([CH3:9])[C@H:10]([C@H:11]([O:12][C:13](=[O:14])[c:15]3[cH:16][cH:17][cH:18][cH:19][cH:20]3)[C@:21]3([OH:22])[CH2:23][C@H:24]([O:25][C:26](=[O:27])[C@@H:28]4[O:29][C:63](=[O:64])[NH:31][C@H:30]4[c:40]4[cH:41][cH:42][cH:43][cH:44][cH:45]4)[C:46]([CH3:47])=[C:48]1[C:49]3([CH3:50])[CH3:51])[C@:52]1([OH:53])[CH2:57][O:58][C@@H:59]1[CH2:60][C@@H:61]2[OH:62]"
+                },
+                "step_no": 3
+              },
+              {
+                "depth": 1,
+                "product": "CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@H](O)[C@@H](N)c4ccccc4)C(C)=C1C3(C)C)[C@]1(OC(C)=O)CO[C@@H]1C[C@@H]2O",
+                "reactants": [
+                  "CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@@H]4OC(=O)N[C@H]4c4ccccc4)C(C)=C1C3(C)C)[C@]1(OC(C)=O)CO[C@@H]1C[C@@H]2O"
+                ],
+                "rxn_smiles": "CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@@H]4OC(=O)N[C@H]4c4ccccc4)C(C)=C1C3(C)C)[C@]1(OC(C)=O)CO[C@@H]1C[C@@H]2O>>CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@H](O)[C@@H](N)c4ccccc4)C(C)=C1C3(C)C)[C@]1(OC(C)=O)CO[C@@H]1C[C@@H]2O",
+                "metadata": {
+                  "template_hash": "61acea18fcd4c9c77ece51f71cb95abd92b4ecdebfb4b201413365dbe75a47b2",
+                  "classification": "0.0 Unrecognized",
+                  "library_occurence": 134,
+                  "policy_probability": 0.0066999997943639755,
+                  "policy_probability_rank": 13,
+                  "policy_name": "uspto",
+                  "template_code": 16326,
+                  "template": "[NH2;D1;+0:1]-[C:2]-[C:3]-[OH;D1;+0:4]>>O=C1-[NH;D2;+0:1]-[C:2]-[C:3]-[O;H0;D2;+0:4]-1",
+                  "mapped_reaction_smiles": "[CH3:1][C:2](=[O:3])[O:4][C@@H:5]1[C:6](=[O:7])[C@@:8]2([CH3:9])[C@H:10]([C@H:11]([O:12][C:13](=[O:14])[c:15]3[cH:16][cH:17][cH:18][cH:19][cH:20]3)[C@:21]3([OH:22])[CH2:23][C@H:24]([O:25][C:26](=[O:27])[C@H:28]([OH:29])[C@@H:30]([NH2:31])[c:40]4[cH:41][cH:42][cH:43][cH:44][cH:45]4)[C:46]([CH3:47])=[C:48]1[C:49]3([CH3:50])[CH3:51])[C@:52]1([O:53][C:54]([CH3:55])=[O:56])[CH2:57][O:58][C@@H:59]1[CH2:60][C@@H:61]2[OH:62]>>[CH3:1][C:2](=[O:3])[O:4][C@@H:5]1[C:6](=[O:7])[C@@:8]2([CH3:9])[C@H:10]([C@H:11]([O:12][C:13](=[O:14])[c:15]3[cH:16][cH:17][cH:18][cH:19][cH:20]3)[C@:21]3([OH:22])[CH2:23][C@H:24]([O:25][C:26](=[O:27])[C@@H:28]4[O:29][C:63](=[O:64])[NH:31][C@H:30]4[c:40]4[cH:41][cH:42][cH:43][cH:44][cH:45]4)[C:46]([CH3:47])=[C:48]1[C:49]3([CH3:50])[CH3:51])[C@:52]1([O:53][C:54]([CH3:55])=[O:56])[CH2:57][O:58][C@@H:59]1[CH2:60][C@@H:61]2[OH:62]"
+                },
+                "step_no": 4
+              },
+              {
+                "depth": 0,
+                "product": "CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@H](O)[C@@H](NC(=O)c4ccccc4)c4ccccc4)C(C)=C1C3(C)C)[C@]1(OC(C)=O)CO[C@@H]1C[C@@H]2O",
+                "reactants": [
+                  "O=C(O)c1ccccc1",
+                  "CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@H](O)[C@@H](N)c4ccccc4)C(C)=C1C3(C)C)[C@]1(OC(C)=O)CO[C@@H]1C[C@@H]2O"
+                ],
+                "rxn_smiles": "O=C(O)c1ccccc1.CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@H](O)[C@@H](N)c4ccccc4)C(C)=C1C3(C)C)[C@]1(OC(C)=O)CO[C@@H]1C[C@@H]2O>>CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@H](O)[C@@H](NC(=O)c4ccccc4)c4ccccc4)C(C)=C1C3(C)C)[C@]1(OC(C)=O)CO[C@@H]1C[C@@H]2O",
+                "metadata": {
+                  "template_hash": "6edddb96acff29882c350d455506be3262813b4f8d724f3b689c4f37027e384c",
+                  "classification": "0.0 Unrecognized",
+                  "library_occurence": 15277,
+                  "policy_probability": 0.021199999377131462,
+                  "policy_probability_rank": 3,
+                  "policy_name": "uspto",
+                  "template_code": 18509,
+                  "template": "[C:4]-[NH;D2;+0:5]-[C;H0;D3;+0:1](=[O;D1;H0:2])-[c:3]>>O-[C;H0;D3;+0:1](=[O;D1;H0:2])-[c:3].[C:4]-[NH2;D1;+0:5]",
+                  "mapped_reaction_smiles": "[CH3:1][C:2](=[O:3])[O:4][C@@H:5]1[C:6](=[O:7])[C@@:8]2([CH3:9])[C@H:10]([C@H:11]([O:12][C:13](=[O:14])[c:15]3[cH:16][cH:17][cH:18][cH:19][cH:20]3)[C@:21]3([OH:22])[CH2:23][C@H:24]([O:25][C:26](=[O:27])[C@H:28]([OH:29])[C@@H:30]([NH:31][C:32](=[O:33])[c:34]4[cH:35][cH:36][cH:37][cH:38][cH:39]4)[c:40]4[cH:41][cH:42][cH:43][cH:44][cH:45]4)[C:46]([CH3:47])=[C:48]1[C:49]3([CH3:50])[CH3:51])[C@:52]1([O:53][C:54]([CH3:55])=[O:56])[CH2:57][O:58][C@@H:59]1[CH2:60][C@@H:61]2[OH:62]>>[C:32](=[O:33])([c:34]1[cH:35][cH:36][cH:37][cH:38][cH:39]1)[OH:63].[CH3:1][C:2](=[O:3])[O:4][C@@H:5]1[C:6](=[O:7])[C@@:8]2([CH3:9])[C@H:10]([C@H:11]([O:12][C:13](=[O:14])[c:15]3[cH:16][cH:17][cH:18][cH:19][cH:20]3)[C@:21]3([OH:22])[CH2:23][C@H:24]([O:25][C:26](=[O:27])[C@H:28]([OH:29])[C@@H:30]([NH2:31])[c:40]4[cH:41][cH:42][cH:43][cH:44][cH:45]4)[C:46]([CH3:47])=[C:48]1[C:49]3([CH3:50])[CH3:51])[C@:52]1([O:53][C:54]([CH3:55])=[O:56])[CH2:57][O:58][C@@H:59]1[CH2:60][C@@H:61]2[OH:62]"
+                },
+                "step_no": 5
+              }
+            ],
+            "starting_materials": [
+              "O=C(O)c1ccccc1",
+              "CC(=O)OC(C)=O",
+              "CC(=O)OC(C)=O",
+              "O=C(O)c1ccccc1",
+              "CC1=C2[C@H](O)C(=O)[C@@]3(C)[C@H]([C@H](O)[C@](O)(C[C@@H]1OC(=O)[C@@H]1OC(=O)N[C@H]1c1ccccc1)C2(C)C)[C@]1(O)CO[C@@H]1C[C@@H]3O"
+            ],
+            "scores": {
+              "state score": 0.7734470710684997
+            },
+            "tree": {
+              "type": "mol",
+              "hide": false,
+              "smiles": "CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@H](O)[C@@H](NC(=O)c4ccccc4)c4ccccc4)C(C)=C1C3(C)C)[C@]1(OC(C)=O)CO[C@@H]1C[C@@H]2O",
+              "is_chemical": true,
+              "in_stock": false,
+              "children": [
+                {
+                  "type": "reaction",
+                  "hide": false,
+                  "smiles": "[C:1](=[O:2])([cH3:3])[N:5][CH3:4]>>O[C:1](=[O:2])[cH3:3].[CH3:4][N:5]",
+                  "is_reaction": true,
+                  "metadata": {
+                    "template_hash": "6edddb96acff29882c350d455506be3262813b4f8d724f3b689c4f37027e384c",
+                    "classification": "0.0 Unrecognized",
+                    "library_occurence": 15277,
+                    "policy_probability": 0.021199999377131462,
+                    "policy_probability_rank": 3,
+                    "policy_name": "uspto",
+                    "template_code": 18509,
+                    "template": "[C:4]-[NH;D2;+0:5]-[C;H0;D3;+0:1](=[O;D1;H0:2])-[c:3]>>O-[C;H0;D3;+0:1](=[O;D1;H0:2])-[c:3].[C:4]-[NH2;D1;+0:5]",
+                    "mapped_reaction_smiles": "[CH3:1][C:2](=[O:3])[O:4][C@@H:5]1[C:6](=[O:7])[C@@:8]2([CH3:9])[C@H:10]([C@H:11]([O:12][C:13](=[O:14])[c:15]3[cH:16][cH:17][cH:18][cH:19][cH:20]3)[C@:21]3([OH:22])[CH2:23][C@H:24]([O:25][C:26](=[O:27])[C@H:28]([OH:29])[C@@H:30]([NH:31][C:32](=[O:33])[c:34]4[cH:35][cH:36][cH:37][cH:38][cH:39]4)[c:40]4[cH:41][cH:42][cH:43][cH:44][cH:45]4)[C:46]([CH3:47])=[C:48]1[C:49]3([CH3:50])[CH3:51])[C@:52]1([O:53][C:54]([CH3:55])=[O:56])[CH2:57][O:58][C@@H:59]1[CH2:60][C@@H:61]2[OH:62]>>[C:32](=[O:33])([c:34]1[cH:35][cH:36][cH:37][cH:38][cH:39]1)[OH:63].[CH3:1][C:2](=[O:3])[O:4][C@@H:5]1[C:6](=[O:7])[C@@:8]2([CH3:9])[C@H:10]([C@H:11]([O:12][C:13](=[O:14])[c:15]3[cH:16][cH:17][cH:18][cH:19][cH:20]3)[C@:21]3([OH:22])[CH2:23][C@H:24]([O:25][C:26](=[O:27])[C@H:28]([OH:29])[C@@H:30]([NH2:31])[c:40]4[cH:41][cH:42][cH:43][cH:44][cH:45]4)[C:46]([CH3:47])=[C:48]1[C:49]3([CH3:50])[CH3:51])[C@:52]1([O:53][C:54]([CH3:55])=[O:56])[CH2:57][O:58][C@@H:59]1[CH2:60][C@@H:61]2[OH:62]"
+                  },
+                  "children": [
+                    {
+                      "type": "mol",
+                      "hide": false,
+                      "smiles": "O=C(O)c1ccccc1",
+                      "is_chemical": true,
+                      "in_stock": true
+                    },
+                    {
+                      "type": "mol",
+                      "hide": false,
+                      "smiles": "CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@H](O)[C@@H](N)c4ccccc4)C(C)=C1C3(C)C)[C@]1(OC(C)=O)CO[C@@H]1C[C@@H]2O",
+                      "is_chemical": true,
+                      "in_stock": false,
+                      "children": [
+                        {
+                          "type": "reaction",
+                          "hide": false,
+                          "smiles": "[N:1][CH2:2][CH2:3][O:4]>>O=C1[N:1][CH2:2][CH2:3][O:4]1",
+                          "is_reaction": true,
+                          "metadata": {
+                            "template_hash": "61acea18fcd4c9c77ece51f71cb95abd92b4ecdebfb4b201413365dbe75a47b2",
+                            "classification": "0.0 Unrecognized",
+                            "library_occurence": 134,
+                            "policy_probability": 0.0066999997943639755,
+                            "policy_probability_rank": 13,
+                            "policy_name": "uspto",
+                            "template_code": 16326,
+                            "template": "[NH2;D1;+0:1]-[C:2]-[C:3]-[OH;D1;+0:4]>>O=C1-[NH;D2;+0:1]-[C:2]-[C:3]-[O;H0;D2;+0:4]-1",
+                            "mapped_reaction_smiles": "[CH3:1][C:2](=[O:3])[O:4][C@@H:5]1[C:6](=[O:7])[C@@:8]2([CH3:9])[C@H:10]([C@H:11]([O:12][C:13](=[O:14])[c:15]3[cH:16][cH:17][cH:18][cH:19][cH:20]3)[C@:21]3([OH:22])[CH2:23][C@H:24]([O:25][C:26](=[O:27])[C@H:28]([OH:29])[C@@H:30]([NH2:31])[c:40]4[cH:41][cH:42][cH:43][cH:44][cH:45]4)[C:46]([CH3:47])=[C:48]1[C:49]3([CH3:50])[CH3:51])[C@:52]1([O:53][C:54]([CH3:55])=[O:56])[CH2:57][O:58][C@@H:59]1[CH2:60][C@@H:61]2[OH:62]>>[CH3:1][C:2](=[O:3])[O:4][C@@H:5]1[C:6](=[O:7])[C@@:8]2([CH3:9])[C@H:10]([C@H:11]([O:12][C:13](=[O:14])[c:15]3[cH:16][cH:17][cH:18][cH:19][cH:20]3)[C@:21]3([OH:22])[CH2:23][C@H:24]([O:25][C:26](=[O:27])[C@@H:28]4[O:29][C:63](=[O:64])[NH:31][C@H:30]4[c:40]4[cH:41][cH:42][cH:43][cH:44][cH:45]4)[C:46]([CH3:47])=[C:48]1[C:49]3([CH3:50])[CH3:51])[C@:52]1([O:53][C:54]([CH3:55])=[O:56])[CH2:57][O:58][C@@H:59]1[CH2:60][C@@H:61]2[OH:62]"
+                          },
+                          "children": [
+                            {
+                              "type": "mol",
+                              "hide": false,
+                              "smiles": "CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@@H]4OC(=O)N[C@H]4c4ccccc4)C(C)=C1C3(C)C)[C@]1(OC(C)=O)CO[C@@H]1C[C@@H]2O",
+                              "is_chemical": true,
+                              "in_stock": false,
+                              "children": [
+                                {
+                                  "type": "reaction",
+                                  "hide": false,
+                                  "smiles": "[C:1]([CH3:2])(=[O:3])[O:5][CH3:4]>>CC(=O)O[C:1]([CH3:2])=[O:3].[CH3:4][O:5]",
+                                  "is_reaction": true,
+                                  "metadata": {
+                                    "template_hash": "f388b9ae68760cceebac1ffb451da0d99ece81faca55723aee198c8da8b813f3",
+                                    "classification": "0.0 Unrecognized",
+                                    "library_occurence": 2220,
+                                    "policy_probability": 0.1704999953508377,
+                                    "policy_probability_rank": 1,
+                                    "policy_name": "uspto",
+                                    "template_code": 40432,
+                                    "template": "[C:4]-[O;H0;D2;+0:5]-[C;H0;D3;+0:1](-[C;D1;H3:2])=[O;D1;H0:3]>>C-C(=O)-O-[C;H0;D3;+0:1](-[C;D1;H3:2])=[O;D1;H0:3].[C:4]-[OH;D1;+0:5]",
+                                    "mapped_reaction_smiles": "[CH3:1][C:2](=[O:3])[O:4][C@@H:5]1[C:6](=[O:7])[C@@:8]2([CH3:9])[C@H:10]([C@H:11]([O:12][C:13](=[O:14])[c:15]3[cH:16][cH:17][cH:18][cH:19][cH:20]3)[C@:21]3([OH:22])[CH2:23][C@H:24]([O:25][C:26](=[O:27])[C@@H:28]4[O:29][C:63](=[O:64])[NH:31][C@H:30]4[c:40]4[cH:41][cH:42][cH:43][cH:44][cH:45]4)[C:46]([CH3:47])=[C:48]1[C:49]3([CH3:50])[CH3:51])[C@:52]1([O:53][C:54]([CH3:55])=[O:56])[CH2:57][O:58][C@@H:59]1[CH2:60][C@@H:61]2[OH:62]>>[C:54]([CH3:55])(=[O:56])[O:65][C:66]([CH3:67])=[O:68].[CH3:1][C:2](=[O:3])[O:4][C@@H:5]1[C:6](=[O:7])[C@@:8]2([CH3:9])[C@H:10]([C@H:11]([O:12][C:13](=[O:14])[c:15]3[cH:16][cH:17][cH:18][cH:19][cH:20]3)[C@:21]3([OH:22])[CH2:23][C@H:24]([O:25][C:26](=[O:27])[C@@H:28]4[O:29][C:63](=[O:64])[NH:31][C@H:30]4[c:40]4[cH:41][cH:42][cH:43][cH:44][cH:45]4)[C:46]([CH3:47])=[C:48]1[C:49]3([CH3:50])[CH3:51])[C@:52]1([OH:53])[CH2:57][O:58][C@@H:59]1[CH2:60][C@@H:61]2[OH:62]"
+                                  },
+                                  "children": [
+                                    {
+                                      "type": "mol",
+                                      "hide": false,
+                                      "smiles": "CC(=O)OC(C)=O",
+                                      "is_chemical": true,
+                                      "in_stock": true
+                                    },
+                                    {
+                                      "type": "mol",
+                                      "hide": false,
+                                      "smiles": "CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@@H]4OC(=O)N[C@H]4c4ccccc4)C(C)=C1C3(C)C)[C@]1(O)CO[C@@H]1C[C@@H]2O",
+                                      "is_chemical": true,
+                                      "in_stock": false,
+                                      "children": [
+                                        {
+                                          "type": "reaction",
+                                          "hide": false,
+                                          "smiles": "[C:1]([CH3:2])(=[O:3])[O:7][CH2:6][CH:5]=[O:4]>>CC(=O)O[C:1]([CH3:2])=[O:3].[O:4]=[CH:5][CH2:6][O:7]",
+                                          "is_reaction": true,
+                                          "metadata": {
+                                            "template_hash": "c70310b513b456e3a2f1b530f0a36223ec587b28e8b269af2982a1c032133540",
+                                            "classification": "0.0 Unrecognized",
+                                            "library_occurence": 32,
+                                            "policy_probability": 0.2410999983549118,
+                                            "policy_probability_rank": 0,
+                                            "policy_name": "uspto",
+                                            "template_code": 33110,
+                                            "template": "[C;D1;H3:2]-[C;H0;D3;+0:1](=[O;D1;H0:3])-[O;H0;D2;+0:7]-[C:6]-[C:5]=[O;D1;H0:4]>>C-C(=O)-O-[C;H0;D3;+0:1](-[C;D1;H3:2])=[O;D1;H0:3].[O;D1;H0:4]=[C:5]-[C:6]-[OH;D1;+0:7]",
+                                            "mapped_reaction_smiles": "[CH3:1][C:2](=[O:3])[O:4][C@@H:5]1[C:6](=[O:7])[C@@:8]2([CH3:9])[C@H:10]([C@H:11]([O:12][C:13](=[O:14])[c:15]3[cH:16][cH:17][cH:18][cH:19][cH:20]3)[C@:21]3([OH:22])[CH2:23][C@H:24]([O:25][C:26](=[O:27])[C@@H:28]4[O:29][C:63](=[O:64])[NH:31][C@H:30]4[c:40]4[cH:41][cH:42][cH:43][cH:44][cH:45]4)[C:46]([CH3:47])=[C:48]1[C:49]3([CH3:50])[CH3:51])[C@:52]1([OH:53])[CH2:57][O:58][C@@H:59]1[CH2:60][C@@H:61]2[OH:62]>>[CH3:1][C:2](=[O:3])[O:32][C:33]([CH3:34])=[O:35].[OH:4][C@@H:5]1[C:6](=[O:7])[C@@:8]2([CH3:9])[C@H:10]([C@H:11]([O:12][C:13](=[O:14])[c:15]3[cH:16][cH:17][cH:18][cH:19][cH:20]3)[C@:21]3([OH:22])[CH2:23][C@H:24]([O:25][C:26](=[O:27])[C@@H:28]4[O:29][C:63](=[O:64])[NH:31][C@H:30]4[c:40]4[cH:41][cH:42][cH:43][cH:44][cH:45]4)[C:46]([CH3:47])=[C:48]1[C:49]3([CH3:50])[CH3:51])[C@:52]1([OH:53])[CH2:57][O:58][C@@H:59]1[CH2:60][C@@H:61]2[OH:62]"
+                                          },
+                                          "children": [
+                                            {
+                                              "type": "mol",
+                                              "hide": false,
+                                              "smiles": "CC(=O)OC(C)=O",
+                                              "is_chemical": true,
+                                              "in_stock": true
+                                            },
+                                            {
+                                              "type": "mol",
+                                              "hide": false,
+                                              "smiles": "CC1=C2[C@H](O)C(=O)[C@@]3(C)[C@H]([C@H](OC(=O)c4ccccc4)[C@](O)(C[C@@H]1OC(=O)[C@@H]1OC(=O)N[C@H]1c1ccccc1)C2(C)C)[C@]1(O)CO[C@@H]1C[C@@H]3O",
+                                              "is_chemical": true,
+                                              "in_stock": false,
+                                              "children": [
+                                                {
+                                                  "type": "reaction",
+                                                  "hide": false,
+                                                  "smiles": "[C:1](=[O:2])([cH3:3])[O:5][CH3:4]>>O[C:1](=[O:2])[cH3:3].[CH3:4][O:5]",
+                                                  "is_reaction": true,
+                                                  "metadata": {
+                                                    "template_hash": "bf6bd9047791f3252d0082f87523bda9bf230f930fe417ac7de9fa8c502cbf89",
+                                                    "classification": "0.0 Unrecognized",
+                                                    "library_occurence": 6214,
+                                                    "policy_probability": 0.03150000050663948,
+                                                    "policy_probability_rank": 1,
+                                                    "policy_name": "uspto",
+                                                    "template_code": 31869,
+                                                    "template": "[C:4]-[O;H0;D2;+0:5]-[C;H0;D3;+0:1](=[O;D1;H0:2])-[c:3]>>O-[C;H0;D3;+0:1](=[O;D1;H0:2])-[c:3].[C:4]-[OH;D1;+0:5]",
+                                                    "mapped_reaction_smiles": "[OH:4][C@@H:5]1[C:6](=[O:7])[C@@:8]2([CH3:9])[C@H:10]([C@H:11]([O:12][C:13](=[O:14])[c:15]3[cH:16][cH:17][cH:18][cH:19][cH:20]3)[C@:21]3([OH:22])[CH2:23][C@H:24]([O:25][C:26](=[O:27])[C@@H:28]4[O:29][C:63](=[O:64])[NH:31][C@H:30]4[c:40]4[cH:41][cH:42][cH:43][cH:44][cH:45]4)[C:46]([CH3:47])=[C:48]1[C:49]3([CH3:50])[CH3:51])[C@:52]1([OH:53])[CH2:57][O:58][C@@H:59]1[CH2:60][C@@H:61]2[OH:62]>>[C:13](=[O:14])([c:15]1[cH:16][cH:17][cH:18][cH:19][cH:20]1)[OH:32].[OH:4][C@@H:5]1[C:6](=[O:7])[C@@:8]2([CH3:9])[C@H:10]([C@H:11]([OH:12])[C@:21]3([OH:22])[CH2:23][C@H:24]([O:25][C:26](=[O:27])[C@@H:28]4[O:29][C:63](=[O:64])[NH:31][C@H:30]4[c:40]4[cH:41][cH:42][cH:43][cH:44][cH:45]4)[C:46]([CH3:47])=[C:48]1[C:49]3([CH3:50])[CH3:51])[C@:52]1([OH:53])[CH2:57][O:58][C@@H:59]1[CH2:60][C@@H:61]2[OH:62]"
+                                                  },
+                                                  "children": [
+                                                    {
+                                                      "type": "mol",
+                                                      "hide": false,
+                                                      "smiles": "O=C(O)c1ccccc1",
+                                                      "is_chemical": true,
+                                                      "in_stock": true
+                                                    },
+                                                    {
+                                                      "type": "mol",
+                                                      "hide": false,
+                                                      "smiles": "CC1=C2[C@H](O)C(=O)[C@@]3(C)[C@H]([C@H](O)[C@](O)(C[C@@H]1OC(=O)[C@@H]1OC(=O)N[C@H]1c1ccccc1)C2(C)C)[C@]1(O)CO[C@@H]1C[C@@H]3O",
+                                                      "is_chemical": true,
+                                                      "in_stock": false
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ],
+        "statistics": {
+          "target": "CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@H](O)[C@@H](NC(=O)c4ccccc4)c4ccccc4)C(C)=C1C3(C)C)[C@]1(OC(C)=O)CO[C@@H]1C[C@@H]2O",
+          "search_time": 48.563175439834595,
+          "first_solution_time": 0,
+          "first_solution_iteration": 0,
+          "number_of_nodes": 2975,
+          "max_transforms": 6,
+          "max_children": 31,
+          "number_of_routes": 1344,
+          "number_of_solved_routes": 0,
+          "top_score": 0.7734470710684997,
+          "is_solved": false,
+          "number_of_steps": 5,
+          "number_of_precursors": 5,
+          "number_of_precursors_in_stock": 4,
+          "precursors_in_stock": "CC(=O)OC(C)=O, CC(=O)OC(C)=O, O=C(O)c1ccccc1, O=C(O)c1ccccc1",
+          "precursors_not_in_stock": "CC1=C2[C@H](O)C(=O)[C@@]3(C)[C@H]([C@H](O)[C@](O)(C[C@@H]1OC(=O)[C@H](O)[C@@H](NC(=O)c1ccccc1)c1ccccc1)C2(C)C)[C@]1(O)CO[C@@H]1C[C@@H]3O",
+          "precursors_availability": "zinc;zinc;zinc;zinc;Not in stock",
+          "policy_used_counts": {
+            "uspto": 2974
+          },
+          "profiling": {
+            "expansion_calls": 1631,
+            "reactants_generations": 6225,
+            "iterations": 400
+          }
+        },
+        "target": "CC1=C2[C@@H](C(=O)[C@@]3([C@H](C[C@@H]4[C@]([C@H]3[C@@H]([C@@](C2(C)C)(C[C@@H]1OC(=O)[C@@H]([C@H](c1ccccc1)NC(=O)c1ccccc1)O)O)OC(=O)c1ccccc1)(CO4)OC(=O)C)O)C)OC(=O)C"
+      },
+      "error": null,
+      "runtime_s": 53.99,
+      "log": [
+        "time_limit=240 적용",
+        "iteration_limit=400 적용",
+        "선택됨: zinc",
+        "선택됨: uspto",
+        "filter_policy=uspto 적용"
+      ]
+    }
+  },
+  "routes": [
+    {
+      "route_id": 1,
+      "n_steps": 5,
+      "starting_materials": [
+        "CC(=O)OC(C)=O",
+        "CC(=O)OC(C)=O",
+        "O=C(O)c1ccccc1",
+        "O=C(O)c1ccccc1",
+        "CC1=C2[C@H](O)C(=O)[C@@]3(C)[C@H]([C@H](O)[C@](O)(C[C@@H]1OC(=O)[C@H](O)[C@@H](NC(=O)c1ccccc1)c1ccccc1)C2(C)C)[C@]1(O)CO[C@@H]1C[C@@H]3O"
+      ],
+      "scores": {
+        "state score": 0.7734470710684997
+      },
+      "steps": [
+        {
+          "step_no": 1,
+          "rxn_smiles": "O=C(O)c1ccccc1.CC1=C2[C@H](O)C(=O)[C@@]3(C)[C@H]([C@H](O)[C@](O)(C[C@@H]1OC(=O)[C@H](O)[C@@H](NC(=O)c1ccccc1)c1ccccc1)C2(C)C)[C@]1(O)CO[C@@H]1C[C@@H]3O>>CC1=C2[C@H](O)C(=O)[C@@]3(C)[C@H]([C@H](O)[C@](O)(C[C@@H]1OC(=O)[C@H](OC(=O)c1ccccc1)[C@@H](NC(=O)c1ccccc1)c1ccccc1)C2(C)C)[C@]1(O)CO[C@@H]1C[C@@H]3O",
+          "reactants": [
+            "O=C(O)c1ccccc1",
+            "CC1=C2[C@H](O)C(=O)[C@@]3(C)[C@H]([C@H](O)[C@](O)(C[C@@H]1OC(=O)[C@H](O)[C@@H](NC(=O)c1ccccc1)c1ccccc1)C2(C)C)[C@]1(O)CO[C@@H]1C[C@@H]3O"
+          ],
+          "product": "CC1=C2[C@H](O)C(=O)[C@@]3(C)[C@H]([C@H](O)[C@](O)(C[C@@H]1OC(=O)[C@H](OC(=O)c1ccccc1)[C@@H](NC(=O)c1ccccc1)c1ccccc1)C2(C)C)[C@]1(O)CO[C@@H]1C[C@@H]3O",
+          "reaction_class": {
+            "name": "카보닐 환원",
+            "key": "carbonyl_reduction",
+            "confidence": "medium",
+            "yield_model_domain": "out_of_domain",
+            "evidence": [
+              "카복실산/에스터/알데하이드가 생성물에서 알코올로 전환됨"
+            ],
+            "alternatives": [],
+            "notes": "LiAlH4, NaBH4 등 환원제 사용. 산출율 모델 학습 도메인 밖."
+          },
+          "conditions": {
+            "stage": "conditions",
+            "backend": "rule_based_fallback",
+            "status": "fallback",
+            "data": {
+              "conditions": {
+                "catalyst": "미상",
+                "ligand": "미상",
+                "base": "미상",
+                "solvent": "미상",
+                "temperature_c": "미상",
+                "atmosphere": "미상",
+                "basis": "해당 반응 유형에 대한 참조 조건이 정의돼 있지 않음"
+              },
+              "reaction_class": {
+                "name": "카보닐 환원",
+                "key": "carbonyl_reduction",
+                "confidence": "medium",
+                "yield_model_domain": "out_of_domain",
+                "evidence": [
+                  "카복실산/에스터/알데하이드가 생성물에서 알코올로 전환됨"
+                ],
+                "alternatives": [],
+                "notes": "LiAlH4, NaBH4 등 환원제 사용. 산출율 모델 학습 도메인 밖."
+              }
+            },
+            "error": "PARROT_CMD 환경변수가 설정되지 않아 조건 예측 모델을 호출하지 않았습니다. 문헌 표준 조건표로 대체했습니다.",
+            "runtime_s": 0.0,
+            "log": []
+          },
+          "yield": {
+            "stage": "yield",
+            "backend": "rxn_yields",
+            "status": "skipped",
+            "data": {
+              "reaction_class": {
+                "name": "카보닐 환원",
+                "key": "carbonyl_reduction",
+                "confidence": "medium",
+                "yield_model_domain": "out_of_domain",
+                "evidence": [
+                  "카복실산/에스터/알데하이드가 생성물에서 알코올로 전환됨"
+                ],
+                "alternatives": [],
+                "notes": "LiAlH4, NaBH4 등 환원제 사용. 산출율 모델 학습 도메인 밖."
+              },
+              "domain": "out_of_domain",
+              "predicted_yield": null,
+              "reason": "학습 도메인(Buchwald–Hartwig / Suzuki–Miyaura) 밖의 반응"
+            },
+            "error": "이 단계는 산출율 모델의 학습 도메인에 속하지 않아 예측을 수행하지 않았습니다.",
+            "runtime_s": 0.0,
+            "log": []
+          },
+          "figure": "route_1/step_01.png",
+          "template_metadata": {
+            "template_hash": "bf6bd9047791f3252d0082f87523bda9bf230f930fe417ac7de9fa8c502cbf89",
+            "classification": "0.0 Unrecognized",
+            "library_occurence": 6214,
+            "policy_probability": 0.004000000189989805,
+            "policy_probability_rank": 7,
+            "policy_name": "uspto",
+            "template_code": 31869,
+            "template": "[C:4]-[O;H0;D2;+0:5]-[C;H0;D3;+0:1](=[O;D1;H0:2])-[c:3]>>O-[C;H0;D3;+0:1](=[O;D1;H0:2])-[c:3].[C:4]-[OH;D1;+0:5]",
+            "mapped_reaction_smiles": "[OH:4][C@@H:5]1[C:6](=[O:7])[C@@:8]2([CH3:9])[C@H:10]([C@H:11]([OH:12])[C@:21]3([OH:22])[CH2:23][C@H:24]([O:25][C:26](=[O:27])[C@H:28]([O:29][C:63](=[O:64])[c:65]4[cH:66][cH:67][cH:68][cH:69][cH:70]4)[C@@H:30]([NH:31][C:32](=[O:33])[c:34]4[cH:35][cH:36][cH:37][cH:38][cH:39]4)[c:40]4[cH:41][cH:42][cH:43][cH:44][cH:45]4)[C:46]([CH3:47])=[C:48]1[C:49]3([CH3:50])[CH3:51])[C@:52]1([OH:53])[CH2:57][O:58][C@@H:59]1[CH2:60][C@@H:61]2[OH:62]>>[C:63](=[O:64])([c:65]1[cH:66][cH:67][cH:68][cH:69][cH:70]1)[OH:71].[OH:4][C@@H:5]1[C:6](=[O:7])[C@@:8]2([CH3:9])[C@H:10]([C@H:11]([OH:12])[C@:21]3([OH:22])[CH2:23][C@H:24]([O:25][C:26](=[O:27])[C@H:28]([OH:29])[C@@H:30]([NH:31][C:32](=[O:33])[c:34]4[cH:35][cH:36][cH:37][cH:38][cH:39]4)[c:40]4[cH:41][cH:42][cH:43][cH:44][cH:45]4)[C:46]([CH3:47])=[C:48]1[C:49]3([CH3:50])[CH3:51])[C@:52]1([OH:53])[CH2:57][O:58][C@@H:59]1[CH2:60][C@@H:61]2[OH:62]"
+          },
+          "conditions_parrot": [
+            {
+              "rank": "top-1",
+              "catalyst": null,
+              "solvent1": "C1CCOC1",
+              "solvent2": null,
+              "reagent1": "CCOC(=O)N=NC(=O)OCC",
+              "reagent2": "c1ccc(P(c2ccccc2)c2ccccc2)cc1",
+              "score": -1.2261
+            },
+            {
+              "rank": "top-2",
+              "catalyst": null,
+              "solvent1": "C1CCOC1",
+              "solvent2": null,
+              "reagent1": "CCOC(=O)/N=N/C(=O)OCC",
+              "reagent2": "c1ccc(P(c2ccccc2)c2ccccc2)cc1",
+              "score": -1.759
+            },
+            {
+              "rank": "top-3",
+              "catalyst": null,
+              "solvent1": "C1CCOC1",
+              "solvent2": null,
+              "reagent1": "CC(C)OC(=O)/N=N/C(=O)OC(C)C",
+              "reagent2": "c1ccc(P(c2ccccc2)c2ccccc2)cc1",
+              "score": -1.9923
+            }
+          ]
+        },
+        {
+          "step_no": 2,
+          "rxn_smiles": "O=C(O)c1ccccc1.CC1=C2[C@H](O)C(=O)[C@@]3(C)[C@H]([C@H](O)[C@](O)(C[C@@H]1OC(=O)[C@H](OC(=O)c1ccccc1)[C@@H](NC(=O)c1ccccc1)c1ccccc1)C2(C)C)[C@]1(O)CO[C@@H]1C[C@@H]3O>>CC1=C2[C@H](O)C(=O)[C@@]3(C)[C@H]([C@H](OC(=O)c4ccccc4)[C@](O)(C[C@@H]1OC(=O)[C@H](OC(=O)c1ccccc1)[C@@H](NC(=O)c1ccccc1)c1ccccc1)C2(C)C)[C@]1(O)CO[C@@H]1C[C@@H]3O",
+          "reactants": [
+            "O=C(O)c1ccccc1",
+            "CC1=C2[C@H](O)C(=O)[C@@]3(C)[C@H]([C@H](O)[C@](O)(C[C@@H]1OC(=O)[C@H](OC(=O)c1ccccc1)[C@@H](NC(=O)c1ccccc1)c1ccccc1)C2(C)C)[C@]1(O)CO[C@@H]1C[C@@H]3O"
+          ],
+          "product": "CC1=C2[C@H](O)C(=O)[C@@]3(C)[C@H]([C@H](OC(=O)c4ccccc4)[C@](O)(C[C@@H]1OC(=O)[C@H](OC(=O)c1ccccc1)[C@@H](NC(=O)c1ccccc1)c1ccccc1)C2(C)C)[C@]1(O)CO[C@@H]1C[C@@H]3O",
+          "reaction_class": {
+            "name": "카보닐 환원",
+            "key": "carbonyl_reduction",
+            "confidence": "medium",
+            "yield_model_domain": "out_of_domain",
+            "evidence": [
+              "카복실산/에스터/알데하이드가 생성물에서 알코올로 전환됨"
+            ],
+            "alternatives": [],
+            "notes": "LiAlH4, NaBH4 등 환원제 사용. 산출율 모델 학습 도메인 밖."
+          },
+          "conditions": {
+            "stage": "conditions",
+            "backend": "rule_based_fallback",
+            "status": "fallback",
+            "data": {
+              "conditions": {
+                "catalyst": "미상",
+                "ligand": "미상",
+                "base": "미상",
+                "solvent": "미상",
+                "temperature_c": "미상",
+                "atmosphere": "미상",
+                "basis": "해당 반응 유형에 대한 참조 조건이 정의돼 있지 않음"
+              },
+              "reaction_class": {
+                "name": "카보닐 환원",
+                "key": "carbonyl_reduction",
+                "confidence": "medium",
+                "yield_model_domain": "out_of_domain",
+                "evidence": [
+                  "카복실산/에스터/알데하이드가 생성물에서 알코올로 전환됨"
+                ],
+                "alternatives": [],
+                "notes": "LiAlH4, NaBH4 등 환원제 사용. 산출율 모델 학습 도메인 밖."
+              }
+            },
+            "error": "PARROT_CMD 환경변수가 설정되지 않아 조건 예측 모델을 호출하지 않았습니다. 문헌 표준 조건표로 대체했습니다.",
+            "runtime_s": 0.0,
+            "log": []
+          },
+          "yield": {
+            "stage": "yield",
+            "backend": "rxn_yields",
+            "status": "skipped",
+            "data": {
+              "reaction_class": {
+                "name": "카보닐 환원",
+                "key": "carbonyl_reduction",
+                "confidence": "medium",
+                "yield_model_domain": "out_of_domain",
+                "evidence": [
+                  "카복실산/에스터/알데하이드가 생성물에서 알코올로 전환됨"
+                ],
+                "alternatives": [],
+                "notes": "LiAlH4, NaBH4 등 환원제 사용. 산출율 모델 학습 도메인 밖."
+              },
+              "domain": "out_of_domain",
+              "predicted_yield": null,
+              "reason": "학습 도메인(Buchwald–Hartwig / Suzuki–Miyaura) 밖의 반응"
+            },
+            "error": "이 단계는 산출율 모델의 학습 도메인에 속하지 않아 예측을 수행하지 않았습니다.",
+            "runtime_s": 0.0,
+            "log": []
+          },
+          "figure": "route_1/step_02.png",
+          "template_metadata": {
+            "template_hash": "bf6bd9047791f3252d0082f87523bda9bf230f930fe417ac7de9fa8c502cbf89",
+            "classification": "0.0 Unrecognized",
+            "library_occurence": 6214,
+            "policy_probability": 0.004600000102072954,
+            "policy_probability_rank": 3,
+            "policy_name": "uspto",
+            "template_code": 31869,
+            "template": "[C:4]-[O;H0;D2;+0:5]-[C;H0;D3;+0:1](=[O;D1;H0:2])-[c:3]>>O-[C;H0;D3;+0:1](=[O;D1;H0:2])-[c:3].[C:4]-[OH;D1;+0:5]",
+            "mapped_reaction_smiles": "[OH:4][C@@H:5]1[C:6](=[O:7])[C@@:8]2([CH3:9])[C@H:10]([C@H:11]([O:12][C:13](=[O:14])[c:15]3[cH:16][cH:17][cH:18][cH:19][cH:20]3)[C@:21]3([OH:22])[CH2:23][C@H:24]([O:25][C:26](=[O:27])[C@H:28]([O:29][C:63](=[O:64])[c:65]4[cH:66][cH:67][cH:68][cH:69][cH:70]4)[C@@H:30]([NH:31][C:32](=[O:33])[c:34]4[cH:35][cH:36][cH:37][cH:38][cH:39]4)[c:40]4[cH:41][cH:42][cH:43][cH:44][cH:45]4)[C:46]([CH3:47])=[C:48]1[C:49]3([CH3:50])[CH3:51])[C@:52]1([OH:53])[CH2:57][O:58][C@@H:59]1[CH2:60][C@@H:61]2[OH:62]>>[C:13](=[O:14])([c:15]1[cH:16][cH:17][cH:18][cH:19][cH:20]1)[OH:54].[OH:4][C@@H:5]1[C:6](=[O:7])[C@@:8]2([CH3:9])[C@H:10]([C@H:11]([OH:12])[C@:21]3([OH:22])[CH2:23][C@H:24]([O:25][C:26](=[O:27])[C@H:28]([O:29][C:63](=[O:64])[c:65]4[cH:66][cH:67][cH:68][cH:69][cH:70]4)[C@@H:30]([NH:31][C:32](=[O:33])[c:34]4[cH:35][cH:36][cH:37][cH:38][cH:39]4)[c:40]4[cH:41][cH:42][cH:43][cH:44][cH:45]4)[C:46]([CH3:47])=[C:48]1[C:49]3([CH3:50])[CH3:51])[C@:52]1([OH:53])[CH2:57][O:58][C@@H:59]1[CH2:60][C@@H:61]2[OH:62]"
+          },
+          "conditions_parrot": [
+            {
+              "rank": "top-1",
+              "catalyst": null,
+              "solvent1": "C1CCOC1",
+              "solvent2": null,
+              "reagent1": "CCOC(=O)N=NC(=O)OCC",
+              "reagent2": "c1ccc(P(c2ccccc2)c2ccccc2)cc1",
+              "score": -1.5229
+            },
+            {
+              "rank": "top-2",
+              "catalyst": null,
+              "solvent1": "C1CCOC1",
+              "solvent2": null,
+              "reagent1": "CC(C)OC(=O)N=NC(=O)OC(C)C",
+              "reagent2": "c1ccc(P(c2ccccc2)c2ccccc2)cc1",
+              "score": -1.7156
+            },
+            {
+              "rank": "top-3",
+              "catalyst": null,
+              "solvent1": "C1CCOC1",
+              "solvent2": null,
+              "reagent1": "CC(C)OC(=O)/N=N/C(=O)OC(C)C",
+              "reagent2": "c1ccc(P(c2ccccc2)c2ccccc2)cc1",
+              "score": -1.7187
+            }
+          ]
+        },
+        {
+          "step_no": 3,
+          "rxn_smiles": "CC(=O)OC(C)=O.CC1=C2[C@H](O)C(=O)[C@@]3(C)[C@H]([C@H](OC(=O)c4ccccc4)[C@](O)(C[C@@H]1OC(=O)[C@H](OC(=O)c1ccccc1)[C@@H](NC(=O)c1ccccc1)c1ccccc1)C2(C)C)[C@]1(O)CO[C@@H]1C[C@@H]3O>>CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@H](OC(=O)c4ccccc4)[C@@H](NC(=O)c4ccccc4)c4ccccc4)C(C)=C1C3(C)C)[C@]1(O)CO[C@@H]1C[C@@H]2O",
+          "reactants": [
+            "CC(=O)OC(C)=O",
+            "CC1=C2[C@H](O)C(=O)[C@@]3(C)[C@H]([C@H](OC(=O)c4ccccc4)[C@](O)(C[C@@H]1OC(=O)[C@H](OC(=O)c1ccccc1)[C@@H](NC(=O)c1ccccc1)c1ccccc1)C2(C)C)[C@]1(O)CO[C@@H]1C[C@@H]3O"
+          ],
+          "product": "CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@H](OC(=O)c4ccccc4)[C@@H](NC(=O)c4ccccc4)c4ccccc4)C(C)=C1C3(C)C)[C@]1(O)CO[C@@H]1C[C@@H]2O",
+          "reaction_class": {
+            "name": "카보닐 환원",
+            "key": "carbonyl_reduction",
+            "confidence": "medium",
+            "yield_model_domain": "out_of_domain",
+            "evidence": [
+              "카복실산/에스터/알데하이드가 생성물에서 알코올로 전환됨"
+            ],
+            "alternatives": [],
+            "notes": "LiAlH4, NaBH4 등 환원제 사용. 산출율 모델 학습 도메인 밖."
+          },
+          "conditions": {
+            "stage": "conditions",
+            "backend": "rule_based_fallback",
+            "status": "fallback",
+            "data": {
+              "conditions": {
+                "catalyst": "미상",
+                "ligand": "미상",
+                "base": "미상",
+                "solvent": "미상",
+                "temperature_c": "미상",
+                "atmosphere": "미상",
+                "basis": "해당 반응 유형에 대한 참조 조건이 정의돼 있지 않음"
+              },
+              "reaction_class": {
+                "name": "카보닐 환원",
+                "key": "carbonyl_reduction",
+                "confidence": "medium",
+                "yield_model_domain": "out_of_domain",
+                "evidence": [
+                  "카복실산/에스터/알데하이드가 생성물에서 알코올로 전환됨"
+                ],
+                "alternatives": [],
+                "notes": "LiAlH4, NaBH4 등 환원제 사용. 산출율 모델 학습 도메인 밖."
+              }
+            },
+            "error": "PARROT_CMD 환경변수가 설정되지 않아 조건 예측 모델을 호출하지 않았습니다. 문헌 표준 조건표로 대체했습니다.",
+            "runtime_s": 0.0,
+            "log": []
+          },
+          "yield": {
+            "stage": "yield",
+            "backend": "rxn_yields",
+            "status": "skipped",
+            "data": {
+              "reaction_class": {
+                "name": "카보닐 환원",
+                "key": "carbonyl_reduction",
+                "confidence": "medium",
+                "yield_model_domain": "out_of_domain",
+                "evidence": [
+                  "카복실산/에스터/알데하이드가 생성물에서 알코올로 전환됨"
+                ],
+                "alternatives": [],
+                "notes": "LiAlH4, NaBH4 등 환원제 사용. 산출율 모델 학습 도메인 밖."
+              },
+              "domain": "out_of_domain",
+              "predicted_yield": null,
+              "reason": "학습 도메인(Buchwald–Hartwig / Suzuki–Miyaura) 밖의 반응"
+            },
+            "error": "이 단계는 산출율 모델의 학습 도메인에 속하지 않아 예측을 수행하지 않았습니다.",
+            "runtime_s": 0.0,
+            "log": []
+          },
+          "figure": "route_1/step_03.png",
+          "template_metadata": {
+            "template_hash": "f388b9ae68760cceebac1ffb451da0d99ece81faca55723aee198c8da8b813f3",
+            "classification": "0.0 Unrecognized",
+            "library_occurence": 2220,
+            "policy_probability": 0.07540000230073929,
+            "policy_probability_rank": 1,
+            "policy_name": "uspto",
+            "template_code": 40432,
+            "template": "[C:4]-[O;H0;D2;+0:5]-[C;H0;D3;+0:1](-[C;D1;H3:2])=[O;D1;H0:3]>>C-C(=O)-O-[C;H0;D3;+0:1](-[C;D1;H3:2])=[O;D1;H0:3].[C:4]-[OH;D1;+0:5]",
+            "mapped_reaction_smiles": "[CH3:1][C:2](=[O:3])[O:4][C@@H:5]1[C:6](=[O:7])[C@@:8]2([CH3:9])[C@H:10]([C@H:11]([O:12][C:13](=[O:14])[c:15]3[cH:16][cH:17][cH:18][cH:19][cH:20]3)[C@:21]3([OH:22])[CH2:23][C@H:24]([O:25][C:26](=[O:27])[C@H:28]([O:29][C:63](=[O:64])[c:65]4[cH:66][cH:67][cH:68][cH:69][cH:70]4)[C@@H:30]([NH:31][C:32](=[O:33])[c:34]4[cH:35][cH:36][cH:37][cH:38][cH:39]4)[c:40]4[cH:41][cH:42][cH:43][cH:44][cH:45]4)[C:46]([CH3:47])=[C:48]1[C:49]3([CH3:50])[CH3:51])[C@:52]1([OH:53])[CH2:57][O:58][C@@H:59]1[CH2:60][C@@H:61]2[OH:62]>>[CH3:1][C:2](=[O:3])[O:54][C:55]([CH3:56])=[O:71].[OH:4][C@@H:5]1[C:6](=[O:7])[C@@:8]2([CH3:9])[C@H:10]([C@H:11]([O:12][C:13](=[O:14])[c:15]3[cH:16][cH:17][cH:18][cH:19][cH:20]3)[C@:21]3([OH:22])[CH2:23][C@H:24]([O:25][C:26](=[O:27])[C@H:28]([O:29][C:63](=[O:64])[c:65]4[cH:66][cH:67][cH:68][cH:69][cH:70]4)[C@@H:30]([NH:31][C:32](=[O:33])[c:34]4[cH:35][cH:36][cH:37][cH:38][cH:39]4)[c:40]4[cH:41][cH:42][cH:43][cH:44][cH:45]4)[C:46]([CH3:47])=[C:48]1[C:49]3([CH3:50])[CH3:51])[C@:52]1([OH:53])[CH2:57][O:58][C@@H:59]1[CH2:60][C@@H:61]2[OH:62]"
+          },
+          "conditions_parrot": [
+            {
+              "rank": "top-1",
+              "catalyst": null,
+              "solvent1": "c1ccncc1",
+              "solvent2": null,
+              "reagent1": null,
+              "reagent2": null,
+              "score": -1.307
+            },
+            {
+              "rank": "top-2",
+              "catalyst": null,
+              "solvent1": "CCOC(C)=O",
+              "solvent2": "c1ccncc1",
+              "reagent1": null,
+              "reagent2": null,
+              "score": -2.5817
+            },
+            {
+              "rank": "top-3",
+              "catalyst": null,
+              "solvent1": "ClCCl",
+              "solvent2": null,
+              "reagent1": "c1ccncc1",
+              "reagent2": null,
+              "score": -3.0087
+            }
+          ]
+        },
+        {
+          "step_no": 4,
+          "rxn_smiles": "CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@H](OC(=O)c4ccccc4)[C@@H](NC(=O)c4ccccc4)c4ccccc4)C(C)=C1C3(C)C)[C@]1(O)CO[C@@H]1C[C@@H]2O>>CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@H](O)[C@@H](NC(=O)c4ccccc4)c4ccccc4)C(C)=C1C3(C)C)[C@]1(O)CO[C@@H]1C[C@@H]2O",
+          "reactants": [
+            "CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@H](OC(=O)c4ccccc4)[C@@H](NC(=O)c4ccccc4)c4ccccc4)C(C)=C1C3(C)C)[C@]1(O)CO[C@@H]1C[C@@H]2O"
+          ],
+          "product": "CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@H](O)[C@@H](NC(=O)c4ccccc4)c4ccccc4)C(C)=C1C3(C)C)[C@]1(O)CO[C@@H]1C[C@@H]2O",
+          "reaction_class": {
+            "name": "카보닐 환원",
+            "key": "carbonyl_reduction",
+            "confidence": "medium",
+            "yield_model_domain": "out_of_domain",
+            "evidence": [
+              "카복실산/에스터/알데하이드가 생성물에서 알코올로 전환됨"
+            ],
+            "alternatives": [],
+            "notes": "LiAlH4, NaBH4 등 환원제 사용. 산출율 모델 학습 도메인 밖."
+          },
+          "conditions": {
+            "stage": "conditions",
+            "backend": "rule_based_fallback",
+            "status": "fallback",
+            "data": {
+              "conditions": {
+                "catalyst": "미상",
+                "ligand": "미상",
+                "base": "미상",
+                "solvent": "미상",
+                "temperature_c": "미상",
+                "atmosphere": "미상",
+                "basis": "해당 반응 유형에 대한 참조 조건이 정의돼 있지 않음"
+              },
+              "reaction_class": {
+                "name": "카보닐 환원",
+                "key": "carbonyl_reduction",
+                "confidence": "medium",
+                "yield_model_domain": "out_of_domain",
+                "evidence": [
+                  "카복실산/에스터/알데하이드가 생성물에서 알코올로 전환됨"
+                ],
+                "alternatives": [],
+                "notes": "LiAlH4, NaBH4 등 환원제 사용. 산출율 모델 학습 도메인 밖."
+              }
+            },
+            "error": "PARROT_CMD 환경변수가 설정되지 않아 조건 예측 모델을 호출하지 않았습니다. 문헌 표준 조건표로 대체했습니다.",
+            "runtime_s": 0.0,
+            "log": []
+          },
+          "yield": {
+            "stage": "yield",
+            "backend": "rxn_yields",
+            "status": "skipped",
+            "data": {
+              "reaction_class": {
+                "name": "카보닐 환원",
+                "key": "carbonyl_reduction",
+                "confidence": "medium",
+                "yield_model_domain": "out_of_domain",
+                "evidence": [
+                  "카복실산/에스터/알데하이드가 생성물에서 알코올로 전환됨"
+                ],
+                "alternatives": [],
+                "notes": "LiAlH4, NaBH4 등 환원제 사용. 산출율 모델 학습 도메인 밖."
+              },
+              "domain": "out_of_domain",
+              "predicted_yield": null,
+              "reason": "학습 도메인(Buchwald–Hartwig / Suzuki–Miyaura) 밖의 반응"
+            },
+            "error": "이 단계는 산출율 모델의 학습 도메인에 속하지 않아 예측을 수행하지 않았습니다.",
+            "runtime_s": 0.0,
+            "log": []
+          },
+          "figure": "route_1/step_04.png",
+          "template_metadata": {
+            "template_hash": "bee8e77cdbf744e7fc960d5d79ff52c1e2359682550c2b28069abbad6957e5bd",
+            "classification": "0.0 Unrecognized",
+            "library_occurence": 271,
+            "policy_probability": 0.049300000071525574,
+            "policy_probability_rank": 2,
+            "policy_name": "uspto",
+            "template_code": 31778,
+            "template": "[C:3]-[C:2](-[C:4])-[OH;D1;+0:1]>>O=C(-[O;H0;D2;+0:1]-[C:2](-[C:3])-[C:4])-c1:c:c:c:c:c:1",
+            "mapped_reaction_smiles": "[CH3:1][C:2](=[O:3])[O:4][C@@H:5]1[C:6](=[O:7])[C@@:8]2([CH3:9])[C@H:10]([C@H:11]([O:12][C:13](=[O:14])[c:15]3[cH:16][cH:17][cH:18][cH:19][cH:20]3)[C@:21]3([OH:22])[CH2:23][C@H:24]([O:25][C:26](=[O:27])[C@H:28]([OH:29])[C@@H:30]([NH:31][C:32](=[O:33])[c:34]4[cH:35][cH:36][cH:37][cH:38][cH:39]4)[c:40]4[cH:41][cH:42][cH:43][cH:44][cH:45]4)[C:46]([CH3:47])=[C:48]1[C:49]3([CH3:50])[CH3:51])[C@:52]1([OH:53])[CH2:57][O:58][C@@H:59]1[CH2:60][C@@H:61]2[OH:62]>>[CH3:1][C:2](=[O:3])[O:4][C@@H:5]1[C:6](=[O:7])[C@@:8]2([CH3:9])[C@H:10]([C@H:11]([O:12][C:13](=[O:14])[c:15]3[cH:16][cH:17][cH:18][cH:19][cH:20]3)[C@:21]3([OH:22])[CH2:23][C@H:24]([O:25][C:26](=[O:27])[C@H:28]([O:29][C:63](=[O:64])[c:65]4[cH:66][cH:67][cH:68][cH:69][cH:70]4)[C@@H:30]([NH:31][C:32](=[O:33])[c:34]4[cH:35][cH:36][cH:37][cH:38][cH:39]4)[c:40]4[cH:41][cH:42][cH:43][cH:44][cH:45]4)[C:46]([CH3:47])=[C:48]1[C:49]3([CH3:50])[CH3:51])[C@:52]1([OH:53])[CH2:57][O:58][C@@H:59]1[CH2:60][C@@H:61]2[OH:62]"
+          },
+          "conditions_parrot": [
+            {
+              "rank": "top-1",
+              "catalyst": null,
+              "solvent1": "CO",
+              "solvent2": null,
+              "reagent1": "O=C([O-])O.[Na+]",
+              "reagent2": null,
+              "score": -2.9987
+            },
+            {
+              "rank": "top-2",
+              "catalyst": null,
+              "solvent1": "C1CCOC1",
+              "solvent2": null,
+              "reagent1": null,
+              "reagent2": null,
+              "score": -3.286
+            },
+            {
+              "rank": "top-3",
+              "catalyst": null,
+              "solvent1": "CO",
+              "solvent2": null,
+              "reagent1": null,
+              "reagent2": null,
+              "score": -3.4695
+            }
+          ]
+        },
+        {
+          "step_no": 5,
+          "rxn_smiles": "CC(=O)OC(C)=O.CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@H](O)[C@@H](NC(=O)c4ccccc4)c4ccccc4)C(C)=C1C3(C)C)[C@]1(O)CO[C@@H]1C[C@@H]2O>>CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@H](O)[C@@H](NC(=O)c4ccccc4)c4ccccc4)C(C)=C1C3(C)C)[C@]1(OC(C)=O)CO[C@@H]1C[C@@H]2O",
+          "reactants": [
+            "CC(=O)OC(C)=O",
+            "CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@H](O)[C@@H](NC(=O)c4ccccc4)c4ccccc4)C(C)=C1C3(C)C)[C@]1(O)CO[C@@H]1C[C@@H]2O"
+          ],
+          "product": "CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@H](O)[C@@H](NC(=O)c4ccccc4)c4ccccc4)C(C)=C1C3(C)C)[C@]1(OC(C)=O)CO[C@@H]1C[C@@H]2O",
+          "reaction_class": {
+            "name": "카보닐 환원",
+            "key": "carbonyl_reduction",
+            "confidence": "medium",
+            "yield_model_domain": "out_of_domain",
+            "evidence": [
+              "카복실산/에스터/알데하이드가 생성물에서 알코올로 전환됨"
+            ],
+            "alternatives": [],
+            "notes": "LiAlH4, NaBH4 등 환원제 사용. 산출율 모델 학습 도메인 밖."
+          },
+          "conditions": {
+            "stage": "conditions",
+            "backend": "rule_based_fallback",
+            "status": "fallback",
+            "data": {
+              "conditions": {
+                "catalyst": "미상",
+                "ligand": "미상",
+                "base": "미상",
+                "solvent": "미상",
+                "temperature_c": "미상",
+                "atmosphere": "미상",
+                "basis": "해당 반응 유형에 대한 참조 조건이 정의돼 있지 않음"
+              },
+              "reaction_class": {
+                "name": "카보닐 환원",
+                "key": "carbonyl_reduction",
+                "confidence": "medium",
+                "yield_model_domain": "out_of_domain",
+                "evidence": [
+                  "카복실산/에스터/알데하이드가 생성물에서 알코올로 전환됨"
+                ],
+                "alternatives": [],
+                "notes": "LiAlH4, NaBH4 등 환원제 사용. 산출율 모델 학습 도메인 밖."
+              }
+            },
+            "error": "PARROT_CMD 환경변수가 설정되지 않아 조건 예측 모델을 호출하지 않았습니다. 문헌 표준 조건표로 대체했습니다.",
+            "runtime_s": 0.0,
+            "log": []
+          },
+          "yield": {
+            "stage": "yield",
+            "backend": "rxn_yields",
+            "status": "skipped",
+            "data": {
+              "reaction_class": {
+                "name": "카보닐 환원",
+                "key": "carbonyl_reduction",
+                "confidence": "medium",
+                "yield_model_domain": "out_of_domain",
+                "evidence": [
+                  "카복실산/에스터/알데하이드가 생성물에서 알코올로 전환됨"
+                ],
+                "alternatives": [],
+                "notes": "LiAlH4, NaBH4 등 환원제 사용. 산출율 모델 학습 도메인 밖."
+              },
+              "domain": "out_of_domain",
+              "predicted_yield": null,
+              "reason": "학습 도메인(Buchwald–Hartwig / Suzuki–Miyaura) 밖의 반응"
+            },
+            "error": "이 단계는 산출율 모델의 학습 도메인에 속하지 않아 예측을 수행하지 않았습니다.",
+            "runtime_s": 0.0,
+            "log": []
+          },
+          "figure": "route_1/step_05.png",
+          "template_metadata": {
+            "template_hash": "f388b9ae68760cceebac1ffb451da0d99ece81faca55723aee198c8da8b813f3",
+            "classification": "0.0 Unrecognized",
+            "library_occurence": 2220,
+            "policy_probability": 0.03319999948143959,
+            "policy_probability_rank": 2,
+            "policy_name": "uspto",
+            "template_code": 40432,
+            "template": "[C:4]-[O;H0;D2;+0:5]-[C;H0;D3;+0:1](-[C;D1;H3:2])=[O;D1;H0:3]>>C-C(=O)-O-[C;H0;D3;+0:1](-[C;D1;H3:2])=[O;D1;H0:3].[C:4]-[OH;D1;+0:5]",
+            "mapped_reaction_smiles": "[CH3:1][C:2](=[O:3])[O:4][C@@H:5]1[C:6](=[O:7])[C@@:8]2([CH3:9])[C@H:10]([C@H:11]([O:12][C:13](=[O:14])[c:15]3[cH:16][cH:17][cH:18][cH:19][cH:20]3)[C@:21]3([OH:22])[CH2:23][C@H:24]([O:25][C:26](=[O:27])[C@H:28]([OH:29])[C@@H:30]([NH:31][C:32](=[O:33])[c:34]4[cH:35][cH:36][cH:37][cH:38][cH:39]4)[c:40]4[cH:41][cH:42][cH:43][cH:44][cH:45]4)[C:46]([CH3:47])=[C:48]1[C:49]3([CH3:50])[CH3:51])[C@:52]1([O:53][C:54]([CH3:55])=[O:56])[CH2:57][O:58][C@@H:59]1[CH2:60][C@@H:61]2[OH:62]>>[C:54]([CH3:55])(=[O:56])[O:63][C:64]([CH3:65])=[O:66].[CH3:1][C:2](=[O:3])[O:4][C@@H:5]1[C:6](=[O:7])[C@@:8]2([CH3:9])[C@H:10]([C@H:11]([O:12][C:13](=[O:14])[c:15]3[cH:16][cH:17][cH:18][cH:19][cH:20]3)[C@:21]3([OH:22])[CH2:23][C@H:24]([O:25][C:26](=[O:27])[C@H:28]([OH:29])[C@@H:30]([NH:31][C:32](=[O:33])[c:34]4[cH:35][cH:36][cH:37][cH:38][cH:39]4)[c:40]4[cH:41][cH:42][cH:43][cH:44][cH:45]4)[C:46]([CH3:47])=[C:48]1[C:49]3([CH3:50])[CH3:51])[C@:52]1([OH:53])[CH2:57][O:58][C@@H:59]1[CH2:60][C@@H:61]2[OH:62]"
+          },
+          "conditions_parrot": [
+            {
+              "rank": "top-1",
+              "catalyst": null,
+              "solvent1": "c1ccncc1",
+              "solvent2": null,
+              "reagent1": null,
+              "reagent2": null,
+              "score": -1.2853
+            },
+            {
+              "rank": "top-2",
+              "catalyst": null,
+              "solvent1": "CCOC(C)=O",
+              "solvent2": "c1ccncc1",
+              "reagent1": null,
+              "reagent2": null,
+              "score": -2.6482
+            },
+            {
+              "rank": "top-3",
+              "catalyst": null,
+              "solvent1": "ClCCl",
+              "solvent2": null,
+              "reagent1": "c1ccncc1",
+              "reagent2": null,
+              "score": -3.1374
+            }
+          ]
+        }
+      ],
+      "domain_summary": {
+        "total_steps": 5,
+        "in_domain_steps": 0,
+        "out_of_domain_steps": 5,
+        "coverage": 0.0,
+        "domains": []
+      },
+      "overall_yield_estimate": {
+        "value_percent": null,
+        "basis": "예측에 성공한 단계가 없어 산출 불가",
+        "caveat": "도메인 밖 단계가 제외되었으므로 실제 총 수율의 상한에 해당합니다."
+      },
+      "figures": {
+        "intermediates": "route_1/intermediates.png"
+      }
+    },
+    {
+      "route_id": 2,
+      "n_steps": 5,
+      "starting_materials": [
+        "O=C(O)c1ccccc1",
+        "CC(=O)OC(C)=O",
+        "CC(=O)OC(C)=O",
+        "O=C(O)c1ccccc1",
+        "CC1=C2[C@H](O)C(=O)[C@@]3(C)[C@H]([C@H](O)[C@](O)(C[C@@H]1OC(=O)[C@H](O)[C@H](c1ccccc1)[N+](=O)[O-])C2(C)C)[C@]1(O)CO[C@@H]1C[C@@H]3O"
+      ],
+      "scores": {
+        "state score": 0.7734470710684997
+      },
+      "steps": [
+        {
+          "step_no": 1,
+          "rxn_smiles": "O=C(O)c1ccccc1.CC1=C2[C@H](O)C(=O)[C@@]3(C)[C@H]([C@H](O)[C@](O)(C[C@@H]1OC(=O)[C@H](O)[C@H](c1ccccc1)[N+](=O)[O-])C2(C)C)[C@]1(O)CO[C@@H]1C[C@@H]3O>>CC1=C2[C@H](O)C(=O)[C@@]3(C)[C@H]([C@H](OC(=O)c4ccccc4)[C@](O)(C[C@@H]1OC(=O)[C@H](O)[C@H](c1ccccc1)[N+](=O)[O-])C2(C)C)[C@]1(O)CO[C@@H]1C[C@@H]3O",
+          "reactants": [
+            "O=C(O)c1ccccc1",
+            "CC1=C2[C@H](O)C(=O)[C@@]3(C)[C@H]([C@H](O)[C@](O)(C[C@@H]1OC(=O)[C@H](O)[C@H](c1ccccc1)[N+](=O)[O-])C2(C)C)[C@]1(O)CO[C@@H]1C[C@@H]3O"
+          ],
+          "product": "CC1=C2[C@H](O)C(=O)[C@@]3(C)[C@H]([C@H](OC(=O)c4ccccc4)[C@](O)(C[C@@H]1OC(=O)[C@H](O)[C@H](c1ccccc1)[N+](=O)[O-])C2(C)C)[C@]1(O)CO[C@@H]1C[C@@H]3O",
+          "reaction_class": {
+            "name": "카보닐 환원",
+            "key": "carbonyl_reduction",
+            "confidence": "medium",
+            "yield_model_domain": "out_of_domain",
+            "evidence": [
+              "카복실산/에스터/알데하이드가 생성물에서 알코올로 전환됨"
+            ],
+            "alternatives": [],
+            "notes": "LiAlH4, NaBH4 등 환원제 사용. 산출율 모델 학습 도메인 밖."
+          },
+          "conditions": {
+            "stage": "conditions",
+            "backend": "rule_based_fallback",
+            "status": "fallback",
+            "data": {
+              "conditions": {
+                "catalyst": "미상",
+                "ligand": "미상",
+                "base": "미상",
+                "solvent": "미상",
+                "temperature_c": "미상",
+                "atmosphere": "미상",
+                "basis": "해당 반응 유형에 대한 참조 조건이 정의돼 있지 않음"
+              },
+              "reaction_class": {
+                "name": "카보닐 환원",
+                "key": "carbonyl_reduction",
+                "confidence": "medium",
+                "yield_model_domain": "out_of_domain",
+                "evidence": [
+                  "카복실산/에스터/알데하이드가 생성물에서 알코올로 전환됨"
+                ],
+                "alternatives": [],
+                "notes": "LiAlH4, NaBH4 등 환원제 사용. 산출율 모델 학습 도메인 밖."
+              }
+            },
+            "error": "PARROT_CMD 환경변수가 설정되지 않아 조건 예측 모델을 호출하지 않았습니다. 문헌 표준 조건표로 대체했습니다.",
+            "runtime_s": 0.0,
+            "log": []
+          },
+          "yield": {
+            "stage": "yield",
+            "backend": "rxn_yields",
+            "status": "skipped",
+            "data": {
+              "reaction_class": {
+                "name": "카보닐 환원",
+                "key": "carbonyl_reduction",
+                "confidence": "medium",
+                "yield_model_domain": "out_of_domain",
+                "evidence": [
+                  "카복실산/에스터/알데하이드가 생성물에서 알코올로 전환됨"
+                ],
+                "alternatives": [],
+                "notes": "LiAlH4, NaBH4 등 환원제 사용. 산출율 모델 학습 도메인 밖."
+              },
+              "domain": "out_of_domain",
+              "predicted_yield": null,
+              "reason": "학습 도메인(Buchwald–Hartwig / Suzuki–Miyaura) 밖의 반응"
+            },
+            "error": "이 단계는 산출율 모델의 학습 도메인에 속하지 않아 예측을 수행하지 않았습니다.",
+            "runtime_s": 0.0,
+            "log": []
+          },
+          "figure": "route_2/step_01.png",
+          "template_metadata": {
+            "template_hash": "bf6bd9047791f3252d0082f87523bda9bf230f930fe417ac7de9fa8c502cbf89",
+            "classification": "0.0 Unrecognized",
+            "library_occurence": 6214,
+            "policy_probability": 0.006300000008195639,
+            "policy_probability_rank": 2,
+            "policy_name": "uspto",
+            "template_code": 31869,
+            "template": "[C:4]-[O;H0;D2;+0:5]-[C;H0;D3;+0:1](=[O;D1;H0:2])-[c:3]>>O-[C;H0;D3;+0:1](=[O;D1;H0:2])-[c:3].[C:4]-[OH;D1;+0:5]",
+            "mapped_reaction_smiles": "[OH:4][C@@H:5]1[C:6](=[O:7])[C@@:8]2([CH3:9])[C@H:10]([C@H:11]([O:12][C:13](=[O:14])[c:15]3[cH:16][cH:17][cH:18][cH:19][cH:20]3)[C@:21]3([OH:22])[CH2:23][C@H:24]([O:25][C:26](=[O:27])[C@H:28]([OH:29])[C@@H:30]([N+:31](=[O:63])[O-:64])[c:40]4[cH:41][cH:42][cH:43][cH:44][cH:45]4)[C:46]([CH3:47])=[C:48]1[C:49]3([CH3:50])[CH3:51])[C@:52]1([OH:53])[CH2:57][O:58][C@@H:59]1[CH2:60][C@@H:61]2[OH:62]>>[C:13](=[O:14])([c:15]1[cH:16][cH:17][cH:18][cH:19][cH:20]1)[OH:32].[OH:4][C@@H:5]1[C:6](=[O:7])[C@@:8]2([CH3:9])[C@H:10]([C@H:11]([OH:12])[C@:21]3([OH:22])[CH2:23][C@H:24]([O:25][C:26](=[O:27])[C@H:28]([OH:29])[C@@H:30]([N+:31](=[O:63])[O-:64])[c:40]4[cH:41][cH:42][cH:43][cH:44][cH:45]4)[C:46]([CH3:47])=[C:48]1[C:49]3([CH3:50])[CH3:51])[C@:52]1([OH:53])[CH2:57][O:58][C@@H:59]1[CH2:60][C@@H:61]2[OH:62]"
+          },
+          "conditions_parrot": [
+            {
+              "rank": "top-1",
+              "catalyst": null,
+              "solvent1": "C1CCOC1",
+              "solvent2": null,
+              "reagent1": "CCOC(=O)N=NC(=O)OCC",
+              "reagent2": "c1ccc(P(c2ccccc2)c2ccccc2)cc1",
+              "score": -0.9742
+            },
+            {
+              "rank": "top-2",
+              "catalyst": null,
+              "solvent1": "C1CCOC1",
+              "solvent2": null,
+              "reagent1": "CCOC(=O)/N=N/C(=O)OCC",
+              "reagent2": "c1ccc(P(c2ccccc2)c2ccccc2)cc1",
+              "score": -1.9184
+            },
+            {
+              "rank": "top-3",
+              "catalyst": null,
+              "solvent1": "C1CCOC1",
+              "solvent2": null,
+              "reagent1": "CC(C)OC(=O)N=NC(=O)OC(C)C",
+              "reagent2": "c1ccc(P(c2ccccc2)c2ccccc2)cc1",
+              "score": -2.4639
+            }
+          ]
+        },
+        {
+          "step_no": 2,
+          "rxn_smiles": "CC(=O)OC(C)=O.CC1=C2[C@H](O)C(=O)[C@@]3(C)[C@H]([C@H](OC(=O)c4ccccc4)[C@](O)(C[C@@H]1OC(=O)[C@H](O)[C@H](c1ccccc1)[N+](=O)[O-])C2(C)C)[C@]1(O)CO[C@@H]1C[C@@H]3O>>CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@H](O)[C@H](c4ccccc4)[N+](=O)[O-])C(C)=C1C3(C)C)[C@]1(O)CO[C@@H]1C[C@@H]2O",
+          "reactants": [
+            "CC(=O)OC(C)=O",
+            "CC1=C2[C@H](O)C(=O)[C@@]3(C)[C@H]([C@H](OC(=O)c4ccccc4)[C@](O)(C[C@@H]1OC(=O)[C@H](O)[C@H](c1ccccc1)[N+](=O)[O-])C2(C)C)[C@]1(O)CO[C@@H]1C[C@@H]3O"
+          ],
+          "product": "CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@H](O)[C@H](c4ccccc4)[N+](=O)[O-])C(C)=C1C3(C)C)[C@]1(O)CO[C@@H]1C[C@@H]2O",
+          "reaction_class": {
+            "name": "카보닐 환원",
+            "key": "carbonyl_reduction",
+            "confidence": "medium",
+            "yield_model_domain": "out_of_domain",
+            "evidence": [
+              "카복실산/에스터/알데하이드가 생성물에서 알코올로 전환됨"
+            ],
+            "alternatives": [],
+            "notes": "LiAlH4, NaBH4 등 환원제 사용. 산출율 모델 학습 도메인 밖."
+          },
+          "conditions": {
+            "stage": "conditions",
+            "backend": "rule_based_fallback",
+            "status": "fallback",
+            "data": {
+              "conditions": {
+                "catalyst": "미상",
+                "ligand": "미상",
+                "base": "미상",
+                "solvent": "미상",
+                "temperature_c": "미상",
+                "atmosphere": "미상",
+                "basis": "해당 반응 유형에 대한 참조 조건이 정의돼 있지 않음"
+              },
+              "reaction_class": {
+                "name": "카보닐 환원",
+                "key": "carbonyl_reduction",
+                "confidence": "medium",
+                "yield_model_domain": "out_of_domain",
+                "evidence": [
+                  "카복실산/에스터/알데하이드가 생성물에서 알코올로 전환됨"
+                ],
+                "alternatives": [],
+                "notes": "LiAlH4, NaBH4 등 환원제 사용. 산출율 모델 학습 도메인 밖."
+              }
+            },
+            "error": "PARROT_CMD 환경변수가 설정되지 않아 조건 예측 모델을 호출하지 않았습니다. 문헌 표준 조건표로 대체했습니다.",
+            "runtime_s": 0.0,
+            "log": []
+          },
+          "yield": {
+            "stage": "yield",
+            "backend": "rxn_yields",
+            "status": "skipped",
+            "data": {
+              "reaction_class": {
+                "name": "카보닐 환원",
+                "key": "carbonyl_reduction",
+                "confidence": "medium",
+                "yield_model_domain": "out_of_domain",
+                "evidence": [
+                  "카복실산/에스터/알데하이드가 생성물에서 알코올로 전환됨"
+                ],
+                "alternatives": [],
+                "notes": "LiAlH4, NaBH4 등 환원제 사용. 산출율 모델 학습 도메인 밖."
+              },
+              "domain": "out_of_domain",
+              "predicted_yield": null,
+              "reason": "학습 도메인(Buchwald–Hartwig / Suzuki–Miyaura) 밖의 반응"
+            },
+            "error": "이 단계는 산출율 모델의 학습 도메인에 속하지 않아 예측을 수행하지 않았습니다.",
+            "runtime_s": 0.0,
+            "log": []
+          },
+          "figure": "route_2/step_02.png",
+          "template_metadata": {
+            "template_hash": "f388b9ae68760cceebac1ffb451da0d99ece81faca55723aee198c8da8b813f3",
+            "classification": "0.0 Unrecognized",
+            "library_occurence": 2220,
+            "policy_probability": 0.03500000014901161,
+            "policy_probability_rank": 3,
+            "policy_name": "uspto",
+            "template_code": 40432,
+            "template": "[C:4]-[O;H0;D2;+0:5]-[C;H0;D3;+0:1](-[C;D1;H3:2])=[O;D1;H0:3]>>C-C(=O)-O-[C;H0;D3;+0:1](-[C;D1;H3:2])=[O;D1;H0:3].[C:4]-[OH;D1;+0:5]",
+            "mapped_reaction_smiles": "[CH3:1][C:2](=[O:3])[O:4][C@@H:5]1[C:6](=[O:7])[C@@:8]2([CH3:9])[C@H:10]([C@H:11]([O:12][C:13](=[O:14])[c:15]3[cH:16][cH:17][cH:18][cH:19][cH:20]3)[C@:21]3([OH:22])[CH2:23][C@H:24]([O:25][C:26](=[O:27])[C@H:28]([OH:29])[C@@H:30]([N+:31](=[O:63])[O-:64])[c:40]4[cH:41][cH:42][cH:43][cH:44][cH:45]4)[C:46]([CH3:47])=[C:48]1[C:49]3([CH3:50])[CH3:51])[C@:52]1([OH:53])[CH2:57][O:58][C@@H:59]1[CH2:60][C@@H:61]2[OH:62]>>[CH3:1][C:2](=[O:3])[O:32][C:33]([CH3:34])=[O:35].[OH:4][C@@H:5]1[C:6](=[O:7])[C@@:8]2([CH3:9])[C@H:10]([C@H:11]([O:12][C:13](=[O:14])[c:15]3[cH:16][cH:17][cH:18][cH:19][cH:20]3)[C@:21]3([OH:22])[CH2:23][C@H:24]([O:25][C:26](=[O:27])[C@H:28]([OH:29])[C@@H:30]([N+:31](=[O:63])[O-:64])[c:40]4[cH:41][cH:42][cH:43][cH:44][cH:45]4)[C:46]([CH3:47])=[C:48]1[C:49]3([CH3:50])[CH3:51])[C@:52]1([OH:53])[CH2:57][O:58][C@@H:59]1[CH2:60][C@@H:61]2[OH:62]"
+          },
+          "conditions_parrot": [
+            {
+              "rank": "top-1",
+              "catalyst": null,
+              "solvent1": "c1ccncc1",
+              "solvent2": null,
+              "reagent1": null,
+              "reagent2": null,
+              "score": -1.1625
+            },
+            {
+              "rank": "top-2",
+              "catalyst": null,
+              "solvent1": "c1ccncc1",
+              "solvent2": null,
+              "reagent1": "O",
+              "reagent2": null,
+              "score": -2.9931
+            },
+            {
+              "rank": "top-3",
+              "catalyst": null,
+              "solvent1": "ClCCl",
+              "solvent2": null,
+              "reagent1": "c1ccncc1",
+              "reagent2": null,
+              "score": -3.1707
+            }
+          ]
+        },
+        {
+          "step_no": 3,
+          "rxn_smiles": "CC(=O)OC(C)=O.CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@H](O)[C@H](c4ccccc4)[N+](=O)[O-])C(C)=C1C3(C)C)[C@]1(O)CO[C@@H]1C[C@@H]2O>>CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@H](O)[C@H](c4ccccc4)[N+](=O)[O-])C(C)=C1C3(C)C)[C@]1(OC(C)=O)CO[C@@H]1C[C@@H]2O",
+          "reactants": [
+            "CC(=O)OC(C)=O",
+            "CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@H](O)[C@H](c4ccccc4)[N+](=O)[O-])C(C)=C1C3(C)C)[C@]1(O)CO[C@@H]1C[C@@H]2O"
+          ],
+          "product": "CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@H](O)[C@H](c4ccccc4)[N+](=O)[O-])C(C)=C1C3(C)C)[C@]1(OC(C)=O)CO[C@@H]1C[C@@H]2O",
+          "reaction_class": {
+            "name": "카보닐 환원",
+            "key": "carbonyl_reduction",
+            "confidence": "medium",
+            "yield_model_domain": "out_of_domain",
+            "evidence": [
+              "카복실산/에스터/알데하이드가 생성물에서 알코올로 전환됨"
+            ],
+            "alternatives": [],
+            "notes": "LiAlH4, NaBH4 등 환원제 사용. 산출율 모델 학습 도메인 밖."
+          },
+          "conditions": {
+            "stage": "conditions",
+            "backend": "rule_based_fallback",
+            "status": "fallback",
+            "data": {
+              "conditions": {
+                "catalyst": "미상",
+                "ligand": "미상",
+                "base": "미상",
+                "solvent": "미상",
+                "temperature_c": "미상",
+                "atmosphere": "미상",
+                "basis": "해당 반응 유형에 대한 참조 조건이 정의돼 있지 않음"
+              },
+              "reaction_class": {
+                "name": "카보닐 환원",
+                "key": "carbonyl_reduction",
+                "confidence": "medium",
+                "yield_model_domain": "out_of_domain",
+                "evidence": [
+                  "카복실산/에스터/알데하이드가 생성물에서 알코올로 전환됨"
+                ],
+                "alternatives": [],
+                "notes": "LiAlH4, NaBH4 등 환원제 사용. 산출율 모델 학습 도메인 밖."
+              }
+            },
+            "error": "PARROT_CMD 환경변수가 설정되지 않아 조건 예측 모델을 호출하지 않았습니다. 문헌 표준 조건표로 대체했습니다.",
+            "runtime_s": 0.0,
+            "log": []
+          },
+          "yield": {
+            "stage": "yield",
+            "backend": "rxn_yields",
+            "status": "skipped",
+            "data": {
+              "reaction_class": {
+                "name": "카보닐 환원",
+                "key": "carbonyl_reduction",
+                "confidence": "medium",
+                "yield_model_domain": "out_of_domain",
+                "evidence": [
+                  "카복실산/에스터/알데하이드가 생성물에서 알코올로 전환됨"
+                ],
+                "alternatives": [],
+                "notes": "LiAlH4, NaBH4 등 환원제 사용. 산출율 모델 학습 도메인 밖."
+              },
+              "domain": "out_of_domain",
+              "predicted_yield": null,
+              "reason": "학습 도메인(Buchwald–Hartwig / Suzuki–Miyaura) 밖의 반응"
+            },
+            "error": "이 단계는 산출율 모델의 학습 도메인에 속하지 않아 예측을 수행하지 않았습니다.",
+            "runtime_s": 0.0,
+            "log": []
+          },
+          "figure": "route_2/step_03.png",
+          "template_metadata": {
+            "template_hash": "f388b9ae68760cceebac1ffb451da0d99ece81faca55723aee198c8da8b813f3",
+            "classification": "0.0 Unrecognized",
+            "library_occurence": 2220,
+            "policy_probability": 0.026200000196695328,
+            "policy_probability_rank": 3,
+            "policy_name": "uspto",
+            "template_code": 40432,
+            "template": "[C:4]-[O;H0;D2;+0:5]-[C;H0;D3;+0:1](-[C;D1;H3:2])=[O;D1;H0:3]>>C-C(=O)-O-[C;H0;D3;+0:1](-[C;D1;H3:2])=[O;D1;H0:3].[C:4]-[OH;D1;+0:5]",
+            "mapped_reaction_smiles": "[CH3:1][C:2](=[O:3])[O:4][C@@H:5]1[C:6](=[O:7])[C@@:8]2([CH3:9])[C@H:10]([C@H:11]([O:12][C:13](=[O:14])[c:15]3[cH:16][cH:17][cH:18][cH:19][cH:20]3)[C@:21]3([OH:22])[CH2:23][C@H:24]([O:25][C:26](=[O:27])[C@H:28]([OH:29])[C@@H:30]([N+:31](=[O:63])[O-:64])[c:40]4[cH:41][cH:42][cH:43][cH:44][cH:45]4)[C:46]([CH3:47])=[C:48]1[C:49]3([CH3:50])[CH3:51])[C@:52]1([O:53][C:54]([CH3:55])=[O:56])[CH2:57][O:58][C@@H:59]1[CH2:60][C@@H:61]2[OH:62]>>[C:54]([CH3:55])(=[O:56])[O:65][C:66]([CH3:67])=[O:68].[CH3:1][C:2](=[O:3])[O:4][C@@H:5]1[C:6](=[O:7])[C@@:8]2([CH3:9])[C@H:10]([C@H:11]([O:12][C:13](=[O:14])[c:15]3[cH:16][cH:17][cH:18][cH:19][cH:20]3)[C@:21]3([OH:22])[CH2:23][C@H:24]([O:25][C:26](=[O:27])[C@H:28]([OH:29])[C@@H:30]([N+:31](=[O:63])[O-:64])[c:40]4[cH:41][cH:42][cH:43][cH:44][cH:45]4)[C:46]([CH3:47])=[C:48]1[C:49]3([CH3:50])[CH3:51])[C@:52]1([OH:53])[CH2:57][O:58][C@@H:59]1[CH2:60][C@@H:61]2[OH:62]"
+          },
+          "conditions_parrot": [
+            {
+              "rank": "top-1",
+              "catalyst": null,
+              "solvent1": "c1ccncc1",
+              "solvent2": null,
+              "reagent1": null,
+              "reagent2": null,
+              "score": -1.2469
+            },
+            {
+              "rank": "top-2",
+              "catalyst": null,
+              "solvent1": "CCOC(C)=O",
+              "solvent2": "c1ccncc1",
+              "reagent1": null,
+              "reagent2": null,
+              "score": -2.957
+            },
+            {
+              "rank": "top-3",
+              "catalyst": null,
+              "solvent1": "ClCCl",
+              "solvent2": null,
+              "reagent1": "c1ccncc1",
+              "reagent2": null,
+              "score": -3.1019
+            }
+          ]
+        },
+        {
+          "step_no": 4,
+          "rxn_smiles": "CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@H](O)[C@H](c4ccccc4)[N+](=O)[O-])C(C)=C1C3(C)C)[C@]1(OC(C)=O)CO[C@@H]1C[C@@H]2O>>CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@H](O)[C@@H](N)c4ccccc4)C(C)=C1C3(C)C)[C@]1(OC(C)=O)CO[C@@H]1C[C@@H]2O",
+          "reactants": [
+            "CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@H](O)[C@H](c4ccccc4)[N+](=O)[O-])C(C)=C1C3(C)C)[C@]1(OC(C)=O)CO[C@@H]1C[C@@H]2O"
+          ],
+          "product": "CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@H](O)[C@@H](N)c4ccccc4)C(C)=C1C3(C)C)[C@]1(OC(C)=O)CO[C@@H]1C[C@@H]2O",
+          "reaction_class": {
+            "name": "기타/미분류",
+            "key": "other",
+            "confidence": "low",
+            "yield_model_domain": "out_of_domain",
+            "evidence": [],
+            "alternatives": [],
+            "notes": "정의된 SMARTS 패턴에 해당하지 않습니다. 수작업 확인 필요."
+          },
+          "conditions": {
+            "stage": "conditions",
+            "backend": "rule_based_fallback",
+            "status": "fallback",
+            "data": {
+              "conditions": {
+                "catalyst": "미상",
+                "ligand": "미상",
+                "base": "미상",
+                "solvent": "미상",
+                "temperature_c": "미상",
+                "atmosphere": "미상",
+                "basis": "해당 반응 유형에 대한 참조 조건이 정의돼 있지 않음"
+              },
+              "reaction_class": {
+                "name": "기타/미분류",
+                "key": "other",
+                "confidence": "low",
+                "yield_model_domain": "out_of_domain",
+                "evidence": [],
+                "alternatives": [],
+                "notes": "정의된 SMARTS 패턴에 해당하지 않습니다. 수작업 확인 필요."
+              }
+            },
+            "error": "PARROT_CMD 환경변수가 설정되지 않아 조건 예측 모델을 호출하지 않았습니다. 문헌 표준 조건표로 대체했습니다.",
+            "runtime_s": 0.0,
+            "log": []
+          },
+          "yield": {
+            "stage": "yield",
+            "backend": "rxn_yields",
+            "status": "skipped",
+            "data": {
+              "reaction_class": {
+                "name": "기타/미분류",
+                "key": "other",
+                "confidence": "low",
+                "yield_model_domain": "out_of_domain",
+                "evidence": [],
+                "alternatives": [],
+                "notes": "정의된 SMARTS 패턴에 해당하지 않습니다. 수작업 확인 필요."
+              },
+              "domain": "out_of_domain",
+              "predicted_yield": null,
+              "reason": "학습 도메인(Buchwald–Hartwig / Suzuki–Miyaura) 밖의 반응"
+            },
+            "error": "이 단계는 산출율 모델의 학습 도메인에 속하지 않아 예측을 수행하지 않았습니다.",
+            "runtime_s": 0.0,
+            "log": []
+          },
+          "figure": "route_2/step_04.png",
+          "template_metadata": {
+            "template_hash": "09d37e55a41fc10470894a260ae9ac2aee55483bb9feff6cb8a06e6608e74159",
+            "classification": "0.0 Unrecognized",
+            "library_occurence": 990,
+            "policy_probability": 0.11100000143051147,
+            "policy_probability_rank": 4,
+            "policy_name": "uspto",
+            "template_code": 1633,
+            "template": "[C:2]-[NH2;D1;+0:1]>>O=[N+;H0;D3:1](-[C:2])-[O-]",
+            "mapped_reaction_smiles": "[CH3:1][C:2](=[O:3])[O:4][C@@H:5]1[C:6](=[O:7])[C@@:8]2([CH3:9])[C@H:10]([C@H:11]([O:12][C:13](=[O:14])[c:15]3[cH:16][cH:17][cH:18][cH:19][cH:20]3)[C@:21]3([OH:22])[CH2:23][C@H:24]([O:25][C:26](=[O:27])[C@H:28]([OH:29])[C@@H:30]([NH2:31])[c:40]4[cH:41][cH:42][cH:43][cH:44][cH:45]4)[C:46]([CH3:47])=[C:48]1[C:49]3([CH3:50])[CH3:51])[C@:52]1([O:53][C:54]([CH3:55])=[O:56])[CH2:57][O:58][C@@H:59]1[CH2:60][C@@H:61]2[OH:62]>>[CH3:1][C:2](=[O:3])[O:4][C@@H:5]1[C:6](=[O:7])[C@@:8]2([CH3:9])[C@H:10]([C@H:11]([O:12][C:13](=[O:14])[c:15]3[cH:16][cH:17][cH:18][cH:19][cH:20]3)[C@:21]3([OH:22])[CH2:23][C@H:24]([O:25][C:26](=[O:27])[C@H:28]([OH:29])[C@@H:30]([N+:31](=[O:63])[O-:64])[c:40]4[cH:41][cH:42][cH:43][cH:44][cH:45]4)[C:46]([CH3:47])=[C:48]1[C:49]3([CH3:50])[CH3:51])[C@:52]1([O:53][C:54]([CH3:55])=[O:56])[CH2:57][O:58][C@@H:59]1[CH2:60][C@@H:61]2[OH:62]"
+          },
+          "conditions_parrot": [
+            {
+              "rank": "top-1",
+              "catalyst": "[Zn]",
+              "solvent1": "CC(=O)O",
+              "solvent2": null,
+              "reagent1": null,
+              "reagent2": null,
+              "score": -1.936
+            },
+            {
+              "rank": "top-2",
+              "catalyst": "[Zn]",
+              "solvent1": "CCO",
+              "solvent2": null,
+              "reagent1": "[Cl-].[NH4+]",
+              "reagent2": null,
+              "score": -4.5319
+            },
+            {
+              "rank": "top-3",
+              "catalyst": null,
+              "solvent1": "CCO",
+              "solvent2": null,
+              "reagent1": null,
+              "reagent2": null,
+              "score": -4.6138
+            }
+          ]
+        },
+        {
+          "step_no": 5,
+          "rxn_smiles": "O=C(O)c1ccccc1.CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@H](O)[C@@H](N)c4ccccc4)C(C)=C1C3(C)C)[C@]1(OC(C)=O)CO[C@@H]1C[C@@H]2O>>CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@H](O)[C@@H](NC(=O)c4ccccc4)c4ccccc4)C(C)=C1C3(C)C)[C@]1(OC(C)=O)CO[C@@H]1C[C@@H]2O",
+          "reactants": [
+            "O=C(O)c1ccccc1",
+            "CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@H](O)[C@@H](N)c4ccccc4)C(C)=C1C3(C)C)[C@]1(OC(C)=O)CO[C@@H]1C[C@@H]2O"
+          ],
+          "product": "CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@H](O)[C@@H](NC(=O)c4ccccc4)c4ccccc4)C(C)=C1C3(C)C)[C@]1(OC(C)=O)CO[C@@H]1C[C@@H]2O",
+          "reaction_class": {
+            "name": "아마이드 커플링",
+            "key": "amide_coupling",
+            "confidence": "high",
+            "yield_model_domain": "out_of_domain",
+            "evidence": [
+              "카복실산(또는 산 염화물) + 아민 조합",
+              "생성물에 아마이드 결합 존재"
+            ],
+            "alternatives": [],
+            "notes": "축합제(HATU/EDC 등) 또는 산 염화물 경로. 산출율 모델 도메인 밖."
+          },
+          "conditions": {
+            "stage": "conditions",
+            "backend": "rule_based_fallback",
+            "status": "fallback",
+            "data": {
+              "conditions": {
+                "catalyst": "-",
+                "ligand": "-",
+                "base": "DIPEA 또는 트라이에틸아민",
+                "solvent": "DMF, DCM 또는 아세토나이트릴",
+                "temperature_c": "0–25",
+                "atmosphere": "대기",
+                "basis": "HATU/EDC·HOBt 등 축합제를 쓰는 아마이드 커플링 표준 조건"
+              },
+              "reaction_class": {
+                "name": "아마이드 커플링",
+                "key": "amide_coupling",
+                "confidence": "high",
+                "yield_model_domain": "out_of_domain",
+                "evidence": [
+                  "카복실산(또는 산 염화물) + 아민 조합",
+                  "생성물에 아마이드 결합 존재"
+                ],
+                "alternatives": [],
+                "notes": "축합제(HATU/EDC 등) 또는 산 염화물 경로. 산출율 모델 도메인 밖."
+              }
+            },
+            "error": "PARROT_CMD 환경변수가 설정되지 않아 조건 예측 모델을 호출하지 않았습니다. 문헌 표준 조건표로 대체했습니다.",
+            "runtime_s": 0.0,
+            "log": []
+          },
+          "yield": {
+            "stage": "yield",
+            "backend": "rxn_yields",
+            "status": "skipped",
+            "data": {
+              "reaction_class": {
+                "name": "아마이드 커플링",
+                "key": "amide_coupling",
+                "confidence": "high",
+                "yield_model_domain": "out_of_domain",
+                "evidence": [
+                  "카복실산(또는 산 염화물) + 아민 조합",
+                  "생성물에 아마이드 결합 존재"
+                ],
+                "alternatives": [],
+                "notes": "축합제(HATU/EDC 등) 또는 산 염화물 경로. 산출율 모델 도메인 밖."
+              },
+              "domain": "out_of_domain",
+              "predicted_yield": null,
+              "reason": "학습 도메인(Buchwald–Hartwig / Suzuki–Miyaura) 밖의 반응"
+            },
+            "error": "이 단계는 산출율 모델의 학습 도메인에 속하지 않아 예측을 수행하지 않았습니다.",
+            "runtime_s": 0.0,
+            "log": []
+          },
+          "figure": "route_2/step_05.png",
+          "template_metadata": {
+            "template_hash": "6edddb96acff29882c350d455506be3262813b4f8d724f3b689c4f37027e384c",
+            "classification": "0.0 Unrecognized",
+            "library_occurence": 15277,
+            "policy_probability": 0.021199999377131462,
+            "policy_probability_rank": 3,
+            "policy_name": "uspto",
+            "template_code": 18509,
+            "template": "[C:4]-[NH;D2;+0:5]-[C;H0;D3;+0:1](=[O;D1;H0:2])-[c:3]>>O-[C;H0;D3;+0:1](=[O;D1;H0:2])-[c:3].[C:4]-[NH2;D1;+0:5]",
+            "mapped_reaction_smiles": "[CH3:1][C:2](=[O:3])[O:4][C@@H:5]1[C:6](=[O:7])[C@@:8]2([CH3:9])[C@H:10]([C@H:11]([O:12][C:13](=[O:14])[c:15]3[cH:16][cH:17][cH:18][cH:19][cH:20]3)[C@:21]3([OH:22])[CH2:23][C@H:24]([O:25][C:26](=[O:27])[C@H:28]([OH:29])[C@@H:30]([NH:31][C:32](=[O:33])[c:34]4[cH:35][cH:36][cH:37][cH:38][cH:39]4)[c:40]4[cH:41][cH:42][cH:43][cH:44][cH:45]4)[C:46]([CH3:47])=[C:48]1[C:49]3([CH3:50])[CH3:51])[C@:52]1([O:53][C:54]([CH3:55])=[O:56])[CH2:57][O:58][C@@H:59]1[CH2:60][C@@H:61]2[OH:62]>>[C:32](=[O:33])([c:34]1[cH:35][cH:36][cH:37][cH:38][cH:39]1)[OH:63].[CH3:1][C:2](=[O:3])[O:4][C@@H:5]1[C:6](=[O:7])[C@@:8]2([CH3:9])[C@H:10]([C@H:11]([O:12][C:13](=[O:14])[c:15]3[cH:16][cH:17][cH:18][cH:19][cH:20]3)[C@:21]3([OH:22])[CH2:23][C@H:24]([O:25][C:26](=[O:27])[C@H:28]([OH:29])[C@@H:30]([NH2:31])[c:40]4[cH:41][cH:42][cH:43][cH:44][cH:45]4)[C:46]([CH3:47])=[C:48]1[C:49]3([CH3:50])[CH3:51])[C@:52]1([O:53][C:54]([CH3:55])=[O:56])[CH2:57][O:58][C@@H:59]1[CH2:60][C@@H:61]2[OH:62]"
+          },
+          "conditions_parrot": [
+            {
+              "rank": "top-1",
+              "catalyst": null,
+              "solvent1": "ClCCl",
+              "solvent2": null,
+              "reagent1": "C(=NC1CCCCC1)=NC1CCCCC1",
+              "reagent2": "On1nnc2ccccc21",
+              "score": -2.4487
+            },
+            {
+              "rank": "top-2",
+              "catalyst": null,
+              "solvent1": "ClCCl",
+              "solvent2": null,
+              "reagent1": "CO",
+              "reagent2": null,
+              "score": -2.8761
+            },
+            {
+              "rank": "top-3",
+              "catalyst": null,
+              "solvent1": "ClCCl",
+              "solvent2": null,
+              "reagent1": null,
+              "reagent2": null,
+              "score": -3.0594
+            }
+          ]
+        }
+      ],
+      "domain_summary": {
+        "total_steps": 5,
+        "in_domain_steps": 0,
+        "out_of_domain_steps": 5,
+        "coverage": 0.0,
+        "domains": []
+      },
+      "overall_yield_estimate": {
+        "value_percent": null,
+        "basis": "예측에 성공한 단계가 없어 산출 불가",
+        "caveat": "도메인 밖 단계가 제외되었으므로 실제 총 수율의 상한에 해당합니다."
+      },
+      "figures": {
+        "intermediates": "route_2/intermediates.png"
+      }
+    },
+    {
+      "route_id": 3,
+      "n_steps": 5,
+      "starting_materials": [
+        "O=C(O)c1ccccc1",
+        "CC(=O)OC(C)=O",
+        "CC(=O)OC(C)=O",
+        "O=C(O)c1ccccc1",
+        "CC1=C2[C@H](O)C(=O)[C@@]3(C)[C@H]([C@H](O)[C@](O)(C[C@@H]1OC(=O)[C@@H]1OC(=O)N[C@H]1c1ccccc1)C2(C)C)[C@]1(O)CO[C@@H]1C[C@@H]3O"
+      ],
+      "scores": {
+        "state score": 0.7734470710684997
+      },
+      "steps": [
+        {
+          "step_no": 1,
+          "rxn_smiles": "O=C(O)c1ccccc1.CC1=C2[C@H](O)C(=O)[C@@]3(C)[C@H]([C@H](O)[C@](O)(C[C@@H]1OC(=O)[C@@H]1OC(=O)N[C@H]1c1ccccc1)C2(C)C)[C@]1(O)CO[C@@H]1C[C@@H]3O>>CC1=C2[C@H](O)C(=O)[C@@]3(C)[C@H]([C@H](OC(=O)c4ccccc4)[C@](O)(C[C@@H]1OC(=O)[C@@H]1OC(=O)N[C@H]1c1ccccc1)C2(C)C)[C@]1(O)CO[C@@H]1C[C@@H]3O",
+          "reactants": [
+            "O=C(O)c1ccccc1",
+            "CC1=C2[C@H](O)C(=O)[C@@]3(C)[C@H]([C@H](O)[C@](O)(C[C@@H]1OC(=O)[C@@H]1OC(=O)N[C@H]1c1ccccc1)C2(C)C)[C@]1(O)CO[C@@H]1C[C@@H]3O"
+          ],
+          "product": "CC1=C2[C@H](O)C(=O)[C@@]3(C)[C@H]([C@H](OC(=O)c4ccccc4)[C@](O)(C[C@@H]1OC(=O)[C@@H]1OC(=O)N[C@H]1c1ccccc1)C2(C)C)[C@]1(O)CO[C@@H]1C[C@@H]3O",
+          "reaction_class": {
+            "name": "카보닐 환원",
+            "key": "carbonyl_reduction",
+            "confidence": "medium",
+            "yield_model_domain": "out_of_domain",
+            "evidence": [
+              "카복실산/에스터/알데하이드가 생성물에서 알코올로 전환됨"
+            ],
+            "alternatives": [],
+            "notes": "LiAlH4, NaBH4 등 환원제 사용. 산출율 모델 학습 도메인 밖."
+          },
+          "conditions": {
+            "stage": "conditions",
+            "backend": "rule_based_fallback",
+            "status": "fallback",
+            "data": {
+              "conditions": {
+                "catalyst": "미상",
+                "ligand": "미상",
+                "base": "미상",
+                "solvent": "미상",
+                "temperature_c": "미상",
+                "atmosphere": "미상",
+                "basis": "해당 반응 유형에 대한 참조 조건이 정의돼 있지 않음"
+              },
+              "reaction_class": {
+                "name": "카보닐 환원",
+                "key": "carbonyl_reduction",
+                "confidence": "medium",
+                "yield_model_domain": "out_of_domain",
+                "evidence": [
+                  "카복실산/에스터/알데하이드가 생성물에서 알코올로 전환됨"
+                ],
+                "alternatives": [],
+                "notes": "LiAlH4, NaBH4 등 환원제 사용. 산출율 모델 학습 도메인 밖."
+              }
+            },
+            "error": "PARROT_CMD 환경변수가 설정되지 않아 조건 예측 모델을 호출하지 않았습니다. 문헌 표준 조건표로 대체했습니다.",
+            "runtime_s": 0.0,
+            "log": []
+          },
+          "yield": {
+            "stage": "yield",
+            "backend": "rxn_yields",
+            "status": "skipped",
+            "data": {
+              "reaction_class": {
+                "name": "카보닐 환원",
+                "key": "carbonyl_reduction",
+                "confidence": "medium",
+                "yield_model_domain": "out_of_domain",
+                "evidence": [
+                  "카복실산/에스터/알데하이드가 생성물에서 알코올로 전환됨"
+                ],
+                "alternatives": [],
+                "notes": "LiAlH4, NaBH4 등 환원제 사용. 산출율 모델 학습 도메인 밖."
+              },
+              "domain": "out_of_domain",
+              "predicted_yield": null,
+              "reason": "학습 도메인(Buchwald–Hartwig / Suzuki–Miyaura) 밖의 반응"
+            },
+            "error": "이 단계는 산출율 모델의 학습 도메인에 속하지 않아 예측을 수행하지 않았습니다.",
+            "runtime_s": 0.0,
+            "log": []
+          },
+          "figure": "route_3/step_01.png",
+          "template_metadata": {
+            "template_hash": "bf6bd9047791f3252d0082f87523bda9bf230f930fe417ac7de9fa8c502cbf89",
+            "classification": "0.0 Unrecognized",
+            "library_occurence": 6214,
+            "policy_probability": 0.03150000050663948,
+            "policy_probability_rank": 1,
+            "policy_name": "uspto",
+            "template_code": 31869,
+            "template": "[C:4]-[O;H0;D2;+0:5]-[C;H0;D3;+0:1](=[O;D1;H0:2])-[c:3]>>O-[C;H0;D3;+0:1](=[O;D1;H0:2])-[c:3].[C:4]-[OH;D1;+0:5]",
+            "mapped_reaction_smiles": "[OH:4][C@@H:5]1[C:6](=[O:7])[C@@:8]2([CH3:9])[C@H:10]([C@H:11]([O:12][C:13](=[O:14])[c:15]3[cH:16][cH:17][cH:18][cH:19][cH:20]3)[C@:21]3([OH:22])[CH2:23][C@H:24]([O:25][C:26](=[O:27])[C@@H:28]4[O:29][C:63](=[O:64])[NH:31][C@H:30]4[c:40]4[cH:41][cH:42][cH:43][cH:44][cH:45]4)[C:46]([CH3:47])=[C:48]1[C:49]3([CH3:50])[CH3:51])[C@:52]1([OH:53])[CH2:57][O:58][C@@H:59]1[CH2:60][C@@H:61]2[OH:62]>>[C:13](=[O:14])([c:15]1[cH:16][cH:17][cH:18][cH:19][cH:20]1)[OH:32].[OH:4][C@@H:5]1[C:6](=[O:7])[C@@:8]2([CH3:9])[C@H:10]([C@H:11]([OH:12])[C@:21]3([OH:22])[CH2:23][C@H:24]([O:25][C:26](=[O:27])[C@@H:28]4[O:29][C:63](=[O:64])[NH:31][C@H:30]4[c:40]4[cH:41][cH:42][cH:43][cH:44][cH:45]4)[C:46]([CH3:47])=[C:48]1[C:49]3([CH3:50])[CH3:51])[C@:52]1([OH:53])[CH2:57][O:58][C@@H:59]1[CH2:60][C@@H:61]2[OH:62]"
+          },
+          "conditions_parrot": [
+            {
+              "rank": "top-1",
+              "catalyst": null,
+              "solvent1": "C1CCOC1",
+              "solvent2": null,
+              "reagent1": "CCOC(=O)N=NC(=O)OCC",
+              "reagent2": "c1ccc(P(c2ccccc2)c2ccccc2)cc1",
+              "score": -1.0624
+            },
+            {
+              "rank": "top-2",
+              "catalyst": null,
+              "solvent1": "C1CCOC1",
+              "solvent2": null,
+              "reagent1": "CCOC(=O)/N=N/C(=O)OCC",
+              "reagent2": "c1ccc(P(c2ccccc2)c2ccccc2)cc1",
+              "score": -1.6517
+            },
+            {
+              "rank": "top-3",
+              "catalyst": null,
+              "solvent1": "C1CCOC1",
+              "solvent2": null,
+              "reagent1": "CC(C)OC(=O)/N=N/C(=O)OC(C)C",
+              "reagent2": "c1ccc(P(c2ccccc2)c2ccccc2)cc1",
+              "score": -2.2764
+            }
+          ]
+        },
+        {
+          "step_no": 2,
+          "rxn_smiles": "CC(=O)OC(C)=O.CC1=C2[C@H](O)C(=O)[C@@]3(C)[C@H]([C@H](OC(=O)c4ccccc4)[C@](O)(C[C@@H]1OC(=O)[C@@H]1OC(=O)N[C@H]1c1ccccc1)C2(C)C)[C@]1(O)CO[C@@H]1C[C@@H]3O>>CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@@H]4OC(=O)N[C@H]4c4ccccc4)C(C)=C1C3(C)C)[C@]1(O)CO[C@@H]1C[C@@H]2O",
+          "reactants": [
+            "CC(=O)OC(C)=O",
+            "CC1=C2[C@H](O)C(=O)[C@@]3(C)[C@H]([C@H](OC(=O)c4ccccc4)[C@](O)(C[C@@H]1OC(=O)[C@@H]1OC(=O)N[C@H]1c1ccccc1)C2(C)C)[C@]1(O)CO[C@@H]1C[C@@H]3O"
+          ],
+          "product": "CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@@H]4OC(=O)N[C@H]4c4ccccc4)C(C)=C1C3(C)C)[C@]1(O)CO[C@@H]1C[C@@H]2O",
+          "reaction_class": {
+            "name": "카보닐 환원",
+            "key": "carbonyl_reduction",
+            "confidence": "medium",
+            "yield_model_domain": "out_of_domain",
+            "evidence": [
+              "카복실산/에스터/알데하이드가 생성물에서 알코올로 전환됨"
+            ],
+            "alternatives": [],
+            "notes": "LiAlH4, NaBH4 등 환원제 사용. 산출율 모델 학습 도메인 밖."
+          },
+          "conditions": {
+            "stage": "conditions",
+            "backend": "rule_based_fallback",
+            "status": "fallback",
+            "data": {
+              "conditions": {
+                "catalyst": "미상",
+                "ligand": "미상",
+                "base": "미상",
+                "solvent": "미상",
+                "temperature_c": "미상",
+                "atmosphere": "미상",
+                "basis": "해당 반응 유형에 대한 참조 조건이 정의돼 있지 않음"
+              },
+              "reaction_class": {
+                "name": "카보닐 환원",
+                "key": "carbonyl_reduction",
+                "confidence": "medium",
+                "yield_model_domain": "out_of_domain",
+                "evidence": [
+                  "카복실산/에스터/알데하이드가 생성물에서 알코올로 전환됨"
+                ],
+                "alternatives": [],
+                "notes": "LiAlH4, NaBH4 등 환원제 사용. 산출율 모델 학습 도메인 밖."
+              }
+            },
+            "error": "PARROT_CMD 환경변수가 설정되지 않아 조건 예측 모델을 호출하지 않았습니다. 문헌 표준 조건표로 대체했습니다.",
+            "runtime_s": 0.0,
+            "log": []
+          },
+          "yield": {
+            "stage": "yield",
+            "backend": "rxn_yields",
+            "status": "skipped",
+            "data": {
+              "reaction_class": {
+                "name": "카보닐 환원",
+                "key": "carbonyl_reduction",
+                "confidence": "medium",
+                "yield_model_domain": "out_of_domain",
+                "evidence": [
+                  "카복실산/에스터/알데하이드가 생성물에서 알코올로 전환됨"
+                ],
+                "alternatives": [],
+                "notes": "LiAlH4, NaBH4 등 환원제 사용. 산출율 모델 학습 도메인 밖."
+              },
+              "domain": "out_of_domain",
+              "predicted_yield": null,
+              "reason": "학습 도메인(Buchwald–Hartwig / Suzuki–Miyaura) 밖의 반응"
+            },
+            "error": "이 단계는 산출율 모델의 학습 도메인에 속하지 않아 예측을 수행하지 않았습니다.",
+            "runtime_s": 0.0,
+            "log": []
+          },
+          "figure": "route_3/step_02.png",
+          "template_metadata": {
+            "template_hash": "c70310b513b456e3a2f1b530f0a36223ec587b28e8b269af2982a1c032133540",
+            "classification": "0.0 Unrecognized",
+            "library_occurence": 32,
+            "policy_probability": 0.2410999983549118,
+            "policy_probability_rank": 0,
+            "policy_name": "uspto",
+            "template_code": 33110,
+            "template": "[C;D1;H3:2]-[C;H0;D3;+0:1](=[O;D1;H0:3])-[O;H0;D2;+0:7]-[C:6]-[C:5]=[O;D1;H0:4]>>C-C(=O)-O-[C;H0;D3;+0:1](-[C;D1;H3:2])=[O;D1;H0:3].[O;D1;H0:4]=[C:5]-[C:6]-[OH;D1;+0:7]",
+            "mapped_reaction_smiles": "[CH3:1][C:2](=[O:3])[O:4][C@@H:5]1[C:6](=[O:7])[C@@:8]2([CH3:9])[C@H:10]([C@H:11]([O:12][C:13](=[O:14])[c:15]3[cH:16][cH:17][cH:18][cH:19][cH:20]3)[C@:21]3([OH:22])[CH2:23][C@H:24]([O:25][C:26](=[O:27])[C@@H:28]4[O:29][C:63](=[O:64])[NH:31][C@H:30]4[c:40]4[cH:41][cH:42][cH:43][cH:44][cH:45]4)[C:46]([CH3:47])=[C:48]1[C:49]3([CH3:50])[CH3:51])[C@:52]1([OH:53])[CH2:57][O:58][C@@H:59]1[CH2:60][C@@H:61]2[OH:62]>>[CH3:1][C:2](=[O:3])[O:32][C:33]([CH3:34])=[O:35].[OH:4][C@@H:5]1[C:6](=[O:7])[C@@:8]2([CH3:9])[C@H:10]([C@H:11]([O:12][C:13](=[O:14])[c:15]3[cH:16][cH:17][cH:18][cH:19][cH:20]3)[C@:21]3([OH:22])[CH2:23][C@H:24]([O:25][C:26](=[O:27])[C@@H:28]4[O:29][C:63](=[O:64])[NH:31][C@H:30]4[c:40]4[cH:41][cH:42][cH:43][cH:44][cH:45]4)[C:46]([CH3:47])=[C:48]1[C:49]3([CH3:50])[CH3:51])[C@:52]1([OH:53])[CH2:57][O:58][C@@H:59]1[CH2:60][C@@H:61]2[OH:62]"
+          },
+          "conditions_parrot": [
+            {
+              "rank": "top-1",
+              "catalyst": null,
+              "solvent1": "c1ccncc1",
+              "solvent2": null,
+              "reagent1": null,
+              "reagent2": null,
+              "score": -1.3083
+            },
+            {
+              "rank": "top-2",
+              "catalyst": null,
+              "solvent1": "ClCCl",
+              "solvent2": null,
+              "reagent1": "c1ccncc1",
+              "reagent2": null,
+              "score": -2.9967
+            },
+            {
+              "rank": "top-3",
+              "catalyst": null,
+              "solvent1": "c1ccncc1",
+              "solvent2": null,
+              "reagent1": "O",
+              "reagent2": null,
+              "score": -3.1761
+            }
+          ]
+        },
+        {
+          "step_no": 3,
+          "rxn_smiles": "CC(=O)OC(C)=O.CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@@H]4OC(=O)N[C@H]4c4ccccc4)C(C)=C1C3(C)C)[C@]1(O)CO[C@@H]1C[C@@H]2O>>CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@@H]4OC(=O)N[C@H]4c4ccccc4)C(C)=C1C3(C)C)[C@]1(OC(C)=O)CO[C@@H]1C[C@@H]2O",
+          "reactants": [
+            "CC(=O)OC(C)=O",
+            "CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@@H]4OC(=O)N[C@H]4c4ccccc4)C(C)=C1C3(C)C)[C@]1(O)CO[C@@H]1C[C@@H]2O"
+          ],
+          "product": "CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@@H]4OC(=O)N[C@H]4c4ccccc4)C(C)=C1C3(C)C)[C@]1(OC(C)=O)CO[C@@H]1C[C@@H]2O",
+          "reaction_class": {
+            "name": "카보닐 환원",
+            "key": "carbonyl_reduction",
+            "confidence": "medium",
+            "yield_model_domain": "out_of_domain",
+            "evidence": [
+              "카복실산/에스터/알데하이드가 생성물에서 알코올로 전환됨"
+            ],
+            "alternatives": [],
+            "notes": "LiAlH4, NaBH4 등 환원제 사용. 산출율 모델 학습 도메인 밖."
+          },
+          "conditions": {
+            "stage": "conditions",
+            "backend": "rule_based_fallback",
+            "status": "fallback",
+            "data": {
+              "conditions": {
+                "catalyst": "미상",
+                "ligand": "미상",
+                "base": "미상",
+                "solvent": "미상",
+                "temperature_c": "미상",
+                "atmosphere": "미상",
+                "basis": "해당 반응 유형에 대한 참조 조건이 정의돼 있지 않음"
+              },
+              "reaction_class": {
+                "name": "카보닐 환원",
+                "key": "carbonyl_reduction",
+                "confidence": "medium",
+                "yield_model_domain": "out_of_domain",
+                "evidence": [
+                  "카복실산/에스터/알데하이드가 생성물에서 알코올로 전환됨"
+                ],
+                "alternatives": [],
+                "notes": "LiAlH4, NaBH4 등 환원제 사용. 산출율 모델 학습 도메인 밖."
+              }
+            },
+            "error": "PARROT_CMD 환경변수가 설정되지 않아 조건 예측 모델을 호출하지 않았습니다. 문헌 표준 조건표로 대체했습니다.",
+            "runtime_s": 0.0,
+            "log": []
+          },
+          "yield": {
+            "stage": "yield",
+            "backend": "rxn_yields",
+            "status": "skipped",
+            "data": {
+              "reaction_class": {
+                "name": "카보닐 환원",
+                "key": "carbonyl_reduction",
+                "confidence": "medium",
+                "yield_model_domain": "out_of_domain",
+                "evidence": [
+                  "카복실산/에스터/알데하이드가 생성물에서 알코올로 전환됨"
+                ],
+                "alternatives": [],
+                "notes": "LiAlH4, NaBH4 등 환원제 사용. 산출율 모델 학습 도메인 밖."
+              },
+              "domain": "out_of_domain",
+              "predicted_yield": null,
+              "reason": "학습 도메인(Buchwald–Hartwig / Suzuki–Miyaura) 밖의 반응"
+            },
+            "error": "이 단계는 산출율 모델의 학습 도메인에 속하지 않아 예측을 수행하지 않았습니다.",
+            "runtime_s": 0.0,
+            "log": []
+          },
+          "figure": "route_3/step_03.png",
+          "template_metadata": {
+            "template_hash": "f388b9ae68760cceebac1ffb451da0d99ece81faca55723aee198c8da8b813f3",
+            "classification": "0.0 Unrecognized",
+            "library_occurence": 2220,
+            "policy_probability": 0.1704999953508377,
+            "policy_probability_rank": 1,
+            "policy_name": "uspto",
+            "template_code": 40432,
+            "template": "[C:4]-[O;H0;D2;+0:5]-[C;H0;D3;+0:1](-[C;D1;H3:2])=[O;D1;H0:3]>>C-C(=O)-O-[C;H0;D3;+0:1](-[C;D1;H3:2])=[O;D1;H0:3].[C:4]-[OH;D1;+0:5]",
+            "mapped_reaction_smiles": "[CH3:1][C:2](=[O:3])[O:4][C@@H:5]1[C:6](=[O:7])[C@@:8]2([CH3:9])[C@H:10]([C@H:11]([O:12][C:13](=[O:14])[c:15]3[cH:16][cH:17][cH:18][cH:19][cH:20]3)[C@:21]3([OH:22])[CH2:23][C@H:24]([O:25][C:26](=[O:27])[C@@H:28]4[O:29][C:63](=[O:64])[NH:31][C@H:30]4[c:40]4[cH:41][cH:42][cH:43][cH:44][cH:45]4)[C:46]([CH3:47])=[C:48]1[C:49]3([CH3:50])[CH3:51])[C@:52]1([O:53][C:54]([CH3:55])=[O:56])[CH2:57][O:58][C@@H:59]1[CH2:60][C@@H:61]2[OH:62]>>[C:54]([CH3:55])(=[O:56])[O:65][C:66]([CH3:67])=[O:68].[CH3:1][C:2](=[O:3])[O:4][C@@H:5]1[C:6](=[O:7])[C@@:8]2([CH3:9])[C@H:10]([C@H:11]([O:12][C:13](=[O:14])[c:15]3[cH:16][cH:17][cH:18][cH:19][cH:20]3)[C@:21]3([OH:22])[CH2:23][C@H:24]([O:25][C:26](=[O:27])[C@@H:28]4[O:29][C:63](=[O:64])[NH:31][C@H:30]4[c:40]4[cH:41][cH:42][cH:43][cH:44][cH:45]4)[C:46]([CH3:47])=[C:48]1[C:49]3([CH3:50])[CH3:51])[C@:52]1([OH:53])[CH2:57][O:58][C@@H:59]1[CH2:60][C@@H:61]2[OH:62]"
+          },
+          "conditions_parrot": [
+            {
+              "rank": "top-1",
+              "catalyst": null,
+              "solvent1": "c1ccncc1",
+              "solvent2": null,
+              "reagent1": null,
+              "reagent2": null,
+              "score": -1.4148
+            },
+            {
+              "rank": "top-2",
+              "catalyst": null,
+              "solvent1": "CCOC(C)=O",
+              "solvent2": "c1ccncc1",
+              "reagent1": null,
+              "reagent2": null,
+              "score": -2.6951
+            },
+            {
+              "rank": "top-3",
+              "catalyst": null,
+              "solvent1": "ClCCl",
+              "solvent2": null,
+              "reagent1": "c1ccncc1",
+              "reagent2": null,
+              "score": -3.027
+            }
+          ]
+        },
+        {
+          "step_no": 4,
+          "rxn_smiles": "CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@@H]4OC(=O)N[C@H]4c4ccccc4)C(C)=C1C3(C)C)[C@]1(OC(C)=O)CO[C@@H]1C[C@@H]2O>>CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@H](O)[C@@H](N)c4ccccc4)C(C)=C1C3(C)C)[C@]1(OC(C)=O)CO[C@@H]1C[C@@H]2O",
+          "reactants": [
+            "CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@@H]4OC(=O)N[C@H]4c4ccccc4)C(C)=C1C3(C)C)[C@]1(OC(C)=O)CO[C@@H]1C[C@@H]2O"
+          ],
+          "product": "CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@H](O)[C@@H](N)c4ccccc4)C(C)=C1C3(C)C)[C@]1(OC(C)=O)CO[C@@H]1C[C@@H]2O",
+          "reaction_class": {
+            "name": "카보닐 환원",
+            "key": "carbonyl_reduction",
+            "confidence": "medium",
+            "yield_model_domain": "out_of_domain",
+            "evidence": [
+              "카복실산/에스터/알데하이드가 생성물에서 알코올로 전환됨"
+            ],
+            "alternatives": [],
+            "notes": "LiAlH4, NaBH4 등 환원제 사용. 산출율 모델 학습 도메인 밖."
+          },
+          "conditions": {
+            "stage": "conditions",
+            "backend": "rule_based_fallback",
+            "status": "fallback",
+            "data": {
+              "conditions": {
+                "catalyst": "미상",
+                "ligand": "미상",
+                "base": "미상",
+                "solvent": "미상",
+                "temperature_c": "미상",
+                "atmosphere": "미상",
+                "basis": "해당 반응 유형에 대한 참조 조건이 정의돼 있지 않음"
+              },
+              "reaction_class": {
+                "name": "카보닐 환원",
+                "key": "carbonyl_reduction",
+                "confidence": "medium",
+                "yield_model_domain": "out_of_domain",
+                "evidence": [
+                  "카복실산/에스터/알데하이드가 생성물에서 알코올로 전환됨"
+                ],
+                "alternatives": [],
+                "notes": "LiAlH4, NaBH4 등 환원제 사용. 산출율 모델 학습 도메인 밖."
+              }
+            },
+            "error": "PARROT_CMD 환경변수가 설정되지 않아 조건 예측 모델을 호출하지 않았습니다. 문헌 표준 조건표로 대체했습니다.",
+            "runtime_s": 0.0,
+            "log": []
+          },
+          "yield": {
+            "stage": "yield",
+            "backend": "rxn_yields",
+            "status": "skipped",
+            "data": {
+              "reaction_class": {
+                "name": "카보닐 환원",
+                "key": "carbonyl_reduction",
+                "confidence": "medium",
+                "yield_model_domain": "out_of_domain",
+                "evidence": [
+                  "카복실산/에스터/알데하이드가 생성물에서 알코올로 전환됨"
+                ],
+                "alternatives": [],
+                "notes": "LiAlH4, NaBH4 등 환원제 사용. 산출율 모델 학습 도메인 밖."
+              },
+              "domain": "out_of_domain",
+              "predicted_yield": null,
+              "reason": "학습 도메인(Buchwald–Hartwig / Suzuki–Miyaura) 밖의 반응"
+            },
+            "error": "이 단계는 산출율 모델의 학습 도메인에 속하지 않아 예측을 수행하지 않았습니다.",
+            "runtime_s": 0.0,
+            "log": []
+          },
+          "figure": "route_3/step_04.png",
+          "template_metadata": {
+            "template_hash": "61acea18fcd4c9c77ece51f71cb95abd92b4ecdebfb4b201413365dbe75a47b2",
+            "classification": "0.0 Unrecognized",
+            "library_occurence": 134,
+            "policy_probability": 0.0066999997943639755,
+            "policy_probability_rank": 13,
+            "policy_name": "uspto",
+            "template_code": 16326,
+            "template": "[NH2;D1;+0:1]-[C:2]-[C:3]-[OH;D1;+0:4]>>O=C1-[NH;D2;+0:1]-[C:2]-[C:3]-[O;H0;D2;+0:4]-1",
+            "mapped_reaction_smiles": "[CH3:1][C:2](=[O:3])[O:4][C@@H:5]1[C:6](=[O:7])[C@@:8]2([CH3:9])[C@H:10]([C@H:11]([O:12][C:13](=[O:14])[c:15]3[cH:16][cH:17][cH:18][cH:19][cH:20]3)[C@:21]3([OH:22])[CH2:23][C@H:24]([O:25][C:26](=[O:27])[C@H:28]([OH:29])[C@@H:30]([NH2:31])[c:40]4[cH:41][cH:42][cH:43][cH:44][cH:45]4)[C:46]([CH3:47])=[C:48]1[C:49]3([CH3:50])[CH3:51])[C@:52]1([O:53][C:54]([CH3:55])=[O:56])[CH2:57][O:58][C@@H:59]1[CH2:60][C@@H:61]2[OH:62]>>[CH3:1][C:2](=[O:3])[O:4][C@@H:5]1[C:6](=[O:7])[C@@:8]2([CH3:9])[C@H:10]([C@H:11]([O:12][C:13](=[O:14])[c:15]3[cH:16][cH:17][cH:18][cH:19][cH:20]3)[C@:21]3([OH:22])[CH2:23][C@H:24]([O:25][C:26](=[O:27])[C@@H:28]4[O:29][C:63](=[O:64])[NH:31][C@H:30]4[c:40]4[cH:41][cH:42][cH:43][cH:44][cH:45]4)[C:46]([CH3:47])=[C:48]1[C:49]3([CH3:50])[CH3:51])[C@:52]1([O:53][C:54]([CH3:55])=[O:56])[CH2:57][O:58][C@@H:59]1[CH2:60][C@@H:61]2[OH:62]"
+          },
+          "conditions_parrot": [
+            {
+              "rank": "top-1",
+              "catalyst": null,
+              "solvent1": "ClCCl",
+              "solvent2": null,
+              "reagent1": null,
+              "reagent2": null,
+              "score": -3.3665
+            },
+            {
+              "rank": "top-2",
+              "catalyst": null,
+              "solvent1": "CCO",
+              "solvent2": null,
+              "reagent1": null,
+              "reagent2": null,
+              "score": -3.782
+            },
+            {
+              "rank": "top-3",
+              "catalyst": null,
+              "solvent1": "ClCCl",
+              "solvent2": null,
+              "reagent1": "Cc1ccc(S(=O)(=O)O)cc1",
+              "reagent2": null,
+              "score": -3.9176
+            }
+          ]
+        },
+        {
+          "step_no": 5,
+          "rxn_smiles": "O=C(O)c1ccccc1.CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@H](O)[C@@H](N)c4ccccc4)C(C)=C1C3(C)C)[C@]1(OC(C)=O)CO[C@@H]1C[C@@H]2O>>CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@H](O)[C@@H](NC(=O)c4ccccc4)c4ccccc4)C(C)=C1C3(C)C)[C@]1(OC(C)=O)CO[C@@H]1C[C@@H]2O",
+          "reactants": [
+            "O=C(O)c1ccccc1",
+            "CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@H](O)[C@@H](N)c4ccccc4)C(C)=C1C3(C)C)[C@]1(OC(C)=O)CO[C@@H]1C[C@@H]2O"
+          ],
+          "product": "CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@H](O)[C@@H](NC(=O)c4ccccc4)c4ccccc4)C(C)=C1C3(C)C)[C@]1(OC(C)=O)CO[C@@H]1C[C@@H]2O",
+          "reaction_class": {
+            "name": "아마이드 커플링",
+            "key": "amide_coupling",
+            "confidence": "high",
+            "yield_model_domain": "out_of_domain",
+            "evidence": [
+              "카복실산(또는 산 염화물) + 아민 조합",
+              "생성물에 아마이드 결합 존재"
+            ],
+            "alternatives": [],
+            "notes": "축합제(HATU/EDC 등) 또는 산 염화물 경로. 산출율 모델 도메인 밖."
+          },
+          "conditions": {
+            "stage": "conditions",
+            "backend": "rule_based_fallback",
+            "status": "fallback",
+            "data": {
+              "conditions": {
+                "catalyst": "-",
+                "ligand": "-",
+                "base": "DIPEA 또는 트라이에틸아민",
+                "solvent": "DMF, DCM 또는 아세토나이트릴",
+                "temperature_c": "0–25",
+                "atmosphere": "대기",
+                "basis": "HATU/EDC·HOBt 등 축합제를 쓰는 아마이드 커플링 표준 조건"
+              },
+              "reaction_class": {
+                "name": "아마이드 커플링",
+                "key": "amide_coupling",
+                "confidence": "high",
+                "yield_model_domain": "out_of_domain",
+                "evidence": [
+                  "카복실산(또는 산 염화물) + 아민 조합",
+                  "생성물에 아마이드 결합 존재"
+                ],
+                "alternatives": [],
+                "notes": "축합제(HATU/EDC 등) 또는 산 염화물 경로. 산출율 모델 도메인 밖."
+              }
+            },
+            "error": "PARROT_CMD 환경변수가 설정되지 않아 조건 예측 모델을 호출하지 않았습니다. 문헌 표준 조건표로 대체했습니다.",
+            "runtime_s": 0.0,
+            "log": []
+          },
+          "yield": {
+            "stage": "yield",
+            "backend": "rxn_yields",
+            "status": "skipped",
+            "data": {
+              "reaction_class": {
+                "name": "아마이드 커플링",
+                "key": "amide_coupling",
+                "confidence": "high",
+                "yield_model_domain": "out_of_domain",
+                "evidence": [
+                  "카복실산(또는 산 염화물) + 아민 조합",
+                  "생성물에 아마이드 결합 존재"
+                ],
+                "alternatives": [],
+                "notes": "축합제(HATU/EDC 등) 또는 산 염화물 경로. 산출율 모델 도메인 밖."
+              },
+              "domain": "out_of_domain",
+              "predicted_yield": null,
+              "reason": "학습 도메인(Buchwald–Hartwig / Suzuki–Miyaura) 밖의 반응"
+            },
+            "error": "이 단계는 산출율 모델의 학습 도메인에 속하지 않아 예측을 수행하지 않았습니다.",
+            "runtime_s": 0.0,
+            "log": []
+          },
+          "figure": "route_3/step_05.png",
+          "template_metadata": {
+            "template_hash": "6edddb96acff29882c350d455506be3262813b4f8d724f3b689c4f37027e384c",
+            "classification": "0.0 Unrecognized",
+            "library_occurence": 15277,
+            "policy_probability": 0.021199999377131462,
+            "policy_probability_rank": 3,
+            "policy_name": "uspto",
+            "template_code": 18509,
+            "template": "[C:4]-[NH;D2;+0:5]-[C;H0;D3;+0:1](=[O;D1;H0:2])-[c:3]>>O-[C;H0;D3;+0:1](=[O;D1;H0:2])-[c:3].[C:4]-[NH2;D1;+0:5]",
+            "mapped_reaction_smiles": "[CH3:1][C:2](=[O:3])[O:4][C@@H:5]1[C:6](=[O:7])[C@@:8]2([CH3:9])[C@H:10]([C@H:11]([O:12][C:13](=[O:14])[c:15]3[cH:16][cH:17][cH:18][cH:19][cH:20]3)[C@:21]3([OH:22])[CH2:23][C@H:24]([O:25][C:26](=[O:27])[C@H:28]([OH:29])[C@@H:30]([NH:31][C:32](=[O:33])[c:34]4[cH:35][cH:36][cH:37][cH:38][cH:39]4)[c:40]4[cH:41][cH:42][cH:43][cH:44][cH:45]4)[C:46]([CH3:47])=[C:48]1[C:49]3([CH3:50])[CH3:51])[C@:52]1([O:53][C:54]([CH3:55])=[O:56])[CH2:57][O:58][C@@H:59]1[CH2:60][C@@H:61]2[OH:62]>>[C:32](=[O:33])([c:34]1[cH:35][cH:36][cH:37][cH:38][cH:39]1)[OH:63].[CH3:1][C:2](=[O:3])[O:4][C@@H:5]1[C:6](=[O:7])[C@@:8]2([CH3:9])[C@H:10]([C@H:11]([O:12][C:13](=[O:14])[c:15]3[cH:16][cH:17][cH:18][cH:19][cH:20]3)[C@:21]3([OH:22])[CH2:23][C@H:24]([O:25][C:26](=[O:27])[C@H:28]([OH:29])[C@@H:30]([NH2:31])[c:40]4[cH:41][cH:42][cH:43][cH:44][cH:45]4)[C:46]([CH3:47])=[C:48]1[C:49]3([CH3:50])[CH3:51])[C@:52]1([O:53][C:54]([CH3:55])=[O:56])[CH2:57][O:58][C@@H:59]1[CH2:60][C@@H:61]2[OH:62]"
+          },
+          "conditions_parrot": [
+            {
+              "rank": "top-1",
+              "catalyst": null,
+              "solvent1": "ClCCl",
+              "solvent2": null,
+              "reagent1": "C(=NC1CCCCC1)=NC1CCCCC1",
+              "reagent2": "On1nnc2ccccc21",
+              "score": -2.4487
+            },
+            {
+              "rank": "top-2",
+              "catalyst": null,
+              "solvent1": "ClCCl",
+              "solvent2": null,
+              "reagent1": "CO",
+              "reagent2": null,
+              "score": -2.8761
+            },
+            {
+              "rank": "top-3",
+              "catalyst": null,
+              "solvent1": "ClCCl",
+              "solvent2": null,
+              "reagent1": null,
+              "reagent2": null,
+              "score": -3.0594
+            }
+          ]
+        }
+      ],
+      "domain_summary": {
+        "total_steps": 5,
+        "in_domain_steps": 0,
+        "out_of_domain_steps": 5,
+        "coverage": 0.0,
+        "domains": []
+      },
+      "overall_yield_estimate": {
+        "value_percent": null,
+        "basis": "예측에 성공한 단계가 없어 산출 불가",
+        "caveat": "도메인 밖 단계가 제외되었으므로 실제 총 수율의 상한에 해당합니다."
+      },
+      "figures": {
+        "intermediates": "route_3/intermediates.png"
+      }
+    }
+  ],
+  "failures": [
+    {
+      "stage": "conditions (경로 1 단계 1)",
+      "backend": "rule_based_fallback",
+      "status": "fallback",
+      "error": "PARROT_CMD 환경변수가 설정되지 않아 조건 예측 모델을 호출하지 않았습니다. 문헌 표준 조건표로 대체했습니다."
+    },
+    {
+      "stage": "conditions (경로 1 단계 2)",
+      "backend": "rule_based_fallback",
+      "status": "fallback",
+      "error": "PARROT_CMD 환경변수가 설정되지 않아 조건 예측 모델을 호출하지 않았습니다. 문헌 표준 조건표로 대체했습니다."
+    },
+    {
+      "stage": "conditions (경로 1 단계 3)",
+      "backend": "rule_based_fallback",
+      "status": "fallback",
+      "error": "PARROT_CMD 환경변수가 설정되지 않아 조건 예측 모델을 호출하지 않았습니다. 문헌 표준 조건표로 대체했습니다."
+    },
+    {
+      "stage": "conditions (경로 1 단계 4)",
+      "backend": "rule_based_fallback",
+      "status": "fallback",
+      "error": "PARROT_CMD 환경변수가 설정되지 않아 조건 예측 모델을 호출하지 않았습니다. 문헌 표준 조건표로 대체했습니다."
+    },
+    {
+      "stage": "conditions (경로 1 단계 5)",
+      "backend": "rule_based_fallback",
+      "status": "fallback",
+      "error": "PARROT_CMD 환경변수가 설정되지 않아 조건 예측 모델을 호출하지 않았습니다. 문헌 표준 조건표로 대체했습니다."
+    },
+    {
+      "stage": "conditions (경로 2 단계 1)",
+      "backend": "rule_based_fallback",
+      "status": "fallback",
+      "error": "PARROT_CMD 환경변수가 설정되지 않아 조건 예측 모델을 호출하지 않았습니다. 문헌 표준 조건표로 대체했습니다."
+    },
+    {
+      "stage": "conditions (경로 2 단계 2)",
+      "backend": "rule_based_fallback",
+      "status": "fallback",
+      "error": "PARROT_CMD 환경변수가 설정되지 않아 조건 예측 모델을 호출하지 않았습니다. 문헌 표준 조건표로 대체했습니다."
+    },
+    {
+      "stage": "conditions (경로 2 단계 3)",
+      "backend": "rule_based_fallback",
+      "status": "fallback",
+      "error": "PARROT_CMD 환경변수가 설정되지 않아 조건 예측 모델을 호출하지 않았습니다. 문헌 표준 조건표로 대체했습니다."
+    },
+    {
+      "stage": "conditions (경로 2 단계 4)",
+      "backend": "rule_based_fallback",
+      "status": "fallback",
+      "error": "PARROT_CMD 환경변수가 설정되지 않아 조건 예측 모델을 호출하지 않았습니다. 문헌 표준 조건표로 대체했습니다."
+    },
+    {
+      "stage": "conditions (경로 2 단계 5)",
+      "backend": "rule_based_fallback",
+      "status": "fallback",
+      "error": "PARROT_CMD 환경변수가 설정되지 않아 조건 예측 모델을 호출하지 않았습니다. 문헌 표준 조건표로 대체했습니다."
+    },
+    {
+      "stage": "conditions (경로 3 단계 1)",
+      "backend": "rule_based_fallback",
+      "status": "fallback",
+      "error": "PARROT_CMD 환경변수가 설정되지 않아 조건 예측 모델을 호출하지 않았습니다. 문헌 표준 조건표로 대체했습니다."
+    },
+    {
+      "stage": "conditions (경로 3 단계 2)",
+      "backend": "rule_based_fallback",
+      "status": "fallback",
+      "error": "PARROT_CMD 환경변수가 설정되지 않아 조건 예측 모델을 호출하지 않았습니다. 문헌 표준 조건표로 대체했습니다."
+    },
+    {
+      "stage": "conditions (경로 3 단계 3)",
+      "backend": "rule_based_fallback",
+      "status": "fallback",
+      "error": "PARROT_CMD 환경변수가 설정되지 않아 조건 예측 모델을 호출하지 않았습니다. 문헌 표준 조건표로 대체했습니다."
+    },
+    {
+      "stage": "conditions (경로 3 단계 4)",
+      "backend": "rule_based_fallback",
+      "status": "fallback",
+      "error": "PARROT_CMD 환경변수가 설정되지 않아 조건 예측 모델을 호출하지 않았습니다. 문헌 표준 조건표로 대체했습니다."
+    },
+    {
+      "stage": "conditions (경로 3 단계 5)",
+      "backend": "rule_based_fallback",
+      "status": "fallback",
+      "error": "PARROT_CMD 환경변수가 설정되지 않아 조건 예측 모델을 호출하지 않았습니다. 문헌 표준 조건표로 대체했습니다."
+    }
+  ]
+}

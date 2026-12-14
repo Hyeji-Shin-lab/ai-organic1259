@@ -1,0 +1,123 @@
+{
+  "n_predictions": 8,
+  "checkpoints": {
+    "buchwald_hartwig": "C:\\Users\\DS\\ai-organic1259\\rxn_yields_clean\\trained_models\\buchwald_hartwig\\FullCV_01_split_2768\\checkpoint-1730-epoch-10",
+    "suzuki_miyaura": "C:\\Users\\DS\\ai-organic1259\\rxn_yields_clean\\trained_models\\suzuki_miyaura\\random_split_0_split_4032\\checkpoint-3780-epoch-15"
+  },
+  "predictions": [
+    {
+      "target": "abemaciclib",
+      "route_id": 1,
+      "step_no": 6,
+      "domain": "buchwald_hartwig",
+      "reaction_class": "친핵성 방향족 치환(SNAr) — Buchwald–Hartwig 아민화와 경쟁",
+      "n_conditions": 12,
+      "yield_bert_best": 10.3,
+      "yield_bert_median": 6.5,
+      "yield_bert_worst": 0.0,
+      "drfp_xgboost_best": 86.8,
+      "difference": -76.5,
+      "note": "두 모델 모두 동일한 조건 격자에서 최고값을 비교"
+    },
+    {
+      "target": "abemaciclib",
+      "route_id": 2,
+      "step_no": 2,
+      "domain": "buchwald_hartwig",
+      "reaction_class": "친핵성 방향족 치환(SNAr) — Buchwald–Hartwig 아민화와 경쟁",
+      "n_conditions": 12,
+      "yield_bert_best": 7.1,
+      "yield_bert_median": 2.2,
+      "yield_bert_worst": 0.0,
+      "drfp_xgboost_best": 80.5,
+      "difference": -73.4,
+      "note": "두 모델 모두 동일한 조건 격자에서 최고값을 비교"
+    },
+    {
+      "target": "abemaciclib",
+      "route_id": 3,
+      "step_no": 7,
+      "domain": "buchwald_hartwig",
+      "reaction_class": "친핵성 방향족 치환(SNAr) — Buchwald–Hartwig 아민화와 경쟁",
+      "n_conditions": 12,
+      "yield_bert_best": 10.3,
+      "yield_bert_median": 6.5,
+      "yield_bert_worst": 0.0,
+      "drfp_xgboost_best": 86.8,
+      "difference": -76.5,
+      "note": "두 모델 모두 동일한 조건 격자에서 최고값을 비교"
+    },
+    {
+      "target": "abemaciclib-literature",
+      "route_id": 1,
+      "step_no": 1,
+      "domain": "suzuki_miyaura",
+      "reaction_class": "Suzuki–Miyaura 크로스 커플링",
+      "n_conditions": 1,
+      "yield_bert_best": 0.0,
+      "yield_bert_median": 0.0,
+      "yield_bert_worst": 0.0,
+      "drfp_xgboost_best": 20.4,
+      "difference": -20.4,
+      "note": "두 모델 모두 동일한 조건 격자에서 최고값을 비교"
+    },
+    {
+      "target": "abemaciclib-literature",
+      "route_id": 1,
+      "step_no": 3,
+      "domain": "buchwald_hartwig",
+      "reaction_class": "친핵성 방향족 치환(SNAr) — Buchwald–Hartwig 아민화와 경쟁",
+      "n_conditions": 12,
+      "yield_bert_best": 13.1,
+      "yield_bert_median": 6.0,
+      "yield_bert_worst": 2.7,
+      "drfp_xgboost_best": 80.5,
+      "difference": -67.4,
+      "note": "두 모델 모두 동일한 조건 격자에서 최고값을 비교"
+    },
+    {
+      "target": "losartan",
+      "route_id": 1,
+      "step_no": 2,
+      "domain": "suzuki_miyaura",
+      "reaction_class": "Suzuki–Miyaura 크로스 커플링",
+      "n_conditions": 1,
+      "yield_bert_best": 0.0,
+      "yield_bert_median": 0.0,
+      "yield_bert_worst": 0.0,
+      "drfp_xgboost_best": 13.9,
+      "difference": -13.9,
+      "note": "두 모델 모두 동일한 조건 격자에서 최고값을 비교"
+    },
+    {
+      "target": "losartan",
+      "route_id": 2,
+      "step_no": 2,
+      "domain": "suzuki_miyaura",
+      "reaction_class": "Suzuki–Miyaura 크로스 커플링",
+      "n_conditions": 1,
+      "yield_bert_best": 0.0,
+      "yield_bert_median": 0.0,
+      "yield_bert_worst": 0.0,
+      "drfp_xgboost_best": 14.2,
+      "difference": -14.2,
+      "note": "두 모델 모두 동일한 조건 격자에서 최고값을 비교"
+    },
+    {
+      "target": "losartan",
+      "route_id": 3,
+      "step_no": 2,
+      "domain": "suzuki_miyaura",
+      "reaction_class": "Suzuki–Miyaura 크로스 커플링",
+      "n_conditions": 1,
+      "yield_bert_best": 0.0,
+      "yield_bert_median": 0.0,
+      "yield_bert_worst": 0.0,
+      "drfp_xgboost_best": 14.2,
+      "difference": -14.2,
+      "note": "두 모델 모두 동일한 조건 격자에서 최고값을 비교"
+    }
+  ],
+  "mean_abs_difference": 44.56,
+  "max_abs_difference": 76.5
+}

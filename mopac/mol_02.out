@@ -1,0 +1,292 @@
+ *******************************************************************************
+ **                                                                           **
+ **                              MOPAC v23.2.5                                **
+ **                                                                           **
+ *******************************************************************************
+ ** MOPAC's Digital Object Identifier: https://doi.org/10.5281/zenodo.6511958 **
+ **                                                                           **
+ ** Please cite the open-source release paper for use of this MOPAC version:  **
+ ** J. E. Moussa and J. J. P. Stewart (2026)                                  **
+ ** MOPAC: An open-source semiempirical molecular orbital program             **
+ ** J. Open Source Softw., 11(119), 8025, https://doi.org/10.21105/joss.08025 **
+ *******************************************************************************
+
+                              PM7 CALCULATION RESULTS
+
+ *******************************************************************************
+ *  CALCULATION DONE: (MAX THREADS = 28)             Tue Dec 15 04:41:10 2026  *
+ *  PM7        - The PM7 Hamiltonian to be used
+ *
+ *
+ *
+ *                 CHARGE ON SYSTEM = 0
+ *
+ *
+ *
+ *  T=         - A TIME OF 172800.0 SECONDS REQUESTED
+ *  DUMP=N     - RESTART FILE WRITTEN EVERY 7200.0 SECONDS REQUESTED
+ *  GNORM      - EXIT WHEN GRADIENT NORM DROPS BELOW 2.000
+ *  BONDS      - FINAL BOND-ORDER MATRIX TO BE PRINTED
+ *  MULLIK     - THE MULLIKEN ANALYSIS TO BE PERFORMED
+ *******************************************************************************
+PM7 MULLIK BONDS GNORM=2.0 CHARGE=0
+ mol_02 | reactant | atoms=10 charge=0
+
+   ATOM   CHEMICAL          X               Y               Z
+  NUMBER   SYMBOL      (ANGSTROMS)     (ANGSTROMS)     (ANGSTROMS)
+ 
+     1      Cl          3.17864300  *   0.49469100  *  -0.46907900  *
+     2       C          1.50296400  *   0.21245500  *  -0.32954000  *
+     3       N          1.12283000  *  -1.06774200  *  -0.17701300  *
+     4       C         -0.20669500  *  -1.27088600  *  -0.06832900  *
+     5       C         -1.12663900  *  -0.25439300  *  -0.10811900  *
+     6       F         -2.43775100  *  -0.49647700  *   0.00321900  *
+     7       C         -0.60285400  *   1.00838300  *  -0.26847900  *
+     8      Cl         -1.61950600  *   2.39056100  *  -0.33814400  *
+     9       N          0.70927900  *   1.28604500  *  -0.38340900  *
+    10       H         -0.52027100  *  -2.30263700  *   0.05508900  *
+ 
+
+
+          CARTESIAN COORDINATES 
+
+    NO.       ATOM           X           Y           Z
+
+     1        Cl          3.1786      0.4947     -0.4691
+     2         C          1.5030      0.2125     -0.3295
+     3         N          1.1228     -1.0677     -0.1770
+     4         C         -0.2067     -1.2709     -0.0683
+     5         C         -1.1266     -0.2544     -0.1081
+     6         F         -2.4378     -0.4965      0.0032
+     7         C         -0.6029      1.0084     -0.2685
+     8        Cl         -1.6195      2.3906     -0.3381
+     9         N          0.7093      1.2860     -0.3834
+    10         H         -0.5203     -2.3026      0.0551
+
+ General Reference for PM7:
+ "Optimization of Parameters for Semiempirical Methods VI: More Modifications to the 
+ NDDO Approximations and Re-optimization of Parameters", J. J. P. Stewart, J. Mol. Mod., 1:32, 19 (2013)
+ https://link.springer.com/article/10.1007/s00894-012-1667-x
+
+           Empirical Formula: C4 H N2 Cl2 F  =    10 atoms
+
+
+
+      MOLECULAR POINT GROUP   :   Cs  
+
+
+      RHF CALCULATION, NO. OF DOUBLY OCCUPIED LEVELS = 24
+
+
+          Geometry optimization using EF
+
+          DIAGONAL MATRIX USED AS START HESSIAN
+
+ CYCLE:     1 TIME:   0.027 TIME LEFT:  2.00D  GRAD.:   107.330 HEAT: -5.982266
+ CYCLE:     2 TIME:   0.023 TIME LEFT:  2.00D  GRAD.:   116.330 HEAT: -6.476986
+ CYCLE:     3 TIME:   0.010 TIME LEFT:  2.00D  GRAD.:    41.446 HEAT: -8.713782
+ CYCLE:     4 TIME:   0.018 TIME LEFT:  2.00D  GRAD.:    25.425 HEAT: -9.101342
+ CYCLE:     5 TIME:   0.020 TIME LEFT:  2.00D  GRAD.:    14.363 HEAT: -9.229105
+ CYCLE:     6 TIME:   0.010 TIME LEFT:  2.00D  GRAD.:    16.774 HEAT: -9.249600
+ CYCLE:     7 TIME:   0.012 TIME LEFT:  2.00D  GRAD.:     7.898 HEAT: -9.326475
+ CYCLE:     8 TIME:   0.018 TIME LEFT:  2.00D  GRAD.:     4.479 HEAT: -9.343723
+ CYCLE:     9 TIME:   0.008 TIME LEFT:  2.00D  GRAD.:     3.117 HEAT: -9.355539
+ CYCLE:    10 TIME:   0.010 TIME LEFT:  2.00D  GRAD.:     3.223 HEAT: -9.360404
+ CYCLE:    11 TIME:   0.008 TIME LEFT:  2.00D  GRAD.:     2.094 HEAT: -9.363971
+ CYCLE:    12 TIME:   0.010 TIME LEFT:  2.00D  GRAD.:     1.378 HEAT: -9.365827
+
+     GRADIENT =  1.37819 IS LESS THAN CUTOFF =  2.00000
+
+
+
+ -------------------------------------------------------------------------------
+ PM7 MULLIK BONDS GNORM=2.0 CHARGE=0
+ mol_02 | reactant | atoms=10 charge=0
+
+
+
+     GEOMETRY OPTIMISED USING EIGENVECTOR FOLLOWING (EF).     
+     SCF FIELD WAS ACHIEVED                                   
+
+
+                              PM7 CALCULATION
+                                                       MOPAC v23.2.5 Windows
+                                                       Tue Dec 15 04:41:11 2026
+
+
+
+
+          FINAL HEAT OF FORMATION =         -9.36583 KCAL/MOL =     -39.18663 KJ/MOL
+
+
+          COSMO AREA              =        157.78 SQUARE ANGSTROMS
+          COSMO VOLUME            =        151.70 CUBIC ANGSTROMS
+
+          GRADIENT NORM           =          1.37819          =       0.43582 PER ATOM
+          IONIZATION POTENTIAL    =         10.752391 EV
+          HOMO LUMO ENERGIES (EV) =        -10.752 -1.609
+          NO. OF FILLED LEVELS    =         24
+          MOLECULAR WEIGHT        =        166.9697         POINT GROUP:  Cs  
+
+          MOLECULAR DIMENSIONS (Angstroms)
+
+            Atom       Atom       Distance
+            F     6   Cl     1     5.68443
+            H    10   Cl     8     4.89176
+           Cl     1   Cl     8     0.00517
+
+
+          SCF CALCULATIONS        =         17
+ 
+          WALL-CLOCK TIME         =      0.229 SECONDS
+          COMPUTATION TIME        =      0.266 SECONDS
+
+
+
+
+   ATOM   CHEMICAL          X               Y               Z
+  NUMBER   SYMBOL      (ANGSTROMS)     (ANGSTROMS)     (ANGSTROMS)
+ 
+     1      Cl          3.17488904  *   0.49335396  *  -0.46989129  *
+     2       C          1.51425444  *   0.20351329  *  -0.32977060  *
+     3       N          1.11961499  *  -1.07937049  *  -0.17313298  *
+     4       C         -0.20108978  *  -1.31441920  *  -0.06302124  *
+     5       C         -1.11447984  *  -0.24892034  *  -0.10987121  *
+     6       F         -2.40946379  *  -0.46148490  *  -0.00514997  *
+     7       C         -0.61409742  *   1.05215366  *  -0.27289868  *
+     8      Cl         -1.64256400  *   2.38669137  *  -0.33437154  *
+     9       N          0.70300061  *   1.28462429  *  -0.38357598  *
+    10       H         -0.51016113  *  -2.36387738  *   0.06380478  *
+
+                             CARTESIAN COORDINATES
+
+   1   Cl        3.174889037     0.493353958    -0.469891286
+   2    C        1.514254442     0.203513288    -0.329770599
+   3    N        1.119614992    -1.079370490    -0.173132982
+   4    C       -0.201089775    -1.314419201    -0.063021239
+   5    C       -1.114479837    -0.248920338    -0.109871207
+   6    F       -2.409463785    -0.461484898    -0.005149972
+   7    C       -0.614097418     1.052153657    -0.272898676
+   8   Cl       -1.642563998     2.386691372    -0.334371545
+   9    N        0.703000609     1.284624286    -0.383575982
+  10    H       -0.510161127    -2.363877382     0.063804776
+
+
+           Empirical Formula: C4 H N2 Cl2 F  =    10 atoms
+
+
+
+      MOLECULAR POINT GROUP   :   Cs  
+
+
+                  EIGENVALUES  
+ -42.54831 -39.00490 -35.33996 -29.12670 -26.95144 -26.36797 -23.79784 -22.50409
+ -19.67853 -18.91985 -18.04229 -17.55064 -16.69923 -16.39714 -15.37181 -15.18798
+ -13.59859 -13.46356 -12.65613 -12.02853 -11.73090 -11.60277 -11.15637 -10.75239
+  -1.60910  -1.54950  -0.26838  -0.07488   0.96444   1.75076   1.89376   2.00930
+   2.40142   3.01399   3.74414   4.21754   4.66191  67.20809  67.33501  67.58514
+  67.63375  67.72510  68.08455  68.27710  68.30838  68.45447  68.50514
+
+
+              NET ATOMIC CHARGES AND DIPOLE CONTRIBUTIONS
+
+  ATOM NO.   TYPE          CHARGE      No. of ELECS.   s-Pop       p-Pop       d-Pop       
+    1         Cl           0.076588        6.9234     1.98227     4.93243     0.00871
+    2          C           0.294943        3.7051     1.10318     2.60188
+    3          N          -0.382655        5.3827     1.74540     3.63726
+    4          C           0.080775        3.9192     1.10540     2.81382
+    5          C          -0.022941        4.0229     1.09472     2.92822
+    6          F          -0.092320        7.0923     1.96599     5.12633
+    7          C           0.161207        3.8388     1.09945     2.73934
+    8         Cl           0.062709        6.9373     1.98189     4.94703     0.00837
+    9          N          -0.389235        5.3892     1.74357     3.64567
+   10          H           0.210930        0.7891     0.78907
+ DIPOLE           X         Y         Z       TOTAL
+ POINT-CHG.    -0.433    -1.087     0.138     1.178
+ HYBRID        -0.992    -0.153     0.079     1.007
+ SUM           -1.425    -1.240     0.217     1.901
+
+
+          ATOMIC ORBITAL ELECTRON POPULATIONS
+
+     Atom    s        px        py        pz      x^2-y^2     xz        z^2       yz        xy
+    1 Cl   1.98227   1.05036   1.94986   1.93222   0.00304   0.00109   0.00163   0.00014   0.00281
+    2  C   1.10318   0.91433   0.80537   0.88218
+    3  N   1.74540   1.21312   1.24160   1.18254
+    4  C   1.10540   0.86744   1.06702   0.87937
+    5  C   1.09472   0.85732   0.97783   1.09308
+    6  F   1.96599   1.20317   1.96176   1.96141
+    7  C   1.09945   0.89264   0.92709   0.91962
+    8 Cl   1.98189   1.60842   1.40176   1.93685   0.00257   0.00045   0.00159   0.00060   0.00315
+    9  N   1.74357   1.09083   1.35536   1.19948
+   10  H   0.78907
+
+          BONDING CONTRIBUTION OF EACH M.O.
+
+  0.2281  1.3817  1.1716  1.4390  0.7689  1.0550  1.4650  1.2220  1.6948  1.5844
+  0.6245  1.6302  0.6456  1.4405  1.6076  1.6732  1.2839  1.0476  1.1922  0.2040
+  0.1507  0.5192  0.9779  1.1340 -2.0862 -2.0357 -2.0591 -1.9928 -2.0658 -1.9853
+ -1.9853 -2.0893 -2.0072 -2.0371 -1.9386 -1.8946 -1.9059 -0.0122 -0.0027 -0.0084
+ -0.0030 -0.0141 -0.0134 -0.0004 -0.0020 -0.0005 -0.0020
+
+
+
+
+
+            (VALENCIES)   BOND ORDERS
+
+     1 Cl     (1.178)     2  C 1.040     9  N 0.041     3  N 0.041     4  C 0.020     7  C 0.020     5  C 0.012
+ 
+     2  C     (3.925)     3  N 1.366     9  N 1.347     1 Cl 1.040     5  C 0.118     8 Cl 0.021    10  H 0.011
+ 
+     3  N     (2.998)     4  C 1.419     2  C 1.366     7  C 0.091     9  N 0.042     1 Cl 0.041     5  C 0.019
+                          8 Cl 0.011
+ 
+     4  C     (3.915)     3  N 1.419     5  C 1.392    10  H 0.934     9  N 0.093     6  F 0.025     1 Cl 0.020
+                          7  C 0.013     8 Cl 0.010
+ 
+     5  C     (3.953)     4  C 1.392     7  C 1.350     6  F 1.001     2  C 0.118     8 Cl 0.038     9  N 0.020
+                          3  N 0.019     1 Cl 0.012
+ 
+     6  F     (1.082)     5  C 1.001     4  C 0.025     7  C 0.025
+ 
+     7  C     (3.957)     9  N 1.408     5  C 1.350     8 Cl 1.040     3  N 0.091     6  F 0.025     1 Cl 0.020
+                          4  C 0.013
+ 
+     8 Cl     (1.173)     7  C 1.040     9  N 0.045     5  C 0.038     2  C 0.021     3  N 0.011     4  C 0.010
+ 
+     9  N     (3.004)     7  C 1.408     2  C 1.347     4  C 0.093     8 Cl 0.045     3  N 0.042     1 Cl 0.041
+                          5  C 0.020
+ 
+    10  H     (0.956)     4  C 0.934     2  C 0.011
+ 
+
+           MULLIKEN POPULATION ANALYSIS
+
+
+
+        MULLIKEN POPULATIONS AND CHARGES
+
+      NO.  ATOM   POPULATION      CHARGE
+        1   Cl     6.685584      0.314416
+        2    C     3.779998      0.220002
+        3    N     5.512717     -0.512717
+        4    C     3.930555      0.069445
+        5    C     4.075263     -0.075263
+        6    F     7.101246     -0.101246
+        7    C     3.968273      0.031727
+        8   Cl     6.676641      0.323359
+        9    N     5.546655     -0.546655
+       10    H     0.723069      0.276931
+
+ **********************
+ *                    *
+ * JOB ENDED NORMALLY *
+ *                    *
+ **********************
+
+
+
+ TOTAL JOB TIME:             0.23 SECONDS
+
+ == MOPAC DONE ==

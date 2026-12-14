@@ -1,0 +1,522 @@
+{
+  "meta": {
+    "generated_at": "2026-12-14T16:26:09",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "python": "3.11.9",
+    "device": "CPU (CUDA 비활성화)",
+    "environment": {
+      "rdkit": true,
+      "aizynthfinder": true,
+      "synthex": false,
+      "parrot": false,
+      "rxn_yields": false,
+      "drfp": true,
+      "simpletransformers": false,
+      "torch": false,
+      "xgboost": true,
+      "AIZYNTH_CONFIG": "",
+      "PARROT_CMD": "",
+      "RXN_YIELDS_MODEL_DIR": "",
+      "cuda_available": false,
+      "gpu_name": ""
+    },
+    "total_runtime_s": 1.93
+  },
+  "target": {
+    "name": "abemaciclib-literature",
+    "properties": {
+      "smiles": "CCN1CCN(Cc2ccc(Nc3ncc(F)c(-c4cc(F)c5nc(C)n(C(C)C)c5c4)n3)nc2)CC1",
+      "valid": true,
+      "formula": "C27H32F2N8",
+      "mw": 506.61,
+      "logp": 4.94,
+      "tpsa": 75.0,
+      "hbd": 1,
+      "hba": 7,
+      "rotatable_bonds": 7,
+      "rings": 5,
+      "aromatic_rings": 4,
+      "stereocenters": 0,
+      "heavy_atoms": 37
+    },
+    "figure": "target.png"
+  },
+  "stages": {
+    "route": {
+      "stage": "route",
+      "backend": "사람 입력 경로 (문헌 보고 수렴형 경로 (사람이 입력 — AI 예측 아님))",
+      "status": "ok",
+      "data": {
+        "routes": [
+          {
+            "route_id": 1,
+            "n_steps": 3,
+            "steps": [
+              {
+                "step_no": 1,
+                "depth": 0,
+                "product": "Clc1ncc(F)c(-c2cc(F)c3nc(C)n(C(C)C)c3c2)n1",
+                "reactants": [
+                  "CC1(C)OB(c2cc(F)c3nc(C)n(C(C)C)c3c2)OC1(C)C",
+                  "Clc1ncc(F)c(Cl)n1"
+                ],
+                "rxn_smiles": "CC1(C)OB(c2cc(F)c3nc(C)n(C(C)C)c3c2)OC1(C)C.Clc1ncc(F)c(Cl)n1>>Clc1ncc(F)c(-c2cc(F)c3nc(C)n(C(C)C)c3c2)n1",
+                "metadata": {
+                  "note": "1단계: 벤즈이미다졸 보로네이트와 2,4-다이클로로-5-플루오로피리미딘의 Suzuki-Miyaura 커플링. C4 위치가 선택적으로 반응하고 C2의 염소는 다음 단계의 이탈기로 남는다."
+                }
+              },
+              {
+                "step_no": 2,
+                "depth": 0,
+                "product": "CCN1CCN(Cc2ccc(N)nc2)CC1",
+                "reactants": [
+                  "O=Cc1ccc(N)nc1",
+                  "CCN1CCNCC1"
+                ],
+                "rxn_smiles": "O=Cc1ccc(N)nc1.CCN1CCNCC1>>CCN1CCN(Cc2ccc(N)nc2)CC1",
+                "metadata": {
+                  "note": "2단계: 6-아미노니코틴알데하이드와 1-에틸피페라진의 환원적 아민화로 아미노피리딘 조각을 만든다."
+                }
+              },
+              {
+                "step_no": 3,
+                "depth": 0,
+                "product": "CCN1CCN(Cc2ccc(Nc3ncc(F)c(-c4cc(F)c5nc(C)n(C(C)C)c5c4)n3)nc2)CC1",
+                "reactants": [
+                  "CCN1CCN(Cc2ccc(N)nc2)CC1",
+                  "Clc1ncc(F)c(-c2cc(F)c3nc(C)n(C(C)C)c3c2)n1"
+                ],
+                "rxn_smiles": "CCN1CCN(Cc2ccc(N)nc2)CC1.Clc1ncc(F)c(-c2cc(F)c3nc(C)n(C(C)C)c3c2)n1>>CCN1CCN(Cc2ccc(Nc3ncc(F)c(-c4cc(F)c5nc(C)n(C(C)C)c5c4)n3)nc2)CC1",
+                "metadata": {
+                  "note": "3단계: 두 조각을 C-N 결합으로 잇는 수렴 단계. 피리미딘 C2 염소가 고리 질소의 ortho 위치에 있어 SNAr가 가능하며, 문헌 공정에서는 Pd 촉매 Buchwald-Hartwig 아민화도 함께 검토되었다."
+                }
+              }
+            ],
+            "starting_materials": [
+              "CC1(C)OB(c2cc(F)c3nc(C)n(C(C)C)c3c2)OC1(C)C",
+              "Clc1ncc(F)c(Cl)n1",
+              "O=Cc1ccc(N)nc1",
+              "CCN1CCNCC1"
+            ],
+            "scores": {}
+          }
+        ],
+        "statistics": {
+          "source": "file",
+          "path": "targets\\route_abemaciclib_literature.json"
+        }
+      },
+      "error": null,
+      "runtime_s": 0.0,
+      "log": [
+        "AI 예측이 아니라 외부에서 입력된 경로입니다."
+      ]
+    }
+  },
+  "routes": [
+    {
+      "route_id": 1,
+      "n_steps": 3,
+      "starting_materials": [
+        "CC1(C)OB(c2cc(F)c3nc(C)n(C(C)C)c3c2)OC1(C)C",
+        "Clc1ncc(F)c(Cl)n1",
+        "O=Cc1ccc(N)nc1",
+        "CCN1CCNCC1"
+      ],
+      "scores": {},
+      "steps": [
+        {
+          "step_no": 1,
+          "rxn_smiles": "CC1(C)OB(c2cc(F)c3nc(C)n(C(C)C)c3c2)OC1(C)C.Clc1ncc(F)c(Cl)n1>>Clc1ncc(F)c(-c2cc(F)c3nc(C)n(C(C)C)c3c2)n1",
+          "reactants": [
+            "CC1(C)OB(c2cc(F)c3nc(C)n(C(C)C)c3c2)OC1(C)C",
+            "Clc1ncc(F)c(Cl)n1"
+          ],
+          "product": "Clc1ncc(F)c(-c2cc(F)c3nc(C)n(C(C)C)c3c2)n1",
+          "reaction_class": {
+            "name": "Suzuki–Miyaura 크로스 커플링",
+            "key": "suzuki_miyaura",
+            "confidence": "high",
+            "yield_model_domain": "suzuki_miyaura",
+            "evidence": [
+              "반응물에 보론산 피나콜 에스터 존재",
+              "붕소 친핵체와 할로젠화 아릴이 모두 생성물에서 소비됨"
+            ],
+            "alternatives": [],
+            "notes": "아릴-아릴 C–C 결합 형성. rxn_yields의 Suzuki HTE 학습 도메인에 해당."
+          },
+          "conditions": {
+            "stage": "conditions",
+            "backend": "rule_based_fallback",
+            "status": "fallback",
+            "data": {
+              "conditions": {
+                "catalyst": "Pd(PPh3)4 또는 Pd(dppf)Cl2",
+                "ligand": "SPhos / XPhos (전자 부족 기질에서)",
+                "base": "K2CO3, Cs2CO3 또는 K3PO4",
+                "solvent": "1,4-다이옥세인/물 (4:1) 또는 톨루엔/에탄올/물",
+                "temperature_c": "80–100",
+                "atmosphere": "질소 또는 아르곤",
+                "basis": "Suzuki–Miyaura 커플링의 표준 조건 범위"
+              },
+              "reaction_class": {
+                "name": "Suzuki–Miyaura 크로스 커플링",
+                "key": "suzuki_miyaura",
+                "confidence": "high",
+                "yield_model_domain": "suzuki_miyaura",
+                "evidence": [
+                  "반응물에 보론산 피나콜 에스터 존재",
+                  "붕소 친핵체와 할로젠화 아릴이 모두 생성물에서 소비됨"
+                ],
+                "alternatives": [],
+                "notes": "아릴-아릴 C–C 결합 형성. rxn_yields의 Suzuki HTE 학습 도메인에 해당."
+              }
+            },
+            "error": "PARROT_CMD 환경변수가 설정되지 않아 조건 예측 모델을 호출하지 않았습니다. 문헌 표준 조건표로 대체했습니다.",
+            "runtime_s": 0.0,
+            "log": []
+          },
+          "yield": {
+            "stage": "yield",
+            "backend": "drfp_xgboost",
+            "status": "ok",
+            "data": {
+              "reaction_class": {
+                "name": "Suzuki–Miyaura 크로스 커플링",
+                "key": "suzuki_miyaura",
+                "confidence": "high",
+                "yield_model_domain": "suzuki_miyaura",
+                "evidence": [
+                  "반응물에 보론산 피나콜 에스터 존재",
+                  "붕소 친핵체와 할로젠화 아릴이 모두 생성물에서 소비됨"
+                ],
+                "alternatives": [],
+                "notes": "아릴-아릴 C–C 결합 형성. rxn_yields의 Suzuki HTE 학습 도메인에 해당."
+              },
+              "domain": "suzuki_miyaura",
+              "predicted_yield": 20.4,
+              "source": "DRFP + XGBoost (자체 학습 모델, Suzuki-Miyaura)",
+              "input_format": "학습 형식 재현 — 학습 데이터에서 가장 흔한 조건 성분 9종을 반응물에 추가",
+              "runtime_s": 0.32
+            },
+            "error": null,
+            "runtime_s": 0.32,
+            "log": []
+          },
+          "figure": "route_1/step_01.png",
+          "template_metadata": {
+            "note": "1단계: 벤즈이미다졸 보로네이트와 2,4-다이클로로-5-플루오로피리미딘의 Suzuki-Miyaura 커플링. C4 위치가 선택적으로 반응하고 C2의 염소는 다음 단계의 이탈기로 남는다."
+          },
+          "conditions_parrot": [
+            {
+              "rank": "top-1",
+              "catalyst": "c1ccc([P](c2ccccc2)(c2ccccc2)[Pd]([P](c2ccccc2)(c2ccccc2)c2ccccc2)([P](c2ccccc2)(c2ccccc2)c2ccccc2)[P](c2ccccc2)(c2ccccc2)c2ccccc2)cc1",
+              "solvent1": "C1COCCO1",
+              "solvent2": null,
+              "reagent1": "O=C([O-])[O-].[Na+].[Na+]",
+              "reagent2": null,
+              "score": -2.5123
+            },
+            {
+              "rank": "top-2",
+              "catalyst": "c1ccc([P](c2ccccc2)(c2ccccc2)[Pd]([P](c2ccccc2)(c2ccccc2)c2ccccc2)([P](c2ccccc2)(c2ccccc2)c2ccccc2)[P](c2ccccc2)(c2ccccc2)c2ccccc2)cc1",
+              "solvent1": "C1COCCO1",
+              "solvent2": null,
+              "reagent1": "O",
+              "reagent2": "O=C([O-])[O-].[Na+].[Na+]",
+              "score": -3.4224
+            },
+            {
+              "rank": "top-3",
+              "catalyst": null,
+              "solvent1": "C1COCCO1",
+              "solvent2": null,
+              "reagent1": "O=C([O-])[O-].[Na+].[Na+]",
+              "reagent2": null,
+              "score": -3.4709
+            }
+          ]
+        },
+        {
+          "step_no": 2,
+          "rxn_smiles": "O=Cc1ccc(N)nc1.CCN1CCNCC1>>CCN1CCN(Cc2ccc(N)nc2)CC1",
+          "reactants": [
+            "O=Cc1ccc(N)nc1",
+            "CCN1CCNCC1"
+          ],
+          "product": "CCN1CCN(Cc2ccc(N)nc2)CC1",
+          "reaction_class": {
+            "name": "환원적 아민화",
+            "key": "reductive_amination",
+            "confidence": "high",
+            "yield_model_domain": "out_of_domain",
+            "evidence": [
+              "알데하이드 + 아민"
+            ],
+            "alternatives": [],
+            "notes": ""
+          },
+          "conditions": {
+            "stage": "conditions",
+            "backend": "rule_based_fallback",
+            "status": "fallback",
+            "data": {
+              "conditions": {
+                "catalyst": "-",
+                "ligand": "-",
+                "base": "아세트산 (촉매량)",
+                "solvent": "DCE, 메탄올 또는 THF",
+                "temperature_c": "0–25",
+                "atmosphere": "대기",
+                "basis": "NaBH(OAc)3 / NaBH3CN 환원적 아민화 표준 조건"
+              },
+              "reaction_class": {
+                "name": "환원적 아민화",
+                "key": "reductive_amination",
+                "confidence": "high",
+                "yield_model_domain": "out_of_domain",
+                "evidence": [
+                  "알데하이드 + 아민"
+                ],
+                "alternatives": [],
+                "notes": ""
+              }
+            },
+            "error": "PARROT_CMD 환경변수가 설정되지 않아 조건 예측 모델을 호출하지 않았습니다. 문헌 표준 조건표로 대체했습니다.",
+            "runtime_s": 0.0,
+            "log": []
+          },
+          "yield": {
+            "stage": "yield",
+            "backend": "rxn_yields",
+            "status": "skipped",
+            "data": {
+              "reaction_class": {
+                "name": "환원적 아민화",
+                "key": "reductive_amination",
+                "confidence": "high",
+                "yield_model_domain": "out_of_domain",
+                "evidence": [
+                  "알데하이드 + 아민"
+                ],
+                "alternatives": [],
+                "notes": ""
+              },
+              "domain": "out_of_domain",
+              "predicted_yield": null,
+              "reason": "학습 도메인(Buchwald–Hartwig / Suzuki–Miyaura) 밖의 반응"
+            },
+            "error": "이 단계는 산출율 모델의 학습 도메인에 속하지 않아 예측을 수행하지 않았습니다.",
+            "runtime_s": 0.0,
+            "log": []
+          },
+          "figure": "route_1/step_02.png",
+          "template_metadata": {
+            "note": "2단계: 6-아미노니코틴알데하이드와 1-에틸피페라진의 환원적 아민화로 아미노피리딘 조각을 만든다."
+          },
+          "conditions_parrot": [
+            {
+              "rank": "top-1",
+              "catalyst": null,
+              "solvent1": "ClCCl",
+              "solvent2": null,
+              "reagent1": "CC(=O)O[BH-](OC(C)=O)OC(C)=O.[Na+]",
+              "reagent2": null,
+              "score": -2.6074
+            },
+            {
+              "rank": "top-2",
+              "catalyst": null,
+              "solvent1": "CO",
+              "solvent2": null,
+              "reagent1": "CC(=O)O",
+              "reagent2": "[BH3-]C#N.[Na+]",
+              "score": -3.2039
+            },
+            {
+              "rank": "top-3",
+              "catalyst": null,
+              "solvent1": "ClCCl",
+              "solvent2": null,
+              "reagent1": "CC(=O)O",
+              "reagent2": "CC(=O)O[BH-](OC(C)=O)OC(C)=O.[Na+]",
+              "score": -3.2863
+            }
+          ]
+        },
+        {
+          "step_no": 3,
+          "rxn_smiles": "CCN1CCN(Cc2ccc(N)nc2)CC1.Clc1ncc(F)c(-c2cc(F)c3nc(C)n(C(C)C)c3c2)n1>>CCN1CCN(Cc2ccc(Nc3ncc(F)c(-c4cc(F)c5nc(C)n(C(C)C)c5c4)n3)nc2)CC1",
+          "reactants": [
+            "CCN1CCN(Cc2ccc(N)nc2)CC1",
+            "Clc1ncc(F)c(-c2cc(F)c3nc(C)n(C(C)C)c3c2)n1"
+          ],
+          "product": "CCN1CCN(Cc2ccc(Nc3ncc(F)c(-c4cc(F)c5nc(C)n(C(C)C)c5c4)n3)nc2)CC1",
+          "reaction_class": {
+            "name": "친핵성 방향족 치환(SNAr) — Buchwald–Hartwig 아민화와 경쟁",
+            "key": "snar",
+            "confidence": "medium",
+            "yield_model_domain": "buchwald_hartwig",
+            "evidence": [
+              "반응물에 방향족 아민(Ar–NH–) 존재",
+              "할로젠화 아릴의 할로젠이 생성물에서 소비됨",
+              "Cl가 고리 질소의 ortho 위치에 있어 Meisenheimer 중간체가 안정화됨"
+            ],
+            "alternatives": [
+              "buchwald_hartwig"
+            ],
+            "notes": "생성물이 동일하여 SNAr와 Pd 촉매 Buchwald–Hartwig 아민화를 구조만으로 구분할 수 없습니다. 두 경로 모두 보고서에 제시하고, 산출율은 Buchwald–Hartwig 모델로 예측하되 전제 조건을 명시합니다."
+          },
+          "conditions": {
+            "stage": "conditions",
+            "backend": "rule_based_fallback",
+            "status": "fallback",
+            "data": {
+              "conditions": {
+                "catalyst": "없음 (금속 비촉매)",
+                "ligand": "-",
+                "base": "DIPEA, K2CO3 또는 TsOH 촉매 조건",
+                "solvent": "DMSO, NMP, 2-프로판올 또는 1,4-다이옥세인",
+                "temperature_c": "80–140",
+                "atmosphere": "대기 또는 질소",
+                "basis": "활성화된 헤테로아릴 할라이드의 친핵성 방향족 치환 표준 조건"
+              },
+              "reaction_class": {
+                "name": "친핵성 방향족 치환(SNAr) — Buchwald–Hartwig 아민화와 경쟁",
+                "key": "snar",
+                "confidence": "medium",
+                "yield_model_domain": "buchwald_hartwig",
+                "evidence": [
+                  "반응물에 방향족 아민(Ar–NH–) 존재",
+                  "할로젠화 아릴의 할로젠이 생성물에서 소비됨",
+                  "Cl가 고리 질소의 ortho 위치에 있어 Meisenheimer 중간체가 안정화됨"
+                ],
+                "alternatives": [
+                  "buchwald_hartwig"
+                ],
+                "notes": "생성물이 동일하여 SNAr와 Pd 촉매 Buchwald–Hartwig 아민화를 구조만으로 구분할 수 없습니다. 두 경로 모두 보고서에 제시하고, 산출율은 Buchwald–Hartwig 모델로 예측하되 전제 조건을 명시합니다."
+              }
+            },
+            "error": "PARROT_CMD 환경변수가 설정되지 않아 조건 예측 모델을 호출하지 않았습니다. 문헌 표준 조건표로 대체했습니다.",
+            "runtime_s": 0.0,
+            "log": []
+          },
+          "yield": {
+            "stage": "yield",
+            "backend": "drfp_xgboost",
+            "status": "ok",
+            "data": {
+              "reaction_class": {
+                "name": "친핵성 방향족 치환(SNAr) — Buchwald–Hartwig 아민화와 경쟁",
+                "key": "snar",
+                "confidence": "medium",
+                "yield_model_domain": "buchwald_hartwig",
+                "evidence": [
+                  "반응물에 방향족 아민(Ar–NH–) 존재",
+                  "할로젠화 아릴의 할로젠이 생성물에서 소비됨",
+                  "Cl가 고리 질소의 ortho 위치에 있어 Meisenheimer 중간체가 안정화됨"
+                ],
+                "alternatives": [
+                  "buchwald_hartwig"
+                ],
+                "notes": "생성물이 동일하여 SNAr와 Pd 촉매 Buchwald–Hartwig 아민화를 구조만으로 구분할 수 없습니다. 두 경로 모두 보고서에 제시하고, 산출율은 Buchwald–Hartwig 모델로 예측하되 전제 조건을 명시합니다."
+              },
+              "domain": "buchwald_hartwig",
+              "predicted_yield": 80.5,
+              "source": "DRFP + XGBoost (자체 학습 모델, Buchwald-Hartwig)",
+              "input_format": "학습 형식 재현 — 아릴할라이드·아민·Pd촉매·리간드·염기·첨가제 포함",
+              "condition_screen": {
+                "n_conditions": 12,
+                "best_yield": 80.5,
+                "median_yield": 50.0,
+                "worst_yield": 27.1,
+                "best_ligand": "CC(C)C(C=C(C(C)C)C=C1C(C)C)=C1C2=C(P(C(C)(C)C)C(C)(C)C)C(OC)=CC=C2OC",
+                "best_base": "CN1CCCN2C1=NCCC2",
+                "additive": "CC1=CC(C)=NO1"
+              },
+              "identified": {
+                "aryl_halide": "Clc1ncc(F)c(-c2cc(F)c3nc(C)n(C(C)C)c3c2)n1",
+                "amine": "CCN1CCN(Cc2ccc(N)nc2)CC1"
+              },
+              "runtime_s": 0.27
+            },
+            "error": null,
+            "runtime_s": 0.27,
+            "log": []
+          },
+          "figure": "route_1/step_03.png",
+          "template_metadata": {
+            "note": "3단계: 두 조각을 C-N 결합으로 잇는 수렴 단계. 피리미딘 C2 염소가 고리 질소의 ortho 위치에 있어 SNAr가 가능하며, 문헌 공정에서는 Pd 촉매 Buchwald-Hartwig 아민화도 함께 검토되었다."
+          },
+          "conditions_parrot": [
+            {
+              "rank": "top-1",
+              "catalyst": null,
+              "solvent1": "CC(C)O",
+              "solvent2": null,
+              "reagent1": "Cl",
+              "reagent2": null,
+              "score": -1.7119
+            },
+            {
+              "rank": "top-2",
+              "catalyst": null,
+              "solvent1": "CCCCO",
+              "solvent2": null,
+              "reagent1": "Cl",
+              "reagent2": null,
+              "score": -2.0769
+            },
+            {
+              "rank": "top-3",
+              "catalyst": null,
+              "solvent1": "CO",
+              "solvent2": "ClCCl",
+              "reagent1": null,
+              "reagent2": null,
+              "score": -2.3304
+            }
+          ]
+        }
+      ],
+      "domain_summary": {
+        "total_steps": 3,
+        "in_domain_steps": 2,
+        "out_of_domain_steps": 1,
+        "coverage": 0.667,
+        "domains": [
+          "buchwald_hartwig",
+          "suzuki_miyaura"
+        ]
+      },
+      "overall_yield_estimate": {
+        "value_percent": 16.42,
+        "basis": "산출율 예측에 성공한 2개 단계의 곱",
+        "caveat": "도메인 밖 단계가 제외되었으므로 실제 총 수율의 상한에 해당합니다."
+      },
+      "figures": {
+        "intermediates": "route_1/intermediates.png"
+      }
+    }
+  ],
+  "failures": [
+    {
+      "stage": "conditions (경로 1 단계 1)",
+      "backend": "rule_based_fallback",
+      "status": "fallback",
+      "error": "PARROT_CMD 환경변수가 설정되지 않아 조건 예측 모델을 호출하지 않았습니다. 문헌 표준 조건표로 대체했습니다."
+    },
+    {
+      "stage": "conditions (경로 1 단계 2)",
+      "backend": "rule_based_fallback",
+      "status": "fallback",
+      "error": "PARROT_CMD 환경변수가 설정되지 않아 조건 예측 모델을 호출하지 않았습니다. 문헌 표준 조건표로 대체했습니다."
+    },
+    {
+      "stage": "conditions (경로 1 단계 3)",
+      "backend": "rule_based_fallback",
+      "status": "fallback",
+      "error": "PARROT_CMD 환경변수가 설정되지 않아 조건 예측 모델을 호출하지 않았습니다. 문헌 표준 조건표로 대체했습니다."
+    }
+  ]
+}

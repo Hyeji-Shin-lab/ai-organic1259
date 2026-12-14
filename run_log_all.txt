@@ -1,0 +1,840 @@
+ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+onnxruntime 1.20.1 requires coloredlogs, which is not installed.
+onnxruntime 1.20.1 requires sympy, which is not installed.
+aizynthfinder 4.4.1 requires numpy<2.0.0, but you have numpy 2.2.6 which is incompatible.
+aizynthfinder 4.4.1 requires onnxruntime<2.0.0,>=1.23.0, but you have onnxruntime 1.20.1 which is incompatible.
+aizynthfinder 4.4.1 requires rdkit<2024.0.0,>=2023.9.1, but you have rdkit 2026.9.3 which is incompatible.
+pyarrow 15.0.2 requires numpy<2,>=1.16.6, but you have numpy 2.2.6 which is incompatible.
+reaction-utils 1.9.4 requires numpy<2.0.0,>=1.0.0; python_version < "3.13", but you have numpy 2.2.6 which is incompatible.
+reaction-utils 1.9.4 requires rdkit<2024.9.1,>=2023.9.1; python_version < "3.13", but you have rdkit 2026.9.3 which is incompatible.
+
+[notice] A new release of pip is available: 26.3 -> 26.3.1
+[notice] To update, run: C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Scripts\python.exe -m pip install --upgrade pip
+===== STEP 2 YIELD MODEL ===== 
+=== 파일 확인 ===
+  OK  bh_xgb: C:\Users\DS\ai-organic1259\repos\drfp_install\models\buchwald-hartwig-xgb-model.json
+  OK  model_data: C:\Users\DS\ai-organic1259\repos\drfp_install\models\model_data
+  OK  bh_xlsx: C:\Users\DS\ai-organic1259\repos\drfp_install\data\Dreher_and_Doyle_input_data.xlsx
+  OK  suzuki_dir: C:\Users\DS\ai-organic1259\repos\drfp_install\data\Suzuki-Miyaura
+
+=== Buchwald-Hartwig 사전 학습 모델 성능 재현 ===
+
+A module that was compiled using NumPy 1.x cannot be run in
+NumPy 2.2.6 as it may crash. To support both 1.x and 2.x
+versions of NumPy, modules must be compiled with NumPy 2.0.
+Some module may need to rebuild instead e.g. with 'pybind11>=2.12'.
+
+If you are a user of the module, the easiest solution will be to
+downgrade to 'numpy<2' or try to upgrade the affected module.
+We expect that some modules will need time to support NumPy 2.
+
+Traceback (most recent call last):  File "C:\Users\DS\ai-organic1259\final-project\skill\scripts\yield_drfp.py", line 378, in <module>
+    main()
+  File "C:\Users\DS\ai-organic1259\final-project\skill\scripts\yield_drfp.py", line 339, in main
+    res = validate_bh(paths)
+  File "C:\Users\DS\ai-organic1259\final-project\skill\scripts\yield_drfp.py", line 254, in validate_bh
+    from sklearn.metrics import mean_absolute_error, r2_score
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\sklearn\__init__.py", line 70, in <module>
+    from sklearn.base import clone  # noqa: E402
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\sklearn\base.py", line 20, in <module>
+    from sklearn.utils._metadata_requests import _MetadataRequester, _routing_enabled
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\sklearn\utils\__init__.py", line 9, in <module>
+    from sklearn.utils._chunking import gen_batches, gen_even_slices
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\sklearn\utils\_chunking.py", line 11, in <module>
+    from sklearn.utils._param_validation import Interval, validate_params
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\sklearn\utils\_param_validation.py", line 17, in <module>
+    from sklearn.utils.validation import _is_arraylike_not_scalar
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\sklearn\utils\validation.py", line 24, in <module>
+    from sklearn.utils._array_api import (
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\sklearn\utils\_array_api.py", line 23, in <module>
+    from sklearn.utils.fixes import parse_version
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\sklearn\utils\fixes.py", line 19, in <module>
+    import pandas as pd
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\pandas\__init__.py", line 38, in <module>
+    from pandas.compat import (
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\pandas\compat\__init__.py", line 29, in <module>
+    from pandas.compat.pyarrow import (
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\pandas\compat\pyarrow.py", line 8, in <module>
+    import pyarrow as pa
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\pyarrow\__init__.py", line 65, in <module>
+    import pyarrow.lib as _lib
+AttributeError: _ARRAY_API not found
+
+A module that was compiled using NumPy 1.x cannot be run in
+NumPy 2.2.6 as it may crash. To support both 1.x and 2.x
+versions of NumPy, modules must be compiled with NumPy 2.0.
+Some module may need to rebuild instead e.g. with 'pybind11>=2.12'.
+
+If you are a user of the module, the easiest solution will be to
+downgrade to 'numpy<2' or try to upgrade the affected module.
+We expect that some modules will need time to support NumPy 2.
+
+Traceback (most recent call last):  File "C:\Users\DS\ai-organic1259\final-project\skill\scripts\yield_drfp.py", line 378, in <module>
+    main()
+  File "C:\Users\DS\ai-organic1259\final-project\skill\scripts\yield_drfp.py", line 339, in main
+    res = validate_bh(paths)
+  File "C:\Users\DS\ai-organic1259\final-project\skill\scripts\yield_drfp.py", line 254, in validate_bh
+    from sklearn.metrics import mean_absolute_error, r2_score
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\sklearn\__init__.py", line 70, in <module>
+    from sklearn.base import clone  # noqa: E402
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\sklearn\base.py", line 20, in <module>
+    from sklearn.utils._metadata_requests import _MetadataRequester, _routing_enabled
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\sklearn\utils\__init__.py", line 9, in <module>
+    from sklearn.utils._chunking import gen_batches, gen_even_slices
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\sklearn\utils\_chunking.py", line 11, in <module>
+    from sklearn.utils._param_validation import Interval, validate_params
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\sklearn\utils\_param_validation.py", line 17, in <module>
+    from sklearn.utils.validation import _is_arraylike_not_scalar
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\sklearn\utils\validation.py", line 24, in <module>
+    from sklearn.utils._array_api import (
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\sklearn\utils\_array_api.py", line 23, in <module>
+    from sklearn.utils.fixes import parse_version
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\sklearn\utils\fixes.py", line 19, in <module>
+    import pandas as pd
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\pandas\__init__.py", line 61, in <module>
+    from pandas.core.api import (
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\pandas\core\api.py", line 9, in <module>
+    from pandas.core.dtypes.dtypes import (
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\pandas\core\dtypes\dtypes.py", line 24, in <module>
+    from pandas._libs import (
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\pyarrow\__init__.py", line 65, in <module>
+    import pyarrow.lib as _lib
+AttributeError: _ARRAY_API not found
+C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\xgboost\sklearn.py:1125: UserWarning: [16:10:59] WARNING: C:\actions-runner\_work\xgboost\xgboost\src\learner.cc:885: Found JSON model saved before XGBoost 1.6, please save the model using current version again. The support for old JSON model will be discontinued in XGBoost 3.2
+  self.get_booster().load_model(fname)
+{
+  "status": "ok",
+  "n_samples": 1500,
+  "r2": 0.994,
+  "mae": 1.19,
+  "note": "보유 DRFP 인코딩 데이터에 대한 재현 측정값"
+}
+
+요약 저장: C:\Users\DS\ai-organic1259\final-project\results\_models\yield_model_report.json
+===== STEP 3 LITERATURE ROUTE ===== 
+
+=== abemaciclib-literature ===
+
+A module that was compiled using NumPy 1.x cannot be run in
+NumPy 2.2.6 as it may crash. To support both 1.x and 2.x
+versions of NumPy, modules must be compiled with NumPy 2.0.
+Some module may need to rebuild instead e.g. with 'pybind11>=2.12'.
+
+If you are a user of the module, the easiest solution will be to
+downgrade to 'numpy<2' or try to upgrade the affected module.
+We expect that some modules will need time to support NumPy 2.
+
+Traceback (most recent call last):  File "C:\Users\DS\ai-organic1259\final-project\skill\scripts\pipeline.py", line 428, in <module>
+    main()
+  File "C:\Users\DS\ai-organic1259\final-project\skill\scripts\pipeline.py", line 418, in main
+    res = run(name, smiles, args.outdir, args.n_routes, args.config,
+  File "C:\Users\DS\ai-organic1259\final-project\skill\scripts\pipeline.py", line 365, in run
+    analyzed = analyze_route(route, outdir, route_dir)
+  File "C:\Users\DS\ai-organic1259\final-project\skill\scripts\pipeline.py", line 68, in analyze_route
+    yld = adapters.predict_yield(rxn_smiles, rxn_class)
+  File "C:\Users\DS\ai-organic1259\final-project\skill\scripts\adapters.py", line 468, in predict_yield
+    res = yield_drfp.predict(rxn_smiles, domain=domain)
+  File "C:\Users\DS\ai-organic1259\final-project\skill\scripts\yield_drfp.py", line 115, in predict
+    model = _get_suzuki_model(paths)
+  File "C:\Users\DS\ai-organic1259\final-project\skill\scripts\yield_drfp.py", line 149, in _get_suzuki_model
+    import xgboost as xgb
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\xgboost\__init__.py", line 6, in <module>
+    from . import tracker  # noqa
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\xgboost\tracker.py", line 9, in <module>
+    from .core import _LIB, _check_call, _deprecate_positional_args, make_jcargs
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\xgboost\core.py", line 41, in <module>
+    from ._data_utils import (
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\xgboost\_data_utils.py", line 37, in <module>
+    from .compat import import_cupy, import_pyarrow, lazy_isinstance
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\xgboost\compat.py", line 41, in <module>
+    from sklearn import __version__ as _sklearn_version
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\sklearn\__init__.py", line 70, in <module>
+    from sklearn.base import clone  # noqa: E402
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\sklearn\base.py", line 20, in <module>
+    from sklearn.utils._metadata_requests import _MetadataRequester, _routing_enabled
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\sklearn\utils\__init__.py", line 9, in <module>
+    from sklearn.utils._chunking import gen_batches, gen_even_slices
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\sklearn\utils\_chunking.py", line 11, in <module>
+    from sklearn.utils._param_validation import Interval, validate_params
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\sklearn\utils\_param_validation.py", line 17, in <module>
+    from sklearn.utils.validation import _is_arraylike_not_scalar
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\sklearn\utils\validation.py", line 24, in <module>
+    from sklearn.utils._array_api import (
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\sklearn\utils\_array_api.py", line 23, in <module>
+    from sklearn.utils.fixes import parse_version
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\sklearn\utils\fixes.py", line 19, in <module>
+    import pandas as pd
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\pandas\__init__.py", line 38, in <module>
+    from pandas.compat import (
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\pandas\compat\__init__.py", line 29, in <module>
+    from pandas.compat.pyarrow import (
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\pandas\compat\pyarrow.py", line 8, in <module>
+    import pyarrow as pa
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\pyarrow\__init__.py", line 65, in <module>
+    import pyarrow.lib as _lib
+AttributeError: _ARRAY_API not found
+
+A module that was compiled using NumPy 1.x cannot be run in
+NumPy 2.2.6 as it may crash. To support both 1.x and 2.x
+versions of NumPy, modules must be compiled with NumPy 2.0.
+Some module may need to rebuild instead e.g. with 'pybind11>=2.12'.
+
+If you are a user of the module, the easiest solution will be to
+downgrade to 'numpy<2' or try to upgrade the affected module.
+We expect that some modules will need time to support NumPy 2.
+
+Traceback (most recent call last):  File "C:\Users\DS\ai-organic1259\final-project\skill\scripts\pipeline.py", line 428, in <module>
+    main()
+  File "C:\Users\DS\ai-organic1259\final-project\skill\scripts\pipeline.py", line 418, in main
+    res = run(name, smiles, args.outdir, args.n_routes, args.config,
+  File "C:\Users\DS\ai-organic1259\final-project\skill\scripts\pipeline.py", line 365, in run
+    analyzed = analyze_route(route, outdir, route_dir)
+  File "C:\Users\DS\ai-organic1259\final-project\skill\scripts\pipeline.py", line 68, in analyze_route
+    yld = adapters.predict_yield(rxn_smiles, rxn_class)
+  File "C:\Users\DS\ai-organic1259\final-project\skill\scripts\adapters.py", line 468, in predict_yield
+    res = yield_drfp.predict(rxn_smiles, domain=domain)
+  File "C:\Users\DS\ai-organic1259\final-project\skill\scripts\yield_drfp.py", line 115, in predict
+    model = _get_suzuki_model(paths)
+  File "C:\Users\DS\ai-organic1259\final-project\skill\scripts\yield_drfp.py", line 149, in _get_suzuki_model
+    import xgboost as xgb
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\xgboost\__init__.py", line 6, in <module>
+    from . import tracker  # noqa
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\xgboost\tracker.py", line 9, in <module>
+    from .core import _LIB, _check_call, _deprecate_positional_args, make_jcargs
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\xgboost\core.py", line 41, in <module>
+    from ._data_utils import (
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\xgboost\_data_utils.py", line 37, in <module>
+    from .compat import import_cupy, import_pyarrow, lazy_isinstance
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\xgboost\compat.py", line 41, in <module>
+    from sklearn import __version__ as _sklearn_version
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\sklearn\__init__.py", line 70, in <module>
+    from sklearn.base import clone  # noqa: E402
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\sklearn\base.py", line 20, in <module>
+    from sklearn.utils._metadata_requests import _MetadataRequester, _routing_enabled
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\sklearn\utils\__init__.py", line 9, in <module>
+    from sklearn.utils._chunking import gen_batches, gen_even_slices
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\sklearn\utils\_chunking.py", line 11, in <module>
+    from sklearn.utils._param_validation import Interval, validate_params
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\sklearn\utils\_param_validation.py", line 17, in <module>
+    from sklearn.utils.validation import _is_arraylike_not_scalar
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\sklearn\utils\validation.py", line 24, in <module>
+    from sklearn.utils._array_api import (
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\sklearn\utils\_array_api.py", line 23, in <module>
+    from sklearn.utils.fixes import parse_version
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\sklearn\utils\fixes.py", line 19, in <module>
+    import pandas as pd
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\pandas\__init__.py", line 61, in <module>
+    from pandas.core.api import (
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\pandas\core\api.py", line 9, in <module>
+    from pandas.core.dtypes.dtypes import (
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\pandas\core\dtypes\dtypes.py", line 24, in <module>
+    from pandas._libs import (
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\pyarrow\__init__.py", line 65, in <module>
+    import pyarrow.lib as _lib
+AttributeError: _ARRAY_API not found
+C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\xgboost\sklearn.py:1125: UserWarning: [16:11:04] WARNING: C:\actions-runner\_work\xgboost\xgboost\src\learner.cc:885: Found JSON model saved before XGBoost 1.6, please save the model using current version again. The support for old JSON model will be discontinued in XGBoost 3.2
+  self.get_booster().load_model(fname)
+경로 예측: 사람 입력 경로 (문헌 보고 수렴형 경로 (사람이 입력 — AI 예측 아님)) / ok
+분석된 경로 수: 1, 기록된 문제: 4
+결과: results\abemaciclib-literature/summary.md
+===== STEP 4 AI ROUTE ABEMACICLIB ===== 
+
+=== abemaciclib ===
+
+A module that was compiled using NumPy 1.x cannot be run in
+NumPy 2.2.6 as it may crash. To support both 1.x and 2.x
+versions of NumPy, modules must be compiled with NumPy 2.0.
+Some module may need to rebuild instead e.g. with 'pybind11>=2.12'.
+
+If you are a user of the module, the easiest solution will be to
+downgrade to 'numpy<2' or try to upgrade the affected module.
+We expect that some modules will need time to support NumPy 2.
+
+Traceback (most recent call last):  File "C:\Users\DS\ai-organic1259\final-project\skill\scripts\pipeline.py", line 428, in <module>
+    main()
+  File "C:\Users\DS\ai-organic1259\final-project\skill\scripts\pipeline.py", line 418, in main
+    res = run(name, smiles, args.outdir, args.n_routes, args.config,
+  File "C:\Users\DS\ai-organic1259\final-project\skill\scripts\pipeline.py", line 351, in run
+    route_stage = adapters.predict_route(smiles, n_routes=n_routes,
+  File "C:\Users\DS\ai-organic1259\final-project\skill\scripts\adapters.py", line 165, in predict_route
+    from aizynthfinder.aizynthfinder import AiZynthFinder
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\aizynthfinder\aizynthfinder.py", line 11, in <module>
+    from aizynthfinder.analysis import (
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\aizynthfinder\analysis\__init__.py", line 3, in <module>
+    from aizynthfinder.analysis.tree_analysis import TreeAnalysis  # isort: skip
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\aizynthfinder\analysis\tree_analysis.py", line 11, in <module>
+    from paretoset import paretorank, paretoset
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\paretoset\__init__.py", line 12, in <module>
+    from paretoset.user_interface import paretoset, paretorank
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\paretoset\user_interface.py", line 7, in <module>
+    import pandas as pd
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\pandas\__init__.py", line 38, in <module>
+    from pandas.compat import (
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\pandas\compat\__init__.py", line 29, in <module>
+    from pandas.compat.pyarrow import (
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\pandas\compat\pyarrow.py", line 8, in <module>
+    import pyarrow as pa
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\pyarrow\__init__.py", line 65, in <module>
+    import pyarrow.lib as _lib
+AttributeError: _ARRAY_API not found
+
+A module that was compiled using NumPy 1.x cannot be run in
+NumPy 2.2.6 as it may crash. To support both 1.x and 2.x
+versions of NumPy, modules must be compiled with NumPy 2.0.
+Some module may need to rebuild instead e.g. with 'pybind11>=2.12'.
+
+If you are a user of the module, the easiest solution will be to
+downgrade to 'numpy<2' or try to upgrade the affected module.
+We expect that some modules will need time to support NumPy 2.
+
+Traceback (most recent call last):  File "C:\Users\DS\ai-organic1259\final-project\skill\scripts\pipeline.py", line 428, in <module>
+    main()
+  File "C:\Users\DS\ai-organic1259\final-project\skill\scripts\pipeline.py", line 418, in main
+    res = run(name, smiles, args.outdir, args.n_routes, args.config,
+  File "C:\Users\DS\ai-organic1259\final-project\skill\scripts\pipeline.py", line 351, in run
+    route_stage = adapters.predict_route(smiles, n_routes=n_routes,
+  File "C:\Users\DS\ai-organic1259\final-project\skill\scripts\adapters.py", line 165, in predict_route
+    from aizynthfinder.aizynthfinder import AiZynthFinder
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\aizynthfinder\aizynthfinder.py", line 11, in <module>
+    from aizynthfinder.analysis import (
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\aizynthfinder\analysis\__init__.py", line 3, in <module>
+    from aizynthfinder.analysis.tree_analysis import TreeAnalysis  # isort: skip
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\aizynthfinder\analysis\tree_analysis.py", line 11, in <module>
+    from paretoset import paretorank, paretoset
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\paretoset\__init__.py", line 12, in <module>
+    from paretoset.user_interface import paretoset, paretorank
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\paretoset\user_interface.py", line 7, in <module>
+    import pandas as pd
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\pandas\__init__.py", line 61, in <module>
+    from pandas.core.api import (
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\pandas\core\api.py", line 9, in <module>
+    from pandas.core.dtypes.dtypes import (
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\pandas\core\dtypes\dtypes.py", line 24, in <module>
+    from pandas._libs import (
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\pyarrow\__init__.py", line 65, in <module>
+    import pyarrow.lib as _lib
+AttributeError: _ARRAY_API not found
+
+A module that was compiled using NumPy 1.x cannot be run in
+NumPy 2.2.6 as it may crash. To support both 1.x and 2.x
+versions of NumPy, modules must be compiled with NumPy 2.0.
+Some module may need to rebuild instead e.g. with 'pybind11>=2.12'.
+
+If you are a user of the module, the easiest solution will be to
+downgrade to 'numpy<2' or try to upgrade the affected module.
+We expect that some modules will need time to support NumPy 2.
+
+Traceback (most recent call last):  File "C:\Users\DS\ai-organic1259\final-project\skill\scripts\pipeline.py", line 428, in <module>
+    main()
+  File "C:\Users\DS\ai-organic1259\final-project\skill\scripts\pipeline.py", line 418, in main
+    res = run(name, smiles, args.outdir, args.n_routes, args.config,
+  File "C:\Users\DS\ai-organic1259\final-project\skill\scripts\pipeline.py", line 351, in run
+    route_stage = adapters.predict_route(smiles, n_routes=n_routes,
+  File "C:\Users\DS\ai-organic1259\final-project\skill\scripts\adapters.py", line 165, in predict_route
+    from aizynthfinder.aizynthfinder import AiZynthFinder
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\aizynthfinder\aizynthfinder.py", line 11, in <module>
+    from aizynthfinder.analysis import (
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\aizynthfinder\analysis\__init__.py", line 3, in <module>
+    from aizynthfinder.analysis.tree_analysis import TreeAnalysis  # isort: skip
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\aizynthfinder\analysis\tree_analysis.py", line 13, in <module>
+    from aizynthfinder.analysis.utils import RouteSelectionArguments
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\aizynthfinder\analysis\utils.py", line 14, in <module>
+    from aizynthfinder.reactiontree import ReactionTree
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\aizynthfinder\reactiontree.py", line 13, in <module>
+    from rxnutils.routes.comparison import simple_route_similarity
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\rxnutils\routes\comparison.py", line 11, in <module>
+    from rxnutils.routes.base import SynthesisRoute
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\rxnutils\routes\base.py", line 24, in <module>
+    from rxnutils.pipeline.actions.reaction_mod import NameRxn, RxnMapper
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\rxnutils\pipeline\actions\reaction_mod.py", line 30, in <module>
+    from rxnutils.pipeline.base import ReactionActionMixIn, action, global_apply
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\rxnutils\pipeline\base.py", line 10, in <module>
+    import swifter  # noqa #pylint: disable=unused-import
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\swifter\__init__.py", line 5, in <module>
+    from .swifter import SeriesAccessor, DataFrameAccessor, set_defaults
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\swifter\swifter.py", line 8, in <module>
+    from dask import dataframe as dd
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\dask\dataframe\__init__.py", line 39, in <module>
+    import dask.dataframe._pyarrow_compat
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\dask\dataframe\_pyarrow_compat.py", line 10, in <module>
+    import pyarrow as pa
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\pyarrow\__init__.py", line 65, in <module>
+    import pyarrow.lib as _lib
+AttributeError: _ARRAY_API not found
+
+A module that was compiled using NumPy 1.x cannot be run in
+NumPy 2.2.6 as it may crash. To support both 1.x and 2.x
+versions of NumPy, modules must be compiled with NumPy 2.0.
+Some module may need to rebuild instead e.g. with 'pybind11>=2.12'.
+
+If you are a user of the module, the easiest solution will be to
+downgrade to 'numpy<2' or try to upgrade the affected module.
+We expect that some modules will need time to support NumPy 2.
+
+Traceback (most recent call last):  File "C:\Users\DS\ai-organic1259\final-project\skill\scripts\pipeline.py", line 428, in <module>
+    main()
+  File "C:\Users\DS\ai-organic1259\final-project\skill\scripts\pipeline.py", line 418, in main
+    res = run(name, smiles, args.outdir, args.n_routes, args.config,
+  File "C:\Users\DS\ai-organic1259\final-project\skill\scripts\pipeline.py", line 351, in run
+    route_stage = adapters.predict_route(smiles, n_routes=n_routes,
+  File "C:\Users\DS\ai-organic1259\final-project\skill\scripts\adapters.py", line 165, in predict_route
+    from aizynthfinder.aizynthfinder import AiZynthFinder
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\aizynthfinder\aizynthfinder.py", line 11, in <module>
+    from aizynthfinder.analysis import (
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\aizynthfinder\analysis\__init__.py", line 3, in <module>
+    from aizynthfinder.analysis.tree_analysis import TreeAnalysis  # isort: skip
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\aizynthfinder\analysis\tree_analysis.py", line 13, in <module>
+    from aizynthfinder.analysis.utils import RouteSelectionArguments
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\aizynthfinder\analysis\utils.py", line 14, in <module>
+    from aizynthfinder.reactiontree import ReactionTree
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\aizynthfinder\reactiontree.py", line 13, in <module>
+    from rxnutils.routes.comparison import simple_route_similarity
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\rxnutils\routes\comparison.py", line 11, in <module>
+    from rxnutils.routes.base import SynthesisRoute
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\rxnutils\routes\base.py", line 24, in <module>
+    from rxnutils.pipeline.actions.reaction_mod import NameRxn, RxnMapper
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\rxnutils\pipeline\actions\reaction_mod.py", line 30, in <module>
+    from rxnutils.pipeline.base import ReactionActionMixIn, action, global_apply
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\rxnutils\pipeline\base.py", line 10, in <module>
+    import swifter  # noqa #pylint: disable=unused-import
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\swifter\__init__.py", line 5, in <module>
+    from .swifter import SeriesAccessor, DataFrameAccessor, set_defaults
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\swifter\swifter.py", line 8, in <module>
+    from dask import dataframe as dd
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\dask\dataframe\__init__.py", line 41, in <module>
+    from dask.dataframe import backends, dispatch, methods, rolling
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\dask\dataframe\rolling.py", line 26, in <module>
+    from dask.dataframe.io import from_pandas
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\dask\dataframe\io\__init__.py", line 3, in <module>
+    from dask.dataframe.io import demo
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\dask\dataframe\io\demo.py", line 12, in <module>
+    from dask.dataframe._pyarrow import is_object_string_dtype
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\dask\dataframe\_pyarrow.py", line 12, in <module>
+    import pyarrow as pa
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\pyarrow\__init__.py", line 65, in <module>
+    import pyarrow.lib as _lib
+AttributeError: _ARRAY_API not found
+
+A module that was compiled using NumPy 1.x cannot be run in
+NumPy 2.2.6 as it may crash. To support both 1.x and 2.x
+versions of NumPy, modules must be compiled with NumPy 2.0.
+Some module may need to rebuild instead e.g. with 'pybind11>=2.12'.
+
+If you are a user of the module, the easiest solution will be to
+downgrade to 'numpy<2' or try to upgrade the affected module.
+We expect that some modules will need time to support NumPy 2.
+
+Traceback (most recent call last):  File "C:\Users\DS\ai-organic1259\final-project\skill\scripts\pipeline.py", line 428, in <module>
+    main()
+  File "C:\Users\DS\ai-organic1259\final-project\skill\scripts\pipeline.py", line 418, in main
+    res = run(name, smiles, args.outdir, args.n_routes, args.config,
+  File "C:\Users\DS\ai-organic1259\final-project\skill\scripts\pipeline.py", line 351, in run
+    route_stage = adapters.predict_route(smiles, n_routes=n_routes,
+  File "C:\Users\DS\ai-organic1259\final-project\skill\scripts\adapters.py", line 165, in predict_route
+    from aizynthfinder.aizynthfinder import AiZynthFinder
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\aizynthfinder\aizynthfinder.py", line 11, in <module>
+    from aizynthfinder.analysis import (
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\aizynthfinder\analysis\__init__.py", line 3, in <module>
+    from aizynthfinder.analysis.tree_analysis import TreeAnalysis  # isort: skip
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\aizynthfinder\analysis\tree_analysis.py", line 13, in <module>
+    from aizynthfinder.analysis.utils import RouteSelectionArguments
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\aizynthfinder\analysis\utils.py", line 14, in <module>
+    from aizynthfinder.reactiontree import ReactionTree
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\aizynthfinder\reactiontree.py", line 13, in <module>
+    from rxnutils.routes.comparison import simple_route_similarity
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\rxnutils\routes\comparison.py", line 11, in <module>
+    from rxnutils.routes.base import SynthesisRoute
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\rxnutils\routes\base.py", line 24, in <module>
+    from rxnutils.pipeline.actions.reaction_mod import NameRxn, RxnMapper
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\rxnutils\pipeline\actions\reaction_mod.py", line 30, in <module>
+    from rxnutils.pipeline.base import ReactionActionMixIn, action, global_apply
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\rxnutils\pipeline\base.py", line 10, in <module>
+    import swifter  # noqa #pylint: disable=unused-import
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\swifter\__init__.py", line 5, in <module>
+    from .swifter import SeriesAccessor, DataFrameAccessor, set_defaults
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\swifter\swifter.py", line 8, in <module>
+    from dask import dataframe as dd
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\dask\dataframe\__init__.py", line 97, in <module>
+    if _dask_expr_enabled():
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\dask\dataframe\__init__.py", line 22, in _dask_expr_enabled
+    import dask_expr  # noqa: F401
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\dask_expr\__init__.py", line 3, in <module>
+    from dask_expr import _version, datasets
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\dask_expr\datasets.py", line 8, in <module>
+    from dask_expr._collection import new_collection
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\dask_expr\_collection.py", line 15, in <module>
+    import pyarrow as pa
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\pyarrow\__init__.py", line 65, in <module>
+    import pyarrow.lib as _lib
+AttributeError: _ARRAY_API not found
+C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\dask\dataframe\__init__.py:31: FutureWarning: 
+Dask dataframe query planning is disabled because dask-expr is not installed.
+
+You can install it with `pip install dask[dataframe]` or `conda install dask`.
+This will raise in a future version.
+
+  warnings.warn(msg, FutureWarning)
+
+A module that was compiled using NumPy 1.x cannot be run in
+NumPy 2.2.6 as it may crash. To support both 1.x and 2.x
+versions of NumPy, modules must be compiled with NumPy 2.0.
+Some module may need to rebuild instead e.g. with 'pybind11>=2.12'.
+
+If you are a user of the module, the easiest solution will be to
+downgrade to 'numpy<2' or try to upgrade the affected module.
+We expect that some modules will need time to support NumPy 2.
+
+Traceback (most recent call last):  File "C:\Users\DS\ai-organic1259\final-project\skill\scripts\pipeline.py", line 428, in <module>
+    main()
+  File "C:\Users\DS\ai-organic1259\final-project\skill\scripts\pipeline.py", line 418, in main
+    res = run(name, smiles, args.outdir, args.n_routes, args.config,
+  File "C:\Users\DS\ai-organic1259\final-project\skill\scripts\pipeline.py", line 351, in run
+    route_stage = adapters.predict_route(smiles, n_routes=n_routes,
+  File "C:\Users\DS\ai-organic1259\final-project\skill\scripts\adapters.py", line 165, in predict_route
+    from aizynthfinder.aizynthfinder import AiZynthFinder
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\aizynthfinder\aizynthfinder.py", line 11, in <module>
+    from aizynthfinder.analysis import (
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\aizynthfinder\analysis\__init__.py", line 3, in <module>
+    from aizynthfinder.analysis.tree_analysis import TreeAnalysis  # isort: skip
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\aizynthfinder\analysis\tree_analysis.py", line 13, in <module>
+    from aizynthfinder.analysis.utils import RouteSelectionArguments
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\aizynthfinder\analysis\utils.py", line 14, in <module>
+    from aizynthfinder.reactiontree import ReactionTree
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\aizynthfinder\reactiontree.py", line 13, in <module>
+    from rxnutils.routes.comparison import simple_route_similarity
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\rxnutils\routes\comparison.py", line 11, in <module>
+    from rxnutils.routes.base import SynthesisRoute
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\rxnutils\routes\base.py", line 24, in <module>
+    from rxnutils.pipeline.actions.reaction_mod import NameRxn, RxnMapper
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\rxnutils\pipeline\actions\reaction_mod.py", line 30, in <module>
+    from rxnutils.pipeline.base import ReactionActionMixIn, action, global_apply
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\rxnutils\pipeline\base.py", line 10, in <module>
+    import swifter  # noqa #pylint: disable=unused-import
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\swifter\__init__.py", line 5, in <module>
+    from .swifter import SeriesAccessor, DataFrameAccessor, set_defaults
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\swifter\swifter.py", line 8, in <module>
+    from dask import dataframe as dd
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\dask\dataframe\__init__.py", line 114, in <module>
+    if _dask_expr_enabled():
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\dask\dataframe\__init__.py", line 22, in _dask_expr_enabled
+    import dask_expr  # noqa: F401
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\dask_expr\__init__.py", line 3, in <module>
+    from dask_expr import _version, datasets
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\dask_expr\datasets.py", line 8, in <module>
+    from dask_expr._collection import new_collection
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\dask_expr\_collection.py", line 15, in <module>
+    import pyarrow as pa
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\pyarrow\__init__.py", line 65, in <module>
+    import pyarrow.lib as _lib
+AttributeError: _ARRAY_API not found
+C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\xgboost\sklearn.py:1125: UserWarning: [16:12:16] WARNING: C:\actions-runner\_work\xgboost\xgboost\src\learner.cc:885: Found JSON model saved before XGBoost 1.6, please save the model using current version again. The support for old JSON model will be discontinued in XGBoost 3.2
+  self.get_booster().load_model(fname)
+경로 예측: aizynthfinder / ok
+분석된 경로 수: 5, 기록된 문제: 41
+결과: results\abemaciclib/summary.md
+===== STEP 5 AI ROUTE OTHERS ===== 
+
+=== abemaciclib ===
+
+A module that was compiled using NumPy 1.x cannot be run in
+NumPy 2.2.6 as it may crash. To support both 1.x and 2.x
+versions of NumPy, modules must be compiled with NumPy 2.0.
+Some module may need to rebuild instead e.g. with 'pybind11>=2.12'.
+
+If you are a user of the module, the easiest solution will be to
+downgrade to 'numpy<2' or try to upgrade the affected module.
+We expect that some modules will need time to support NumPy 2.
+
+Traceback (most recent call last):  File "C:\Users\DS\ai-organic1259\final-project\skill\scripts\pipeline.py", line 428, in <module>
+    main()
+  File "C:\Users\DS\ai-organic1259\final-project\skill\scripts\pipeline.py", line 418, in main
+    res = run(name, smiles, args.outdir, args.n_routes, args.config,
+  File "C:\Users\DS\ai-organic1259\final-project\skill\scripts\pipeline.py", line 351, in run
+    route_stage = adapters.predict_route(smiles, n_routes=n_routes,
+  File "C:\Users\DS\ai-organic1259\final-project\skill\scripts\adapters.py", line 165, in predict_route
+    from aizynthfinder.aizynthfinder import AiZynthFinder
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\aizynthfinder\aizynthfinder.py", line 11, in <module>
+    from aizynthfinder.analysis import (
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\aizynthfinder\analysis\__init__.py", line 3, in <module>
+    from aizynthfinder.analysis.tree_analysis import TreeAnalysis  # isort: skip
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\aizynthfinder\analysis\tree_analysis.py", line 11, in <module>
+    from paretoset import paretorank, paretoset
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\paretoset\__init__.py", line 12, in <module>
+    from paretoset.user_interface import paretoset, paretorank
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\paretoset\user_interface.py", line 7, in <module>
+    import pandas as pd
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\pandas\__init__.py", line 38, in <module>
+    from pandas.compat import (
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\pandas\compat\__init__.py", line 29, in <module>
+    from pandas.compat.pyarrow import (
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\pandas\compat\pyarrow.py", line 8, in <module>
+    import pyarrow as pa
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\pyarrow\__init__.py", line 65, in <module>
+    import pyarrow.lib as _lib
+AttributeError: _ARRAY_API not found
+
+A module that was compiled using NumPy 1.x cannot be run in
+NumPy 2.2.6 as it may crash. To support both 1.x and 2.x
+versions of NumPy, modules must be compiled with NumPy 2.0.
+Some module may need to rebuild instead e.g. with 'pybind11>=2.12'.
+
+If you are a user of the module, the easiest solution will be to
+downgrade to 'numpy<2' or try to upgrade the affected module.
+We expect that some modules will need time to support NumPy 2.
+
+Traceback (most recent call last):  File "C:\Users\DS\ai-organic1259\final-project\skill\scripts\pipeline.py", line 428, in <module>
+    main()
+  File "C:\Users\DS\ai-organic1259\final-project\skill\scripts\pipeline.py", line 418, in main
+    res = run(name, smiles, args.outdir, args.n_routes, args.config,
+  File "C:\Users\DS\ai-organic1259\final-project\skill\scripts\pipeline.py", line 351, in run
+    route_stage = adapters.predict_route(smiles, n_routes=n_routes,
+  File "C:\Users\DS\ai-organic1259\final-project\skill\scripts\adapters.py", line 165, in predict_route
+    from aizynthfinder.aizynthfinder import AiZynthFinder
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\aizynthfinder\aizynthfinder.py", line 11, in <module>
+    from aizynthfinder.analysis import (
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\aizynthfinder\analysis\__init__.py", line 3, in <module>
+    from aizynthfinder.analysis.tree_analysis import TreeAnalysis  # isort: skip
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\aizynthfinder\analysis\tree_analysis.py", line 11, in <module>
+    from paretoset import paretorank, paretoset
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\paretoset\__init__.py", line 12, in <module>
+    from paretoset.user_interface import paretoset, paretorank
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\paretoset\user_interface.py", line 7, in <module>
+    import pandas as pd
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\pandas\__init__.py", line 61, in <module>
+    from pandas.core.api import (
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\pandas\core\api.py", line 9, in <module>
+    from pandas.core.dtypes.dtypes import (
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\pandas\core\dtypes\dtypes.py", line 24, in <module>
+    from pandas._libs import (
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\pyarrow\__init__.py", line 65, in <module>
+    import pyarrow.lib as _lib
+AttributeError: _ARRAY_API not found
+
+A module that was compiled using NumPy 1.x cannot be run in
+NumPy 2.2.6 as it may crash. To support both 1.x and 2.x
+versions of NumPy, modules must be compiled with NumPy 2.0.
+Some module may need to rebuild instead e.g. with 'pybind11>=2.12'.
+
+If you are a user of the module, the easiest solution will be to
+downgrade to 'numpy<2' or try to upgrade the affected module.
+We expect that some modules will need time to support NumPy 2.
+
+Traceback (most recent call last):  File "C:\Users\DS\ai-organic1259\final-project\skill\scripts\pipeline.py", line 428, in <module>
+    main()
+  File "C:\Users\DS\ai-organic1259\final-project\skill\scripts\pipeline.py", line 418, in main
+    res = run(name, smiles, args.outdir, args.n_routes, args.config,
+  File "C:\Users\DS\ai-organic1259\final-project\skill\scripts\pipeline.py", line 351, in run
+    route_stage = adapters.predict_route(smiles, n_routes=n_routes,
+  File "C:\Users\DS\ai-organic1259\final-project\skill\scripts\adapters.py", line 165, in predict_route
+    from aizynthfinder.aizynthfinder import AiZynthFinder
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\aizynthfinder\aizynthfinder.py", line 11, in <module>
+    from aizynthfinder.analysis import (
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\aizynthfinder\analysis\__init__.py", line 3, in <module>
+    from aizynthfinder.analysis.tree_analysis import TreeAnalysis  # isort: skip
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\aizynthfinder\analysis\tree_analysis.py", line 13, in <module>
+    from aizynthfinder.analysis.utils import RouteSelectionArguments
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\aizynthfinder\analysis\utils.py", line 14, in <module>
+    from aizynthfinder.reactiontree import ReactionTree
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\aizynthfinder\reactiontree.py", line 13, in <module>
+    from rxnutils.routes.comparison import simple_route_similarity
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\rxnutils\routes\comparison.py", line 11, in <module>
+    from rxnutils.routes.base import SynthesisRoute
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\rxnutils\routes\base.py", line 24, in <module>
+    from rxnutils.pipeline.actions.reaction_mod import NameRxn, RxnMapper
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\rxnutils\pipeline\actions\reaction_mod.py", line 30, in <module>
+    from rxnutils.pipeline.base import ReactionActionMixIn, action, global_apply
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\rxnutils\pipeline\base.py", line 10, in <module>
+    import swifter  # noqa #pylint: disable=unused-import
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\swifter\__init__.py", line 5, in <module>
+    from .swifter import SeriesAccessor, DataFrameAccessor, set_defaults
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\swifter\swifter.py", line 8, in <module>
+    from dask import dataframe as dd
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\dask\dataframe\__init__.py", line 39, in <module>
+    import dask.dataframe._pyarrow_compat
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\dask\dataframe\_pyarrow_compat.py", line 10, in <module>
+    import pyarrow as pa
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\pyarrow\__init__.py", line 65, in <module>
+    import pyarrow.lib as _lib
+AttributeError: _ARRAY_API not found
+
+A module that was compiled using NumPy 1.x cannot be run in
+NumPy 2.2.6 as it may crash. To support both 1.x and 2.x
+versions of NumPy, modules must be compiled with NumPy 2.0.
+Some module may need to rebuild instead e.g. with 'pybind11>=2.12'.
+
+If you are a user of the module, the easiest solution will be to
+downgrade to 'numpy<2' or try to upgrade the affected module.
+We expect that some modules will need time to support NumPy 2.
+
+Traceback (most recent call last):  File "C:\Users\DS\ai-organic1259\final-project\skill\scripts\pipeline.py", line 428, in <module>
+    main()
+  File "C:\Users\DS\ai-organic1259\final-project\skill\scripts\pipeline.py", line 418, in main
+    res = run(name, smiles, args.outdir, args.n_routes, args.config,
+  File "C:\Users\DS\ai-organic1259\final-project\skill\scripts\pipeline.py", line 351, in run
+    route_stage = adapters.predict_route(smiles, n_routes=n_routes,
+  File "C:\Users\DS\ai-organic1259\final-project\skill\scripts\adapters.py", line 165, in predict_route
+    from aizynthfinder.aizynthfinder import AiZynthFinder
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\aizynthfinder\aizynthfinder.py", line 11, in <module>
+    from aizynthfinder.analysis import (
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\aizynthfinder\analysis\__init__.py", line 3, in <module>
+    from aizynthfinder.analysis.tree_analysis import TreeAnalysis  # isort: skip
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\aizynthfinder\analysis\tree_analysis.py", line 13, in <module>
+    from aizynthfinder.analysis.utils import RouteSelectionArguments
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\aizynthfinder\analysis\utils.py", line 14, in <module>
+    from aizynthfinder.reactiontree import ReactionTree
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\aizynthfinder\reactiontree.py", line 13, in <module>
+    from rxnutils.routes.comparison import simple_route_similarity
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\rxnutils\routes\comparison.py", line 11, in <module>
+    from rxnutils.routes.base import SynthesisRoute
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\rxnutils\routes\base.py", line 24, in <module>
+    from rxnutils.pipeline.actions.reaction_mod import NameRxn, RxnMapper
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\rxnutils\pipeline\actions\reaction_mod.py", line 30, in <module>
+    from rxnutils.pipeline.base import ReactionActionMixIn, action, global_apply
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\rxnutils\pipeline\base.py", line 10, in <module>
+    import swifter  # noqa #pylint: disable=unused-import
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\swifter\__init__.py", line 5, in <module>
+    from .swifter import SeriesAccessor, DataFrameAccessor, set_defaults
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\swifter\swifter.py", line 8, in <module>
+    from dask import dataframe as dd
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\dask\dataframe\__init__.py", line 41, in <module>
+    from dask.dataframe import backends, dispatch, methods, rolling
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\dask\dataframe\rolling.py", line 26, in <module>
+    from dask.dataframe.io import from_pandas
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\dask\dataframe\io\__init__.py", line 3, in <module>
+    from dask.dataframe.io import demo
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\dask\dataframe\io\demo.py", line 12, in <module>
+    from dask.dataframe._pyarrow import is_object_string_dtype
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\dask\dataframe\_pyarrow.py", line 12, in <module>
+    import pyarrow as pa
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\pyarrow\__init__.py", line 65, in <module>
+    import pyarrow.lib as _lib
+AttributeError: _ARRAY_API not found
+
+A module that was compiled using NumPy 1.x cannot be run in
+NumPy 2.2.6 as it may crash. To support both 1.x and 2.x
+versions of NumPy, modules must be compiled with NumPy 2.0.
+Some module may need to rebuild instead e.g. with 'pybind11>=2.12'.
+
+If you are a user of the module, the easiest solution will be to
+downgrade to 'numpy<2' or try to upgrade the affected module.
+We expect that some modules will need time to support NumPy 2.
+
+Traceback (most recent call last):  File "C:\Users\DS\ai-organic1259\final-project\skill\scripts\pipeline.py", line 428, in <module>
+    main()
+  File "C:\Users\DS\ai-organic1259\final-project\skill\scripts\pipeline.py", line 418, in main
+    res = run(name, smiles, args.outdir, args.n_routes, args.config,
+  File "C:\Users\DS\ai-organic1259\final-project\skill\scripts\pipeline.py", line 351, in run
+    route_stage = adapters.predict_route(smiles, n_routes=n_routes,
+  File "C:\Users\DS\ai-organic1259\final-project\skill\scripts\adapters.py", line 165, in predict_route
+    from aizynthfinder.aizynthfinder import AiZynthFinder
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\aizynthfinder\aizynthfinder.py", line 11, in <module>
+    from aizynthfinder.analysis import (
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\aizynthfinder\analysis\__init__.py", line 3, in <module>
+    from aizynthfinder.analysis.tree_analysis import TreeAnalysis  # isort: skip
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\aizynthfinder\analysis\tree_analysis.py", line 13, in <module>
+    from aizynthfinder.analysis.utils import RouteSelectionArguments
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\aizynthfinder\analysis\utils.py", line 14, in <module>
+    from aizynthfinder.reactiontree import ReactionTree
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\aizynthfinder\reactiontree.py", line 13, in <module>
+    from rxnutils.routes.comparison import simple_route_similarity
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\rxnutils\routes\comparison.py", line 11, in <module>
+    from rxnutils.routes.base import SynthesisRoute
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\rxnutils\routes\base.py", line 24, in <module>
+    from rxnutils.pipeline.actions.reaction_mod import NameRxn, RxnMapper
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\rxnutils\pipeline\actions\reaction_mod.py", line 30, in <module>
+    from rxnutils.pipeline.base import ReactionActionMixIn, action, global_apply
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\rxnutils\pipeline\base.py", line 10, in <module>
+    import swifter  # noqa #pylint: disable=unused-import
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\swifter\__init__.py", line 5, in <module>
+    from .swifter import SeriesAccessor, DataFrameAccessor, set_defaults
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\swifter\swifter.py", line 8, in <module>
+    from dask import dataframe as dd
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\dask\dataframe\__init__.py", line 97, in <module>
+    if _dask_expr_enabled():
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\dask\dataframe\__init__.py", line 22, in _dask_expr_enabled
+    import dask_expr  # noqa: F401
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\dask_expr\__init__.py", line 3, in <module>
+    from dask_expr import _version, datasets
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\dask_expr\datasets.py", line 8, in <module>
+    from dask_expr._collection import new_collection
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\dask_expr\_collection.py", line 15, in <module>
+    import pyarrow as pa
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\pyarrow\__init__.py", line 65, in <module>
+    import pyarrow.lib as _lib
+AttributeError: _ARRAY_API not found
+C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\dask\dataframe\__init__.py:31: FutureWarning: 
+Dask dataframe query planning is disabled because dask-expr is not installed.
+
+You can install it with `pip install dask[dataframe]` or `conda install dask`.
+This will raise in a future version.
+
+  warnings.warn(msg, FutureWarning)
+
+A module that was compiled using NumPy 1.x cannot be run in
+NumPy 2.2.6 as it may crash. To support both 1.x and 2.x
+versions of NumPy, modules must be compiled with NumPy 2.0.
+Some module may need to rebuild instead e.g. with 'pybind11>=2.12'.
+
+If you are a user of the module, the easiest solution will be to
+downgrade to 'numpy<2' or try to upgrade the affected module.
+We expect that some modules will need time to support NumPy 2.
+
+Traceback (most recent call last):  File "C:\Users\DS\ai-organic1259\final-project\skill\scripts\pipeline.py", line 428, in <module>
+    main()
+  File "C:\Users\DS\ai-organic1259\final-project\skill\scripts\pipeline.py", line 418, in main
+    res = run(name, smiles, args.outdir, args.n_routes, args.config,
+  File "C:\Users\DS\ai-organic1259\final-project\skill\scripts\pipeline.py", line 351, in run
+    route_stage = adapters.predict_route(smiles, n_routes=n_routes,
+  File "C:\Users\DS\ai-organic1259\final-project\skill\scripts\adapters.py", line 165, in predict_route
+    from aizynthfinder.aizynthfinder import AiZynthFinder
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\aizynthfinder\aizynthfinder.py", line 11, in <module>
+    from aizynthfinder.analysis import (
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\aizynthfinder\analysis\__init__.py", line 3, in <module>
+    from aizynthfinder.analysis.tree_analysis import TreeAnalysis  # isort: skip
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\aizynthfinder\analysis\tree_analysis.py", line 13, in <module>
+    from aizynthfinder.analysis.utils import RouteSelectionArguments
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\aizynthfinder\analysis\utils.py", line 14, in <module>
+    from aizynthfinder.reactiontree import ReactionTree
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\aizynthfinder\reactiontree.py", line 13, in <module>
+    from rxnutils.routes.comparison import simple_route_similarity
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\rxnutils\routes\comparison.py", line 11, in <module>
+    from rxnutils.routes.base import SynthesisRoute
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\rxnutils\routes\base.py", line 24, in <module>
+    from rxnutils.pipeline.actions.reaction_mod import NameRxn, RxnMapper
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\rxnutils\pipeline\actions\reaction_mod.py", line 30, in <module>
+    from rxnutils.pipeline.base import ReactionActionMixIn, action, global_apply
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\rxnutils\pipeline\base.py", line 10, in <module>
+    import swifter  # noqa #pylint: disable=unused-import
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\swifter\__init__.py", line 5, in <module>
+    from .swifter import SeriesAccessor, DataFrameAccessor, set_defaults
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\swifter\swifter.py", line 8, in <module>
+    from dask import dataframe as dd
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\dask\dataframe\__init__.py", line 114, in <module>
+    if _dask_expr_enabled():
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\dask\dataframe\__init__.py", line 22, in _dask_expr_enabled
+    import dask_expr  # noqa: F401
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\dask_expr\__init__.py", line 3, in <module>
+    from dask_expr import _version, datasets
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\dask_expr\datasets.py", line 8, in <module>
+    from dask_expr._collection import new_collection
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\dask_expr\_collection.py", line 15, in <module>
+    import pyarrow as pa
+  File "C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\pyarrow\__init__.py", line 65, in <module>
+    import pyarrow.lib as _lib
+AttributeError: _ARRAY_API not found
+C:\Users\DS\ai-organic1259\repos\aizynthfinder\.venv311\Lib\site-packages\xgboost\sklearn.py:1125: UserWarning: [16:13:09] WARNING: C:\actions-runner\_work\xgboost\xgboost\src\learner.cc:885: Found JSON model saved before XGBoost 1.6, please save the model using current version again. The support for old JSON model will be discontinued in XGBoost 3.2
+  self.get_booster().load_model(fname)
+경로 예측: aizynthfinder / ok
+분석된 경로 수: 3, 기록된 문제: 18
+결과: results\abemaciclib/summary.md
+
+=== losartan ===
+경로 예측: aizynthfinder / ok
+분석된 경로 수: 3, 기록된 문제: 9
+결과: results\losartan/summary.md
+
+=== paclitaxel ===
+경로 예측: aizynthfinder / ok
+분석된 경로 수: 3, 기록된 문제: 15
+결과: results\paclitaxel/summary.md
+ALL_FINISHED 

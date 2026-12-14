@@ -1,0 +1,30 @@
+# 주 환경 (synthroute) — 합성 경로 예측 + 구조 렌더링 + 보고서 생성
+#
+# 주의: 이 환경은 다른 프로젝트(딥러닝 기말 과제)와 완전히 분리되어야 한다.
+#       기존 환경에 이 파일의 패키지를 설치하지 말 것.
+#
+# 생성:
+#   conda env create -f env/environment.yml
+#   conda activate synthroute
+#
+# 산출율 모델(rxn_yields)은 구버전 의존성을 쓰므로 여기에 포함하지 않는다.
+# env/SETUP.md 3절의 별도 환경(yields)에 설치한다.
+
+name: synthroute
+
+channels:
+  - conda-forge
+  - anaconda
+
+dependencies:
+  - python=3.11
+  - graphviz          # AiZynthFinder의 경로 그림 생성용 (dot 실행 파일)
+  - pip
+  - pip:
+      - aizynthfinder[all]
+      - rdkit
+      - python-docx
+      - pillow
+      - drfp
+      - xgboost
+      - pyyaml

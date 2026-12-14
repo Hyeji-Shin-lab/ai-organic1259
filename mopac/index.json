@@ -1,0 +1,188 @@
+[
+  {
+    "file": "mol_01.mop",
+    "smiles": "Cc1ccc(N)nc1",
+    "roles": [
+      "reactant"
+    ],
+    "steps": [
+      "abemaciclib_r2_s2"
+    ],
+    "n_atoms": 16,
+    "charge": 0,
+    "mode": "구조 최적화",
+    "reaction_class": "친핵성 방향족 치환(SNAr) — Buchwald–Hartwig 아민화와 경쟁",
+    "predicted_yield": 80.5
+  },
+  {
+    "file": "mol_02.mop",
+    "smiles": "Clc1ncc(F)c(Cl)n1",
+    "roles": [
+      "reactant"
+    ],
+    "steps": [
+      "abemaciclib-literature_r1_s1"
+    ],
+    "n_atoms": 10,
+    "charge": 0,
+    "mode": "구조 최적화",
+    "reaction_class": "Suzuki–Miyaura 크로스 커플링",
+    "predicted_yield": 20.4
+  },
+  {
+    "file": "mol_03.mop",
+    "smiles": "Brc1ccccc1-c1nnn[nH]1",
+    "roles": [
+      "reactant"
+    ],
+    "steps": [
+      "losartan_r1_s2"
+    ],
+    "n_atoms": 17,
+    "charge": 0,
+    "mode": "구조 최적화",
+    "reaction_class": "Suzuki–Miyaura 크로스 커플링",
+    "predicted_yield": 13.9
+  },
+  {
+    "file": "mol_04.mop",
+    "smiles": "CCN1CCN(Cc2ccc(N)nc2)CC1",
+    "roles": [
+      "reactant"
+    ],
+    "steps": [
+      "abemaciclib-literature_r1_s3"
+    ],
+    "n_atoms": 36,
+    "charge": 0,
+    "mode": "구조 최적화",
+    "reaction_class": "친핵성 방향족 치환(SNAr) — Buchwald–Hartwig 아민화와 경쟁",
+    "predicted_yield": 80.5
+  },
+  {
+    "file": "mol_05.mop",
+    "smiles": "OB(O)c1ccccc1-c1nnn[nH]1",
+    "roles": [
+      "reactant"
+    ],
+    "steps": [
+      "losartan_r2_s2",
+      "losartan_r3_s2"
+    ],
+    "n_atoms": 21,
+    "charge": 0,
+    "mode": "구조 최적화",
+    "reaction_class": "Suzuki–Miyaura 크로스 커플링",
+    "predicted_yield": 14.2
+  },
+  {
+    "file": "mol_06.mop",
+    "smiles": "CCN1CCN(Cc2ccc(Br)nc2)CC1",
+    "roles": [
+      "reactant"
+    ],
+    "steps": [
+      "abemaciclib_r1_s6",
+      "abemaciclib_r3_s7"
+    ],
+    "n_atoms": 34,
+    "charge": 0,
+    "mode": "구조 최적화",
+    "reaction_class": "친핵성 방향족 치환(SNAr) — Buchwald–Hartwig 아민화와 경쟁",
+    "predicted_yield": 86.8
+  },
+  {
+    "file": "mol_07.mop",
+    "smiles": "CCCCc1nc(Cl)c(CO)n1Cc1ccc(Br)cc1",
+    "roles": [
+      "reactant"
+    ],
+    "steps": [
+      "losartan_r2_s2",
+      "losartan_r3_s2"
+    ],
+    "n_atoms": 38,
+    "charge": 0,
+    "mode": "구조 최적화",
+    "reaction_class": "Suzuki–Miyaura 크로스 커플링",
+    "predicted_yield": 14.2
+  },
+  {
+    "file": "mol_08.mop",
+    "smiles": "CCCCc1nc(Cl)c(CO)n1Cc1ccc(B(O)O)cc1",
+    "roles": [
+      "reactant"
+    ],
+    "steps": [
+      "losartan_r1_s2"
+    ],
+    "n_atoms": 42,
+    "charge": 0,
+    "mode": "구조 최적화",
+    "reaction_class": "Suzuki–Miyaura 크로스 커플링",
+    "predicted_yield": 13.9
+  },
+  {
+    "file": "mol_09.mop",
+    "smiles": "Cc1nc2c(F)cc(-c3nc(Cl)ncc3F)cc2[nH]1",
+    "roles": [
+      "reactant"
+    ],
+    "steps": [
+      "abemaciclib_r2_s2"
+    ],
+    "n_atoms": 26,
+    "charge": 0,
+    "mode": "구조 최적화",
+    "reaction_class": "친핵성 방향족 치환(SNAr) — Buchwald–Hartwig 아민화와 경쟁",
+    "predicted_yield": 80.5
+  },
+  {
+    "file": "mol_10.mop",
+    "smiles": "Cc1nc2c(F)cc(-c3nc(N)ncc3F)cc2n1C(C)C",
+    "roles": [
+      "reactant"
+    ],
+    "steps": [
+      "abemaciclib_r1_s6",
+      "abemaciclib_r3_s7"
+    ],
+    "n_atoms": 37,
+    "charge": 0,
+    "mode": "구조 최적화",
+    "reaction_class": "친핵성 방향족 치환(SNAr) — Buchwald–Hartwig 아민화와 경쟁",
+    "predicted_yield": 86.8
+  },
+  {
+    "file": "mol_11.mop",
+    "smiles": "Clc1ncc(F)c(-c2cc(F)c3nc(C)n(C(C)C)c3c2)n1",
+    "roles": [
+      "product",
+      "reactant"
+    ],
+    "steps": [
+      "abemaciclib-literature_r1_s1",
+      "abemaciclib-literature_r1_s3"
+    ],
+    "n_atoms": 35,
+    "charge": 0,
+    "mode": "구조 최적화",
+    "reaction_class": "Suzuki–Miyaura 크로스 커플링",
+    "predicted_yield": 20.4
+  },
+  {
+    "file": "mol_12.mop",
+    "smiles": "CC1(C)OB(c2cc(F)c3nc(C)n(C(C)C)c3c2)OC1(C)C",
+    "roles": [
+      "reactant"
+    ],
+    "steps": [
+      "abemaciclib-literature_r1_s1"
+    ],
+    "n_atoms": 47,
+    "charge": 0,
+    "mode": "구조 최적화",
+    "reaction_class": "Suzuki–Miyaura 크로스 커플링",
+    "predicted_yield": 20.4
+  }
+]
