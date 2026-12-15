@@ -19,48 +19,48 @@ ASKCOS 예측값이 없는 단계만 Parrot 이 제시한 용매의 끓는점(�
 
 ## 자료 A — 중간체의 추정 물성
 
-| 분자 | 분자량 | 녹는점(도) | 끓는점(도) | 증기압(mmHg, 25도) | 반응 유형 |
+| 물질 | 분자량 | 녹는점(도) | 끓는점(도) | 증기압(mmHg, 25도) | 반응 유형 |
 |---|---|---|---|---|---|
-| mol_01 | 108.1 | 33.2 | 213.3 | 0.0278 | 친핵성 방향족 치환(SNAr) — Buchwald–Hartwig 아민화와 경쟁 |
-| mol_02 | 167.0 | 26.8 | 189.3 | 0.5370 | Suzuki–Miyaura 크로스 커플링 |
-| mol_03 | 225.1 | 142.3 | 366.6 | 0.0000 | Suzuki–Miyaura 크로스 커플링 |
-| mol_04 | 220.3 | 133.5 | 351.4 | 0.0000 | 친핵성 방향족 치환(SNAr) — Buchwald–Hartwig 아민화와 경쟁 |
-| mol_05 | 190.0 | 195.2 | 462.8 | 0.0000 | Suzuki–Miyaura 크로스 커플링 |
-| mol_06 | 284.2 | 123.2 | 339.4 | 0.0000 | 친핵성 방향족 치환(SNAr) — Buchwald–Hartwig 아민화와 경쟁 |
-| mol_07 | 357.7 | 198.6 | 470.0 | 0.0000 | Suzuki–Miyaura 크로스 커플링 |
-| mol_08 | 322.6 | 243.5 | 566.1 | 0.0000 | Suzuki–Miyaura 크로스 커플링 |
-| mol_09 | 280.7 | 197.5 | 467.7 | 0.0000 | 친핵성 방향족 치환(SNAr) — Buchwald–Hartwig 아민화와 경쟁 |
-| mol_10 | 303.3 | 203.3 | 480.0 | 0.0000 | 친핵성 방향족 치환(SNAr) — Buchwald–Hartwig 아민화와 경쟁 |
-| mol_11 | 322.8 | 192.1 | 456.1 | 0.0000 | Suzuki–Miyaura 크로스 커플링 |
-| mol_12 | 318.2 | 167.8 | 416.9 | 0.0000 | Suzuki–Miyaura 크로스 커플링 |
+| 5-메틸피리딘-2-아민 (mol_01) | 108.1 | 33.2 | 213.3 | 0.0278 | 친핵성 방향족 치환(SNAr) — Buchwald–Hartwig 아민화와 경쟁 |
+| 2,4-다이클로로-5-플루오로피리미딘 (mol_02) | 167.0 | 26.8 | 189.3 | 0.5370 | Suzuki–Miyaura 크로스 커플링 |
+| 5-(2-브로모페닐)-1H-테트라졸 (mol_03) | 225.1 | 142.3 | 366.6 | 0.0000 | Suzuki–Miyaura 크로스 커플링 |
+| SNAr 커플링의 반응물 (C12H20N4) (mol_04) | 220.3 | 133.5 | 351.4 | 0.0000 | 친핵성 방향족 치환(SNAr) — Buchwald–Hartwig 아민화와 경쟁 |
+| [2-(1H-테트라졸-5-일)페닐]보론산 (mol_05) | 190.0 | 195.2 | 462.8 | 0.0000 | Suzuki–Miyaura 크로스 커플링 |
+| SNAr 커플링의 반응물 (C12H18BrN3) (mol_06) | 284.2 | 123.2 | 339.4 | 0.0000 | 친핵성 방향족 치환(SNAr) — Buchwald–Hartwig 아민화와 경쟁 |
+| Suzuki 커플링의 반응물 (C15H18BrClN2O) (mol_07) | 357.7 | 198.6 | 470.0 | 0.0000 | Suzuki–Miyaura 크로스 커플링 |
+| Suzuki 커플링의 반응물 (C15H20ClN2O3B) (mol_08) | 322.6 | 243.5 | 566.1 | 0.0000 | Suzuki–Miyaura 크로스 커플링 |
+| SNAr 커플링의 반응물 (C12H7ClF2N4) (mol_09) | 280.7 | 197.5 | 467.7 | 0.0000 | 친핵성 방향족 치환(SNAr) — Buchwald–Hartwig 아민화와 경쟁 |
+| SNAr 커플링의 반응물 (C15H15F2N5) (mol_10) | 303.3 | 203.3 | 480.0 | 0.0000 | 친핵성 방향족 치환(SNAr) — Buchwald–Hartwig 아민화와 경쟁 |
+| Suzuki 커플링의 생성물 (C15H13ClF2N4) (mol_11) | 322.8 | 192.1 | 456.1 | 0.0000 | Suzuki–Miyaura 크로스 커플링 |
+| Suzuki 커플링의 반응물 (C17H24FN2O2B) (mol_12) | 318.2 | 167.8 | 416.9 | 0.0000 | Suzuki–Miyaura 크로스 커플링 |
 
 ## 자료 B — 반응 온도에서의 물질 상태
 
-| 분자 | 단계 | 예측 용매 | 반응 온도 | 온도 근거 | 녹는점 | 상태 |
+| 물질 | 단계 | 예측 용매 | 반응 온도 | 온도 근거 | 녹는점 | 상태 |
 |---|---|---|---|---|---|---|
-| mol_01 | abemaciclib_r2_s2 | N-메틸-2-피롤리돈 | 76도 | ASKCOS 예측 | 33 | 액체(용융) |
-| mol_02 | abemaciclib-literature_r1_s1 | 1,4-다이옥세인 | 46도 | ASKCOS 예측 | 27 | 액체(용융) |
-| mol_03 | losartan_r1_s2 | 1,4-다이옥세인 | 55도 | ASKCOS 예측 | 142 | 고체 |
-| mol_04 | abemaciclib-literature_r1_s3 | 다이클로로메테인 | 24도 | ASKCOS 예측 | 134 | 고체 |
-| mol_05 | losartan_r2_s2 | 1,4-다이옥세인 | 55도 | ASKCOS 예측 | 195 | 고체 |
-| mol_05 | losartan_r3_s2 | 1,4-다이옥세인 | 55도 | ASKCOS 예측 | 195 | 고체 |
-| mol_06 | abemaciclib_r1_s6 | 메탄올 | 130도 | ASKCOS 예측 | 123 | 액체(용융) |
-| mol_06 | abemaciclib_r3_s7 | 메탄올 | 130도 | ASKCOS 예측 | 123 | 액체(용융) |
-| mol_07 | losartan_r2_s2 | 1,4-다이옥세인 | 55도 | ASKCOS 예측 | 199 | 고체 |
-| mol_07 | losartan_r3_s2 | 1,4-다이옥세인 | 55도 | ASKCOS 예측 | 199 | 고체 |
-| mol_08 | losartan_r1_s2 | 1,4-다이옥세인 | 55도 | ASKCOS 예측 | 243 | 고체 |
-| mol_09 | abemaciclib_r2_s2 | N-메틸-2-피롤리돈 | 76도 | ASKCOS 예측 | 198 | 고체 |
-| mol_10 | abemaciclib_r1_s6 | 메탄올 | 130도 | ASKCOS 예측 | 203 | 고체 |
-| mol_10 | abemaciclib_r3_s7 | 메탄올 | 130도 | ASKCOS 예측 | 203 | 고체 |
-| mol_11 | abemaciclib-literature_r1_s1 | 1,4-다이옥세인 | 46도 | ASKCOS 예측 | 192 | 고체 |
-| mol_11 | abemaciclib-literature_r1_s3 | 다이클로로메테인 | 24도 | ASKCOS 예측 | 192 | 고체 |
-| mol_12 | abemaciclib-literature_r1_s1 | 1,4-다이옥세인 | 46도 | ASKCOS 예측 | 168 | 고체 |
+| 5-메틸피리딘-2-아민 (mol_01) | abemaciclib_r2_s2 | N-메틸-2-피롤리돈 | 76도 | ASKCOS 예측 | 33 | 액체(용융) |
+| 2,4-다이클로로-5-플루오로피리미딘 (mol_02) | abemaciclib-literature_r1_s1 | 1,4-다이옥세인 | 46도 | ASKCOS 예측 | 27 | 액체(용융) |
+| 5-(2-브로모페닐)-1H-테트라졸 (mol_03) | losartan_r1_s2 | 1,4-다이옥세인 | 55도 | ASKCOS 예측 | 142 | 고체 |
+| SNAr 커플링의 반응물 (C12H20N4) (mol_04) | abemaciclib-literature_r1_s3 | 다이클로로메테인 | 24도 | ASKCOS 예측 | 134 | 고체 |
+| [2-(1H-테트라졸-5-일)페닐]보론산 (mol_05) | losartan_r2_s2 | 1,4-다이옥세인 | 55도 | ASKCOS 예측 | 195 | 고체 |
+| [2-(1H-테트라졸-5-일)페닐]보론산 (mol_05) | losartan_r3_s2 | 1,4-다이옥세인 | 55도 | ASKCOS 예측 | 195 | 고체 |
+| SNAr 커플링의 반응물 (C12H18BrN3) (mol_06) | abemaciclib_r1_s6 | 메탄올 | 130도 | ASKCOS 예측 | 123 | 액체(용융) |
+| SNAr 커플링의 반응물 (C12H18BrN3) (mol_06) | abemaciclib_r3_s7 | 메탄올 | 130도 | ASKCOS 예측 | 123 | 액체(용융) |
+| Suzuki 커플링의 반응물 (C15H18BrClN2O) (mol_07) | losartan_r2_s2 | 1,4-다이옥세인 | 55도 | ASKCOS 예측 | 199 | 고체 |
+| Suzuki 커플링의 반응물 (C15H18BrClN2O) (mol_07) | losartan_r3_s2 | 1,4-다이옥세인 | 55도 | ASKCOS 예측 | 199 | 고체 |
+| Suzuki 커플링의 반응물 (C15H20ClN2O3B) (mol_08) | losartan_r1_s2 | 1,4-다이옥세인 | 55도 | ASKCOS 예측 | 243 | 고체 |
+| SNAr 커플링의 반응물 (C12H7ClF2N4) (mol_09) | abemaciclib_r2_s2 | N-메틸-2-피롤리돈 | 76도 | ASKCOS 예측 | 198 | 고체 |
+| SNAr 커플링의 반응물 (C15H15F2N5) (mol_10) | abemaciclib_r1_s6 | 메탄올 | 130도 | ASKCOS 예측 | 203 | 고체 |
+| SNAr 커플링의 반응물 (C15H15F2N5) (mol_10) | abemaciclib_r3_s7 | 메탄올 | 130도 | ASKCOS 예측 | 203 | 고체 |
+| Suzuki 커플링의 생성물 (C15H13ClF2N4) (mol_11) | abemaciclib-literature_r1_s1 | 1,4-다이옥세인 | 46도 | ASKCOS 예측 | 192 | 고체 |
+| Suzuki 커플링의 생성물 (C15H13ClF2N4) (mol_11) | abemaciclib-literature_r1_s3 | 다이클로로메테인 | 24도 | ASKCOS 예측 | 192 | 고체 |
+| Suzuki 커플링의 반응물 (C17H24FN2O2B) (mol_12) | abemaciclib-literature_r1_s1 | 1,4-다이옥세인 | 46도 | ASKCOS 예측 | 168 | 고체 |
 
 ## 주요 발견
 
 ### 1. 휘발성 반응물과 고체 반응물을 함께 가열하는 단계가 있다
 
-mol_02 가 참여하는 abemaciclib-literature_r1_s1 단계에서, 이 물질의 상온 증기압은 0.5370 mmHg 로
+2,4-다이클로로-5-플루오로피리미딘 (mol_02) 가 참여하는 단계에서, 이 물질의 상온 증기압은 0.5370 mmHg 로
 12종 중 가장 크다. 나머지 대부분은 소수점 넷째 자리까지 0이다.
 같은 단계의 짝 반응물은 녹는점이 반응 온도보다 훨씬 높아 고체로
 남는다. 가열하면 한쪽은 기상으로 빠져나가려 하고 다른 쪽은 녹지
@@ -84,12 +84,12 @@ mol_02 가 참여하는 abemaciclib-literature_r1_s1 단계에서, 이 물질의
 ASKCOS 가 예측한 반응 온도가 Parrot 이 제시한 용매의 끓는점보다
 높은 경우가 **4건** 있었다. 상압에서는 양립할 수 없는 조건이다.
 
-| 분자 | 단계 | Parrot 용매(끓는점) | ASKCOS 예측 온도 |
+| 물질 | 단계 | Parrot 용매(끓는점) | ASKCOS 예측 온도 |
 |---|---|---|---|
-| mol_06 | abemaciclib_r1_s6 | 메탄올 (65도) | 130도 |
-| mol_06 | abemaciclib_r3_s7 | 메탄올 (65도) | 130도 |
-| mol_10 | abemaciclib_r1_s6 | 메탄올 (65도) | 130도 |
-| mol_10 | abemaciclib_r3_s7 | 메탄올 (65도) | 130도 |
+| SNAr 커플링의 반응물 (C12H18BrN3) (mol_06) | abemaciclib_r1_s6 | 메탄올 (65도) | 130도 |
+| SNAr 커플링의 반응물 (C12H18BrN3) (mol_06) | abemaciclib_r3_s7 | 메탄올 (65도) | 130도 |
+| SNAr 커플링의 반응물 (C15H15F2N5) (mol_10) | abemaciclib_r1_s6 | 메탄올 (65도) | 130도 |
+| SNAr 커플링의 반응물 (C15H15F2N5) (mol_10) | abemaciclib_r3_s7 | 메탄올 (65도) | 130도 |
 
 밀폐 가열을 전제한 것이거나, 두 모델 중 하나가 틀린 것이다.
 어느 쪽이든 **이 단계는 조건을 그대로 쓰면 안 되고 실험자가

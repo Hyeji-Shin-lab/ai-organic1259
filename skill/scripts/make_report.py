@@ -266,6 +266,26 @@ def build(md_path: str, out_path: str, figure_roots: list[str],
     os.makedirs(os.path.dirname(os.path.abspath(out_path)) or ".", exist_ok=True)
     doc.save(out_path)
     stats["saved"] = True
+
+    # 생성할 때마다 원고를 보관한다. Solar 가 쓸 때마다 결과가 달라지므로,
+    # 좋은 판본이 다음 실행에 덮어써져 사라지는 일을 막는다.
+    try:
+        import datetime
+        import shutil
+        # 원고가 있는 폴더 기준으로 보관한다(출력 경로는 임시일 수 있다).
+        vdir = os.path.join(os.path.dirname(os.path.abspath(md_path)), "versions")
+        os.makedirs(vdir, exist_ok=True)
+        stamp = datetime.datetime.now().strftime("%m%d_%H%M")
+        tag = "%s_%d쪽_그림%d_표%d행" % (stamp, stats["estimated_pages"],
+                                      stats["figure_count"],
+                                      stats.get("table_rows", 0))
+        shutil.copy2(md_path, os.path.join(vdir, tag + ".md"))
+        shutil.copy2(out_path, os.path.join(vdir, tag + ".docx"))
+        stats["archived"] = tag
+        stats["archive_dir"] = vdir
+    except Exception as exc:
+        stats["archive_error"] = str(exc)[:120]
+
     return stats
 
 
@@ -312,7 +332,7 @@ def main() -> None:
         over = stats["estimated_pages"] - stats["max_pages"]
         rows = stats.get("table_rows", 0)
         print("=" * 64)
-        print("  분량 초과 — 이대로 제출할 수 없습니다")
+        print("  분량 초과 - 이대로 제출할 수 없습니다")
         print("=" * 64)
         print()
         print("  예상 분량 : 약 %d쪽" % stats["estimated_pages"])
@@ -336,6 +356,11 @@ def main() -> None:
         print()
 
     print(f"생성 완료: {args.out}")
+    if stats.get("archived"):
+        rel = os.path.relpath(stats.get("archive_dir", ""), os.getcwd())
+        print(f"  판본 보관: {rel}{os.sep}{stats['archived']}.docx")
+        print("  (실행할 때마다 글이 달라지므로 판본을 남긴다. 마음에 드는 판본은")
+        print("   그 폴더에서 찾아 쓰면 된다.)")
     print(f"  제목 {stats['headings']}개 · 그림 {stats['figure_count']}개 · 표 {stats['tables']}개")
     print(f"  예상 분량: 약 {stats['estimated_pages']}쪽 (상한 {stats['max_pages']}쪽)")
     if stats["figures_missing"]:

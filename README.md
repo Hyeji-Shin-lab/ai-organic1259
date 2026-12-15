@@ -18,9 +18,12 @@
 
 ```
 git clone https://github.com/Hyeji-Shin-lab/ai-organic1259.git
-cd ai-organic1259/final-project
+cd ai-organic1259
 opencode
 ```
+
+내려받으면 `AGENTS.md`, `.agents/`, `report/`, `results/` 가 폴더 최상위에
+바로 보인다. 하위 폴더로 더 들어가지 않는다.
 
 opencode 창에서:
 
@@ -35,9 +38,12 @@ synthesis-route-report 스킬로 보고서를 작성해줘.
 python -m pip install python-docx
 ```
 
-**반드시 `final-project` 폴더에서 opencode 를 실행해야 한다.** 그 위치여야
-`.agents/skills/synthesis-route-report` 가 스킬로 인식된다. 한 단계 위
-(`ai-organic1259`)에서 실행하면 스킬이 보이지 않는다.
+**`AGENTS.md` 가 보이는 그 폴더에서 opencode 를 실행해야 한다.** 그 위치여야
+`.agents/skills/synthesis-route-report` 가 스킬로 인식되고, `AGENTS.md` 가
+자동으로 읽힌다. 다른 폴더에서 실행하면 스킬이 보이지 않는다.
+
+`AGENTS.md` 덕분에 호출은 짧아도 된다. "스킬로 보고서 써줘", "skill 읽고
+보고서 작성해줘", "보고서 만들어줘" 중 무엇이든 같은 스킬이 쓰인다.
 
 ### B. 새 물질 예측 — 모델 설치가 필요하다
 

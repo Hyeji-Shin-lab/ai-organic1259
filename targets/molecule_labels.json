@@ -1,0 +1,86 @@
+{
+  "mol_01": {
+    "smiles": "Cc1ccc(N)nc1",
+    "label": "5-메틸피리딘-2-아민",
+    "formula": "C6H8N2",
+    "mol_wt": 108.14,
+    "name_is_certain": true
+  },
+  "mol_02": {
+    "smiles": "Clc1ncc(F)c(Cl)n1",
+    "label": "2,4-다이클로로-5-플루오로피리미딘",
+    "formula": "C4HCl2FN2",
+    "mol_wt": 166.97,
+    "name_is_certain": true
+  },
+  "mol_03": {
+    "smiles": "Brc1ccccc1-c1nnn[nH]1",
+    "label": "5-(2-브로모페닐)-1H-테트라졸",
+    "formula": "C7H5BrN4",
+    "mol_wt": 225.05,
+    "name_is_certain": true
+  },
+  "mol_04": {
+    "smiles": "CCN1CCN(Cc2ccc(N)nc2)CC1",
+    "label": "SNAr 커플링의 반응물 (C12H20N4)",
+    "formula": "C12H20N4",
+    "mol_wt": 220.32,
+    "name_is_certain": false
+  },
+  "mol_05": {
+    "smiles": "OB(O)c1ccccc1-c1nnn[nH]1",
+    "label": "[2-(1H-테트라졸-5-일)페닐]보론산",
+    "formula": "C7H7N4O2B",
+    "mol_wt": 189.97,
+    "name_is_certain": true
+  },
+  "mol_06": {
+    "smiles": "CCN1CCN(Cc2ccc(Br)nc2)CC1",
+    "label": "SNAr 커플링의 반응물 (C12H18BrN3)",
+    "formula": "C12H18BrN3",
+    "mol_wt": 284.2,
+    "name_is_certain": false
+  },
+  "mol_07": {
+    "smiles": "CCCCc1nc(Cl)c(CO)n1Cc1ccc(Br)cc1",
+    "label": "Suzuki 커플링의 반응물 (C15H18BrClN2O)",
+    "formula": "C15H18BrClN2O",
+    "mol_wt": 357.68,
+    "name_is_certain": false
+  },
+  "mol_08": {
+    "smiles": "CCCCc1nc(Cl)c(CO)n1Cc1ccc(B(O)O)cc1",
+    "label": "Suzuki 커플링의 반응물 (C15H20ClN2O3B)",
+    "formula": "C15H20ClN2O3B",
+    "mol_wt": 322.6,
+    "name_is_certain": false
+  },
+  "mol_09": {
+    "smiles": "Cc1nc2c(F)cc(-c3nc(Cl)ncc3F)cc2[nH]1",
+    "label": "SNAr 커플링의 반응물 (C12H7ClF2N4)",
+    "formula": "C12H7ClF2N4",
+    "mol_wt": 280.67,
+    "name_is_certain": false
+  },
+  "mol_10": {
+    "smiles": "Cc1nc2c(F)cc(-c3nc(N)ncc3F)cc2n1C(C)C",
+    "label": "SNAr 커플링의 반응물 (C15H15F2N5)",
+    "formula": "C15H15F2N5",
+    "mol_wt": 303.32,
+    "name_is_certain": false
+  },
+  "mol_11": {
+    "smiles": "Clc1ncc(F)c(-c2cc(F)c3nc(C)n(C(C)C)c3c2)n1",
+    "label": "Suzuki 커플링의 생성물 (C15H13ClF2N4)",
+    "formula": "C15H13ClF2N4",
+    "mol_wt": 322.75,
+    "name_is_certain": false
+  },
+  "mol_12": {
+    "smiles": "CC1(C)OB(c2cc(F)c3nc(C)n(C(C)C)c3c2)OC1(C)C",
+    "label": "Suzuki 커플링의 반응물 (C17H24FN2O2B)",
+    "formula": "C17H24FN2O2B",
+    "mol_wt": 318.2,
+    "name_is_certain": false
+  }
+}

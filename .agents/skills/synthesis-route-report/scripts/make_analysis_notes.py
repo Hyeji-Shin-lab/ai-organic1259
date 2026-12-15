@@ -20,6 +20,22 @@ SOLVENT_NAMES = {
 }
 
 
+def load_labels(path="targets/molecule_labels.json"):
+    """mol_NN -> 보고서에 쓸 화학적 표현. 없으면 빈 사전."""
+    if os.path.isfile(path):
+        return json.load(open(path, encoding="utf-8"))
+    return {}
+
+
+LABELS = {}
+
+
+def say(name):
+    """내부 식별자를 보고서에 쓸 수 있는 표현으로 바꾼다."""
+    v = LABELS.get(name)
+    return ("%s (%s)" % (v["label"], name)) if v else name
+
+
 def load(path):
     return json.load(open(path, encoding="utf-8")) if os.path.isfile(path) else None
 
@@ -111,19 +127,19 @@ def episuite_notes(props, rows):
          "ASKCOS 예측값이 없는 단계만 Parrot 이 제시한 용매의 끓는점(환류 온도)을",
          "상한으로 보아 추정한다. 어느 쪽을 썼는지는 자료에 기록되어 있다.", "",
          "## 자료 A — 중간체의 추정 물성", "",
-         "| 분자 | 분자량 | 녹는점(도) | 끓는점(도) | 증기압(mmHg, 25도) | 반응 유형 |",
+         "| 물질 | 분자량 | 녹는점(도) | 끓는점(도) | 증기압(mmHg, 25도) | 반응 유형 |",
          "|---|---|---|---|---|---|"]
     for m in props:
         L.append("| %s | %s | %s | %s | %s | %s |" % (
-            m["name"], fmt(m["mol_wt"]), fmt(m["mp_est"]), fmt(m["bp_est"]),
+            say(m["name"]), fmt(m["mol_wt"]), fmt(m["mp_est"]), fmt(m["bp_est"]),
             fmt(m["vp_mmhg"], 4), m.get("reaction_class") or "—"))
 
     L += ["", "## 자료 B — 반응 온도에서의 물질 상태", "",
-          "| 분자 | 단계 | 예측 용매 | 반응 온도 | 온도 근거 | 녹는점 | 상태 |",
+          "| 물질 | 단계 | 예측 용매 | 반응 온도 | 온도 근거 | 녹는점 | 상태 |",
           "|---|---|---|---|---|---|---|"]
     for x in sorted(rows, key=lambda z: z["molecule"]):
         L.append("| %s | %s | %s | %s도 | %s | %s | %s |" % (
-            x["molecule"], x["step"] or "—", x.get("solvent_name") or "—",
+            say(x["molecule"]), x["step"] or "—", x.get("solvent_name") or "—",
             fmt(x.get("reaction_temp_c"), 0), x.get("temp_source") or "—",
             fmt(x["mp_est"], 0), x["state"]))
 
@@ -137,8 +153,8 @@ def episuite_notes(props, rows):
     if vol:
         v = vol[0]
         L += ["### 1. 휘발성 반응물과 고체 반응물을 함께 가열하는 단계가 있다", "",
-              "%s 가 참여하는 %s 단계에서, 이 물질의 상온 증기압은 %.4f mmHg 로"
-              % (v["molecule"], v["step"], v["vp_mmhg"]),
+              "%s 가 참여하는 단계에서, 이 물질의 상온 증기압은 %.4f mmHg 로"
+              % (say(v["molecule"]), v["vp_mmhg"]),
               "12종 중 가장 크다. 나머지 대부분은 소수점 넷째 자리까지 0이다.",
               "같은 단계의 짝 반응물은 녹는점이 반응 온도보다 훨씬 높아 고체로",
               "남는다. 가열하면 한쪽은 기상으로 빠져나가려 하고 다른 쪽은 녹지",
@@ -158,11 +174,11 @@ def episuite_notes(props, rows):
         L += ["### 3. 두 조건 모델이 상충하는 단계가 있다", "",
               "ASKCOS 가 예측한 반응 온도가 Parrot 이 제시한 용매의 끓는점보다",
               "높은 경우가 **%d건** 있었다. 상압에서는 양립할 수 없는 조건이다." % len(conf),
-              "", "| 분자 | 단계 | Parrot 용매(끓는점) | ASKCOS 예측 온도 |",
+              "", "| 물질 | 단계 | Parrot 용매(끓는점) | ASKCOS 예측 온도 |",
               "|---|---|---|---|"]
         for r in conf:
             L.append("| %s | %s | %s (%.0f도) | %.0f도 |" % (
-                r["molecule"], r["step"], r["solvent_name"],
+                say(r["molecule"]), r["step"], r["solvent_name"],
                 r["reflux_c"], r["askcos_temp_c"]))
         L += ["", "밀폐 가열을 전제한 것이거나, 두 모델 중 하나가 틀린 것이다.",
               "어느 쪽이든 **이 단계는 조건을 그대로 쓰면 안 되고 실험자가",
@@ -196,6 +212,8 @@ def main():
     ap.add_argument("--results", default="results")
     a = ap.parse_args()
     md = os.path.join(a.results, "_models")
+    global LABELS
+    LABELS = load_labels()
 
     ak, pa = load(os.path.join(md, "askcos_conditions.json")), load(
         os.path.join(md, "parrot_conditions.json"))

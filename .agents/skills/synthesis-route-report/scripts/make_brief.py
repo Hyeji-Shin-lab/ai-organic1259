@@ -161,7 +161,12 @@ OUTLINE = """## 분량 설계 — 모든 내용을 20쪽 안에 담는다
    단계별 통합 표는 핵심 행만 추려 싣는다(최대 12행). 네 모델이 같은
    방향을 가리키는 지점과 어긋나는 지점, 권장 경로와 근거, 예상되는
    실험적 병목, 실험 착수 시 우선 확인 사항.
-7. **AI 모델의 성능 및 한계점** — 문헌 실측값과의 대조를 반드시 포함하고,
+7. **AI 모델의 성능 및 한계점** — 아래 **세 가지를 모두** 다룬다.
+   첫째, **ASKCOS GRAPH 모델의 분자 크기 한계.** 원자 수가 많은 분자에서
+   `IndexError: index 65 is out of bounds` 로 서버가 500 오류를 냈고, 34건 중
+   17건이 여기 해당하여 FP 모델로 전환해야 했다. 공지가 요구하는 "예측이
+   실패한 경우" 의 대표 사례이므로 **생략하지 말 것.**
+   둘째, 문헌 실측값과의 대조를 반드시 포함하고,
    예측을 보고된 수율·조건과 나란히 놓아 정량적으로 평가한다. 재현 과정에서
    겪은 장벽(환경 노후화, 라이브러리 세대 차이, 파이썬 환경 의존성)도
    다룬다. 실패 물질과 성공 물질의 구조적 차이를 표로 대비한다(최대 8행).
@@ -202,6 +207,55 @@ MODELS_TABLE = """## 사용 모델 정보 (이 표를 보고서에 그대로 수
 미실행 모델(Synthex, ASKCOS)은 한계점 절에 사유와 함께 기록할 것.
 Parrot 은 조건 예측에 실제로 사용하였으므로, 사용하지 못했다고 서술하지 말 것.
 """
+
+
+
+
+# 조건 예측 모델은 용매·시약을 SMILES 로 돌려준다. 그대로 보고서에 실으면
+# 잘못 읽힌다. 예를 들어 "CO" 는 SMILES 로 메탄올(CH3OH)인데 화학식으로
+# 읽으면 일산화탄소가 된다. 아래 표로 이름을 함께 붙인다.
+REAGENT_NAMES = {
+    "CO": "메탄올", "CCO": "에탄올", "O": "물", "ClCCl": "다이클로로메테인",
+    "ClC(Cl)Cl": "클로로폼", "ClC(Cl)(Cl)Cl": "사염화탄소",
+    "C1CCOC1": "테트라하이드로퓨란", "C1COCCO1": "1,4-다이옥세인",
+    "CCOCC": "다이에틸 에터", "COCCOC": "1,2-다이메톡시에테인",
+    "CN(C)C=O": "N,N-다이메틸폼아마이드", "CN1CCCC1=O": "N-메틸-2-피롤리돈",
+    "CS(C)=O": "다이메틸설폭사이드", "CC#N": "아세토나이트릴",
+    "CC(=O)O": "아세트산", "CC(=O)OC(C)=O": "아세트산 무수물",
+    "c1ccncc1": "피리딘", "Cc1ccccc1": "톨루엔", "Cc1ccccc1C": "o-자일렌",
+    "CCOC(C)=O": "에틸 아세테이트", "CC(C)=O": "아세톤", "CC(C)O": "아이소프로판올",
+    "N": "암모니아", "Cl": "염화수소", "O=C(O)O": "탄산",
+    "[OH-].[Na+]": "수산화 소듐", "[Na+].[OH-]": "수산화 소듐",
+    "O=C([O-])[O-].[Na+].[Na+]": "탄산 소듐", "O=C([O-])[O-].[K+].[K+]": "탄산 포타슘",
+    "CCN(CC)CC": "트라이에틸아민", "CC(C)(C)[O-].[K+]": "포타슘 tert-뷰톡사이드",
+    "[H-].[Na+]": "수소화 소듐", "O=S(=O)(O)O": "황산",
+}
+
+
+def chem_name(smiles):
+    """SMILES 에 알려진 이름이 있으면 '이름 (SMILES)' 로, 없으면 SMILES 그대로."""
+    if not smiles:
+        return "—"
+    nm = REAGENT_NAMES.get(smiles)
+    return ("%s (`%s`)" % (nm, smiles)) if nm else ("`%s`" % smiles)
+
+
+_LABELS = None
+
+
+def say(name):
+    """mol_NN 같은 내부 식별자를 보고서에 쓸 수 있는 화학적 표현으로 바꾼다."""
+    global _LABELS
+    if _LABELS is None:
+        path = os.path.join("targets", "molecule_labels.json")
+        try:
+            with open(path, encoding="utf-8") as fh:
+                _LABELS = json.load(fh)
+        except Exception:
+            _LABELS = {}
+    key = str(name).replace(".mop", "").replace(".out", "").replace(".png", "")
+    v = _LABELS.get(key)
+    return ("%s (%s)" % (v["label"], key)) if v else name
 
 
 def build(results_dir: str) -> str:
@@ -369,6 +423,7 @@ def build(results_dir: str) -> str:
 
     for r in mop.get("records", []):
         base = r["file"].replace(".out", "")
+        base_label = say(base)
         site = r.get("reaction_site")
         for tag in mol_steps.get(base, []):
             e = slot(tag)
@@ -404,7 +459,8 @@ def build(results_dir: str) -> str:
                 cp = st.get("conditions_parrot") or []
                 top = cp[0] if cp else {}
                 cond = ", ".join(x for x in [
-                    top.get("catalyst"), top.get("solvent1"), top.get("reagent1")] if x)
+                    chem_name(top.get("catalyst")), chem_name(top.get("solvent1")),
+                    chem_name(top.get("reagent1"))] if x and x != "—")
                 mo = extra.get("mopac") or []
                 charges = [m["site_charge"] for m in mo if m.get("site_charge") is not None]
                 lumos = [m["lumo"] for m in mo if m.get("lumo") is not None]
@@ -473,9 +529,9 @@ def build(results_dir: str) -> str:
             L.append("| 순위 | 촉매 | 용매1 | 용매2 | 시약1 | 점수 |")
             L.append("|---|---|---|---|---|---|")
             for c in item["conditions"]:
-                L.append(f"| {c['rank']} | {c.get('catalyst') or '—'} | "
-                         f"{c.get('solvent1') or '—'} | {c.get('solvent2') or '—'} | "
-                         f"{c.get('reagent1') or '—'} | {c.get('score')} |")
+                L.append(f"| {c['rank']} | {chem_name(c.get('catalyst'))} | "
+                         f"{chem_name(c.get('solvent1'))} | {chem_name(c.get('solvent2'))} | "
+                         f"{chem_name(c.get('reagent1'))} | {c.get('score')} |")
             L.append("")
             shown += 1
             if shown >= 10:
@@ -539,7 +595,7 @@ def build(results_dir: str) -> str:
         L.append("| 파일 | 원자 수 | 생성 엔탈피(kcal/mol) | HOMO(eV) | LUMO(eV) | 간격(eV) |")
         L.append("|---|---|---|---|---|---|")
         for r in recs:
-            L.append(f"| {r['file']} | {r.get('n_atoms_parsed', '—')} | "
+            L.append(f"| {say(r['file'])} | {r.get('n_atoms_parsed', '—')} | "
                      f"{r.get('heat_of_formation_kcal', '—')} | "
                      f"{r.get('homo_ev', '—')} | {r.get('lumo_ev', '—')} | "
                      f"{r.get('gap_ev', '—')} |")
@@ -555,7 +611,7 @@ def build(results_dir: str) -> str:
             L.append("|---|---|---|---|---|")
             for r in sites:
                 st = r["reaction_site"]
-                L.append(f"| {r['file']} | {st['halogen']} | "
+                L.append(f"| {say(r['file'])} | {st['halogen']} | "
                          f"{st['carbon_charge']:+.4f} | {r.get('lumo_ev', '—')} | "
                          f"{r.get('predicted_yield', '—')}% |")
             L.append("")
@@ -586,12 +642,12 @@ def build(results_dir: str) -> str:
                      "반응 자리는 반응식과 대조하여 **실제로 소비되는 자리**만 인정하였다 "
                      "(골격에 구경꾼으로 붙은 할로젠은 제외).")
             L.append("")
-            L.append("| 파일 | 반응 자리 | 역할 | SASA(Å²) | 4Å 내 | 6Å 내 | 해당 단계 예측 수율 |")
+            L.append("| 물질 | 반응 자리 | 역할 | SASA(Å²) | 4Å 내 | 6Å 내 | 해당 단계 예측 수율 |")
             L.append("|---|---|---|---|---|---|---|")
             for r in sorted(sites, key=lambda x: x["accessibility"]["heavy_atoms_within_6A"]):
                 a = r["accessibility"]
                 st = r["reaction_site"]
-                L.append(f"| {r['file']} | {st['label']} | {st['role']} | "
+                L.append(f"| {say(r['file'])} | {st['label']} | {st['role']} | "
                          f"{a['sasa_reaction_carbon']} | {a['heavy_atoms_within_4A']} | "
                          f"{a['heavy_atoms_within_6A']} | "
                          f"{r.get('predicted_yield', '—')}% |")
@@ -604,9 +660,9 @@ def build(results_dir: str) -> str:
             L.append("")
             L.append("보고서에 넣을 그림 (경로는 report/ 기준):")
             L.append("")
-            L.append("- `mol_06.png` — 트인 반응 자리. 브로민이 분자 바깥으로 돌출되어 "
+            L.append("- `mol_06.png` (" + say("mol_06") + ") — 트인 반응 자리. 브로민이 분자 바깥으로 돌출되어 "
                      "어느 방향에서도 접근 가능하다 (6 Å 내 6개).")
-            L.append("- `mol_12.png` — 막힌 반응 자리. 붕소가 피나콜 에스터의 산소 두 개 "
+            L.append("- `mol_12.png` (" + say("mol_12") + ") — 막힌 반응 자리. 붕소가 피나콜 에스터의 산소 두 개 "
                      "사이에 끼어 있고 메틸기와 아이소프로필기가 위아래를 덮는다 "
                      "(6 Å 내 18개).")
             L.append("")
