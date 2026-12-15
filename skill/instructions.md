@@ -34,50 +34,91 @@ tools: [shell, read, write]
 
 ## 사용법
 
-### 1. 새로운 물질의 합성 정보를 예측할 때
+사용자가 물질 정보(이름과 SMILES)를 주면 아래 순서로 처리한다.
+
+### 1단계 — 예측 실행 (명령 한 번)
 
 ```bash
-%PY% .agents/skills/synthesis-route-report/scripts/pipeline.py \
-     --name <물질명> --smiles "<SMILES>" \
-     --outdir results \
-     --n-routes 3 --time-limit 300 --iteration-limit 500
+%PY% run_project.py --name <물질명> --smiles "<SMILES>"
 ```
 
-산출율 모델이 아직 학습되지 않았으면 최초 1회 다음을 먼저 실행한다.
+이 명령 하나가 다음을 모두 수행한다.
 
-```bash
-%PY% .agents/skills/synthesis-route-report/scripts/yield_drfp.py --validate
-```
+1. `config.yml` 확인, 없으면 데이터 폴더를 탐색해 자동 생성
+2. 산출율 모델 확인, 없으면 공개 고속실험 데이터로 학습
+3. 합성 경로 예측 + 반응 유형 분류 + 조건 + 산출율
+4. 조건 예측 모델 입력 파일 생성
+5. 결과 통합 요약 `results/FINDINGS.md` 생성
+6. **보고서 작성 지시서 `report/BRIEF.md` 생성**
 
-### 2. 결과를 하나로 모을 때
+여러 물질이면 `--name/--smiles` 대신 `--targets targets/targets.json` 을 쓴다.
+실행이 끝나면 어느 단계가 성공하고 실패했는지 요약이 출력된다.
+실패한 단계가 있어도 나머지는 계속 진행되며, 그 기록은 보고서의 한계점 자료가 된다.
 
-```bash
-%PY% .agents/skills/synthesis-route-report/scripts/collect_findings.py --results results
-```
+### 2단계 — 보고서 작성
 
-`results/FINDINGS.md`가 만들어진다. **보고서 작성의 1차 자료다.**
+`report/BRIEF.md` 를 처음부터 끝까지 읽는다. 그 파일 하나에
+목차, 절별 목표 분량, 문체 규칙, 모든 수치, 그림 경로, 반응 분류 근거,
+조건 예측 결과, 양자 계산 결과, 한계점 근거가 모두 들어 있다.
+**다른 파일을 더 읽을 필요가 없다.**
 
-### 3. 보고서를 작성할 때
-
-`results/FINDINGS.md`와 각 물질의 `results/<물질명>/summary.md`를 모두 읽고,
-`report/report.md`에 한국어 마크다운으로 작성한다.
-목차는 `references/report_outline.md`, 문체는 `skill.md` 4절을 따른다.
-
+그 내용을 바탕으로 `report/report.md` 에 한국어 보고서를 쓴다.
 그림은 `results/` 기준 상대 경로로 넣는다.
 
 ```markdown
-![아베마시클립의 화학 구조](abemaciclib-literature/target.png)
+![아베마시클립의 화학 구조](abemaciclib/target.png)
 ```
 
-### 4. docx로 변환할 때
+### 3단계 — docx 변환
 
 ```bash
-%PY% .agents/skills/synthesis-route-report/scripts/make_report.py \
-     --md report/report.md --out "report/보고서.docx" \
-     --figures-root results --max-pages 20
+%PY% skill/scripts/make_report.py --md report/report.md ^
+     --out "report/보고서.docx" --figures-root results --max-pages 20
 ```
 
+그림 삽입·캡션 번호·표 서식·분량 점검은 이 스크립트가 처리한다.
+"찾지 못한 그림" 경고가 나오면 경로를 고쳐 다시 실행한다.
+
 ---
+
+## 선택 단계 (별도 환경이 필요)
+
+아래는 `run_project.py` 에 포함되지 않는다. 각각 다른 파이썬 환경을 요구하기
+때문이다. 사용자가 요청하거나 환경이 갖춰져 있을 때만 수행한다.
+
+### 조건 예측 모델 본 실행 (Parrot)
+
+Parrot 은 Python 3.7 시기의 코드라 최신 환경에서 동작하지 않는다.
+`tools/requirements_parrot37.txt` 로 Python 3.8 전용 환경을 만든 뒤 실행한다.
+
+```bash
+<python38> tools/parrot_run_cpu.py --input parrot_input.txt ^
+    --output results/_models/parrot_conditions.csv
+<python38> skill/scripts/merge_parrot.py --csv results/_models/parrot_conditions.csv ^
+    --map parrot_input.txt.map.json --results results
+```
+
+### 산출율 두 번째 모델 (Yield-BERT)
+
+```bash
+<python38> skill/scripts/yield_bert.py --checkpoint-root <rxn_yields trained_models> ^
+    --results results --out results/_models/yield_bert_predictions.json
+```
+
+### 양자 계산 (MOPAC)
+
+```bash
+%PY% skill/scripts/make_mopac.py --results results --outdir mopac
+cd mopac && for %f in (*.mop) do mopac %f
+%PY% skill/scripts/parse_mopac.py --mopac mopac ^
+    --out results/_models/mopac_analysis.json
+```
+
+선택 단계를 수행한 뒤에는 **지시서를 다시 만들어야** 그 결과가 반영된다.
+
+```bash
+%PY% skill/scripts/make_brief.py --results results --out report/BRIEF.md
+```
 
 ## 반드시 지킬 것
 

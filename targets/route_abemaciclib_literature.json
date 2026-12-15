@@ -1,6 +1,7 @@
 {
-  "source": "문헌 보고 수렴형 경로 (사람이 입력 — AI 예측 아님)",
-  "note": "아베마시클립의 보고된 합성은 보론산 에스터를 쓰는 Suzuki 크로스 커플링에 이어 팔라듐 촉매 Buchwald-Hartwig 아민화로 피리미딘 고리와 C-N 결합을 형성한다. AI 예측 경로와의 비교 기준으로 사용한다.",
+  "source": "문헌 보고 공정 경로 (사람이 입력 — AI 예측 아님)",
+  "note": "아베마시클립의 보고된 합성은 2,4-다이클로로피리미딘의 4번 위치 염소와 보론산 에스터의 Suzuki 커플링으로 시작하여, 6-아미노니코틴알데하이드와의 Pd 촉매 Buchwald-Hartwig 아민화로 C-N 결합을 형성하고, 마지막에 N-에틸피페라진과의 환원적 아민화(Leuckart-Wallach 조건)로 완결된다. AI 예측 경로와의 비교 기준으로 사용한다.",
+  "reference": "Tetrahedron Letters, A synthesis of abemaciclib utilizing a Leuckart-Wallach reaction; Molecules 2024, 29, 3029 (Scheme 3)",
   "starting_materials": [
     "CC1(C)OB(c2cc(F)c3nc(C)n(C(C)C)c3c2)OC1(C)C",
     "Clc1ncc(F)c(Cl)n1",
@@ -10,15 +11,15 @@
   "steps": [
     {
       "rxn_smiles": "CC1(C)OB(c2cc(F)c3nc(C)n(C(C)C)c3c2)OC1(C)C.Clc1ncc(F)c(Cl)n1>>Clc1ncc(F)c(-c2cc(F)c3nc(C)n(C(C)C)c3c2)n1",
-      "note": "1단계: 벤즈이미다졸 보로네이트와 2,4-다이클로로-5-플루오로피리미딘의 Suzuki-Miyaura 커플링. C4 위치가 선택적으로 반응하고 C2의 염소는 다음 단계의 이탈기로 남는다."
+      "note": "1단계 (Suzuki-Miyaura 커플링): 벤즈이미다졸 보론산 에스터(ABEM-001)와 2,4-다이클로로-5-플루오로피리미딘(ABEM-002). 4번 위치 염소가 선택적으로 반응하여 비아릴 중간체(ABEM-003)를 주고, 2번 위치 염소는 다음 단계의 이탈기로 남는다."
     },
     {
-      "rxn_smiles": "O=Cc1ccc(N)nc1.CCN1CCNCC1>>CCN1CCN(Cc2ccc(N)nc2)CC1",
-      "note": "2단계: 6-아미노니코틴알데하이드와 1-에틸피페라진의 환원적 아민화로 아미노피리딘 조각을 만든다."
+      "rxn_smiles": "Clc1ncc(F)c(-c2cc(F)c3nc(C)n(C(C)C)c3c2)n1.O=Cc1ccc(N)nc1>>O=Cc1ccc(Nc2ncc(F)c(-c3cc(F)c4nc(C)n(C(C)C)c4c3)n2)nc1",
+      "note": "2단계 (Buchwald-Hartwig 아민화): 비아릴 중간체(ABEM-003)와 6-아미노니코틴알데하이드(ABEM-004)의 Pd 촉매 C-N 결합 형성으로 알데하이드 중간체(ABEM-005)를 얻는다. 피리미딘 2번 위치가 고리 질소의 ortho에 해당하여 SNAr 경로도 경쟁적으로 가능하다."
     },
     {
-      "rxn_smiles": "CCN1CCN(Cc2ccc(N)nc2)CC1.Clc1ncc(F)c(-c2cc(F)c3nc(C)n(C(C)C)c3c2)n1>>CCN1CCN(Cc2ccc(Nc3ncc(F)c(-c4cc(F)c5nc(C)n(C(C)C)c5c4)n3)nc2)CC1",
-      "note": "3단계: 두 조각을 C-N 결합으로 잇는 수렴 단계. 피리미딘 C2 염소가 고리 질소의 ortho 위치에 있어 SNAr가 가능하며, 문헌 공정에서는 Pd 촉매 Buchwald-Hartwig 아민화도 함께 검토되었다."
+      "rxn_smiles": "O=Cc1ccc(Nc2ncc(F)c(-c3cc(F)c4nc(C)n(C(C)C)c4c3)n2)nc1.CCN1CCNCC1>>CCN1CCN(Cc2ccc(Nc3ncc(F)c(-c4cc(F)c5nc(C)n(C(C)C)c5c4)n3)nc2)CC1",
+      "note": "3단계 (환원적 아민화): 알데하이드 중간체(ABEM-005)와 N-에틸피페라진(ABEM-006). 문헌에서는 Leuckart-Wallach 조건을 사용하며, 반응 중 생성되는 물을 트라이메틸 오쏘폼에이트로 제거하여 반응을 완결시킨 것이 핵심이다."
     }
   ]
 }

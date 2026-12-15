@@ -60,18 +60,18 @@
 
 ### abemaciclib-literature
 
-- 경로 출처: 사람 입력 경로 (문헌 보고 수렴형 경로 (사람이 입력 — AI 예측 아님)) (상태 ok)
+- 경로 출처: 사람 입력 경로 (문헌 보고 공정 경로 (사람이 입력 — AI 예측 아님)) (상태 ok)
 - 대상 물질 구조 이미지: `abemaciclib-literature/target.png`
 
-**경로 1** — 3단계, 산출율 모델 적용 2/3 (67%), 적용 단계 기준 총수율 추정 16.42%
+**경로 1** — 3단계, 산출율 모델 적용 2/3 (67%), 적용 단계 기준 총수율 추정 16.12%
 
 | 단계 | 반응 유형 | 분류 신뢰도 | 산출율 | 예측 출처 | 반응식 그림 |
 |---|---|---|---|---|---|
 | 1 | Suzuki–Miyaura 크로스 커플링 | high | 20.4% | drfp_xgboost/ok | `abemaciclib-literature/route_1/step_01.png` |
-| 2 | 환원적 아민화 | high | 예측 미수행 | rxn_yields/skipped | `abemaciclib-literature/route_1/step_02.png` |
-| 3 | 친핵성 방향족 치환(SNAr) — Buchwald–Hartwig 아민화와 경쟁 | medium | 80.5% | drfp_xgboost/ok | `abemaciclib-literature/route_1/step_03.png` |
+| 2 | 친핵성 방향족 치환(SNAr) — Buchwald–Hartwig 아민화와 경쟁 | medium | 79.0% | drfp_xgboost/ok | `abemaciclib-literature/route_1/step_02.png` |
+| 3 | 환원적 아민화 | high | 예측 미수행 | rxn_yields/skipped | `abemaciclib-literature/route_1/step_03.png` |
 
-조건 스크리닝 (단계 3): 리간드·염기 조합 12종에 대해 예측한 결과 최고 80.5%, 중앙값 50.0%, 최저 27.1%. 최고 수율 조합의 염기는 `CN1CCCN2C1=NCCC2`이다.
+조건 스크리닝 (단계 2): 리간드·염기 조합 12종에 대해 예측한 결과 최고 79.0%, 중앙값 49.2%, 최저 27.1%. 최고 수율 조합의 염기는 `CN1CCCN2C1=NCCC2`이다.
 
 ### losartan
 

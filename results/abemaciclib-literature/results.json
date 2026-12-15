@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at": "2026-12-14T16:26:09",
+    "generated_at": "2026-12-15T15:05:02",
     "platform": "Windows-10-10.0.26300-SP0",
     "python": "3.11.9",
     "device": "CPU (CUDA 비활성화)",
@@ -20,7 +20,7 @@
       "cuda_available": false,
       "gpu_name": ""
     },
-    "total_runtime_s": 1.93
+    "total_runtime_s": 4.94
   },
   "target": {
     "name": "abemaciclib-literature",
@@ -44,7 +44,7 @@
   "stages": {
     "route": {
       "stage": "route",
-      "backend": "사람 입력 경로 (문헌 보고 수렴형 경로 (사람이 입력 — AI 예측 아님))",
+      "backend": "사람 입력 경로 (문헌 보고 공정 경로 (사람이 입력 — AI 예측 아님))",
       "status": "ok",
       "data": {
         "routes": [
@@ -62,20 +62,20 @@
                 ],
                 "rxn_smiles": "CC1(C)OB(c2cc(F)c3nc(C)n(C(C)C)c3c2)OC1(C)C.Clc1ncc(F)c(Cl)n1>>Clc1ncc(F)c(-c2cc(F)c3nc(C)n(C(C)C)c3c2)n1",
                 "metadata": {
-                  "note": "1단계: 벤즈이미다졸 보로네이트와 2,4-다이클로로-5-플루오로피리미딘의 Suzuki-Miyaura 커플링. C4 위치가 선택적으로 반응하고 C2의 염소는 다음 단계의 이탈기로 남는다."
+                  "note": "1단계 (Suzuki-Miyaura 커플링): 벤즈이미다졸 보론산 에스터(ABEM-001)와 2,4-다이클로로-5-플루오로피리미딘(ABEM-002). 4번 위치 염소가 선택적으로 반응하여 비아릴 중간체(ABEM-003)를 주고, 2번 위치 염소는 다음 단계의 이탈기로 남는다."
                 }
               },
               {
                 "step_no": 2,
                 "depth": 0,
-                "product": "CCN1CCN(Cc2ccc(N)nc2)CC1",
+                "product": "O=Cc1ccc(Nc2ncc(F)c(-c3cc(F)c4nc(C)n(C(C)C)c4c3)n2)nc1",
                 "reactants": [
-                  "O=Cc1ccc(N)nc1",
-                  "CCN1CCNCC1"
+                  "Clc1ncc(F)c(-c2cc(F)c3nc(C)n(C(C)C)c3c2)n1",
+                  "O=Cc1ccc(N)nc1"
                 ],
-                "rxn_smiles": "O=Cc1ccc(N)nc1.CCN1CCNCC1>>CCN1CCN(Cc2ccc(N)nc2)CC1",
+                "rxn_smiles": "Clc1ncc(F)c(-c2cc(F)c3nc(C)n(C(C)C)c3c2)n1.O=Cc1ccc(N)nc1>>O=Cc1ccc(Nc2ncc(F)c(-c3cc(F)c4nc(C)n(C(C)C)c4c3)n2)nc1",
                 "metadata": {
-                  "note": "2단계: 6-아미노니코틴알데하이드와 1-에틸피페라진의 환원적 아민화로 아미노피리딘 조각을 만든다."
+                  "note": "2단계 (Buchwald-Hartwig 아민화): 비아릴 중간체(ABEM-003)와 6-아미노니코틴알데하이드(ABEM-004)의 Pd 촉매 C-N 결합 형성으로 알데하이드 중간체(ABEM-005)를 얻는다. 피리미딘 2번 위치가 고리 질소의 ortho에 해당하여 SNAr 경로도 경쟁적으로 가능하다."
                 }
               },
               {
@@ -83,12 +83,12 @@
                 "depth": 0,
                 "product": "CCN1CCN(Cc2ccc(Nc3ncc(F)c(-c4cc(F)c5nc(C)n(C(C)C)c5c4)n3)nc2)CC1",
                 "reactants": [
-                  "CCN1CCN(Cc2ccc(N)nc2)CC1",
-                  "Clc1ncc(F)c(-c2cc(F)c3nc(C)n(C(C)C)c3c2)n1"
+                  "O=Cc1ccc(Nc2ncc(F)c(-c3cc(F)c4nc(C)n(C(C)C)c4c3)n2)nc1",
+                  "CCN1CCNCC1"
                 ],
-                "rxn_smiles": "CCN1CCN(Cc2ccc(N)nc2)CC1.Clc1ncc(F)c(-c2cc(F)c3nc(C)n(C(C)C)c3c2)n1>>CCN1CCN(Cc2ccc(Nc3ncc(F)c(-c4cc(F)c5nc(C)n(C(C)C)c5c4)n3)nc2)CC1",
+                "rxn_smiles": "O=Cc1ccc(Nc2ncc(F)c(-c3cc(F)c4nc(C)n(C(C)C)c4c3)n2)nc1.CCN1CCNCC1>>CCN1CCN(Cc2ccc(Nc3ncc(F)c(-c4cc(F)c5nc(C)n(C(C)C)c5c4)n3)nc2)CC1",
                 "metadata": {
-                  "note": "3단계: 두 조각을 C-N 결합으로 잇는 수렴 단계. 피리미딘 C2 염소가 고리 질소의 ortho 위치에 있어 SNAr가 가능하며, 문헌 공정에서는 Pd 촉매 Buchwald-Hartwig 아민화도 함께 검토되었다."
+                  "note": "3단계 (환원적 아민화): 알데하이드 중간체(ABEM-005)와 N-에틸피페라진(ABEM-006). 문헌에서는 Leuckart-Wallach 조건을 사용하며, 반응 중 생성되는 물을 트라이메틸 오쏘폼에이트로 제거하여 반응을 완결시킨 것이 핵심이다."
                 }
               }
             ],
@@ -197,15 +197,15 @@
               "predicted_yield": 20.4,
               "source": "DRFP + XGBoost (자체 학습 모델, Suzuki-Miyaura)",
               "input_format": "학습 형식 재현 — 학습 데이터에서 가장 흔한 조건 성분 9종을 반응물에 추가",
-              "runtime_s": 0.32
+              "runtime_s": 3.73
             },
             "error": null,
-            "runtime_s": 0.32,
+            "runtime_s": 3.74,
             "log": []
           },
           "figure": "route_1/step_01.png",
           "template_metadata": {
-            "note": "1단계: 벤즈이미다졸 보로네이트와 2,4-다이클로로-5-플루오로피리미딘의 Suzuki-Miyaura 커플링. C4 위치가 선택적으로 반응하고 C2의 염소는 다음 단계의 이탈기로 남는다."
+            "note": "1단계 (Suzuki-Miyaura 커플링): 벤즈이미다졸 보론산 에스터(ABEM-001)와 2,4-다이클로로-5-플루오로피리미딘(ABEM-002). 4번 위치 염소가 선택적으로 반응하여 비아릴 중간체(ABEM-003)를 주고, 2번 위치 염소는 다음 단계의 이탈기로 남는다."
           },
           "conditions_parrot": [
             {
@@ -239,119 +239,12 @@
         },
         {
           "step_no": 2,
-          "rxn_smiles": "O=Cc1ccc(N)nc1.CCN1CCNCC1>>CCN1CCN(Cc2ccc(N)nc2)CC1",
+          "rxn_smiles": "Clc1ncc(F)c(-c2cc(F)c3nc(C)n(C(C)C)c3c2)n1.O=Cc1ccc(N)nc1>>O=Cc1ccc(Nc2ncc(F)c(-c3cc(F)c4nc(C)n(C(C)C)c4c3)n2)nc1",
           "reactants": [
-            "O=Cc1ccc(N)nc1",
-            "CCN1CCNCC1"
+            "Clc1ncc(F)c(-c2cc(F)c3nc(C)n(C(C)C)c3c2)n1",
+            "O=Cc1ccc(N)nc1"
           ],
-          "product": "CCN1CCN(Cc2ccc(N)nc2)CC1",
-          "reaction_class": {
-            "name": "환원적 아민화",
-            "key": "reductive_amination",
-            "confidence": "high",
-            "yield_model_domain": "out_of_domain",
-            "evidence": [
-              "알데하이드 + 아민"
-            ],
-            "alternatives": [],
-            "notes": ""
-          },
-          "conditions": {
-            "stage": "conditions",
-            "backend": "rule_based_fallback",
-            "status": "fallback",
-            "data": {
-              "conditions": {
-                "catalyst": "-",
-                "ligand": "-",
-                "base": "아세트산 (촉매량)",
-                "solvent": "DCE, 메탄올 또는 THF",
-                "temperature_c": "0–25",
-                "atmosphere": "대기",
-                "basis": "NaBH(OAc)3 / NaBH3CN 환원적 아민화 표준 조건"
-              },
-              "reaction_class": {
-                "name": "환원적 아민화",
-                "key": "reductive_amination",
-                "confidence": "high",
-                "yield_model_domain": "out_of_domain",
-                "evidence": [
-                  "알데하이드 + 아민"
-                ],
-                "alternatives": [],
-                "notes": ""
-              }
-            },
-            "error": "PARROT_CMD 환경변수가 설정되지 않아 조건 예측 모델을 호출하지 않았습니다. 문헌 표준 조건표로 대체했습니다.",
-            "runtime_s": 0.0,
-            "log": []
-          },
-          "yield": {
-            "stage": "yield",
-            "backend": "rxn_yields",
-            "status": "skipped",
-            "data": {
-              "reaction_class": {
-                "name": "환원적 아민화",
-                "key": "reductive_amination",
-                "confidence": "high",
-                "yield_model_domain": "out_of_domain",
-                "evidence": [
-                  "알데하이드 + 아민"
-                ],
-                "alternatives": [],
-                "notes": ""
-              },
-              "domain": "out_of_domain",
-              "predicted_yield": null,
-              "reason": "학습 도메인(Buchwald–Hartwig / Suzuki–Miyaura) 밖의 반응"
-            },
-            "error": "이 단계는 산출율 모델의 학습 도메인에 속하지 않아 예측을 수행하지 않았습니다.",
-            "runtime_s": 0.0,
-            "log": []
-          },
-          "figure": "route_1/step_02.png",
-          "template_metadata": {
-            "note": "2단계: 6-아미노니코틴알데하이드와 1-에틸피페라진의 환원적 아민화로 아미노피리딘 조각을 만든다."
-          },
-          "conditions_parrot": [
-            {
-              "rank": "top-1",
-              "catalyst": null,
-              "solvent1": "ClCCl",
-              "solvent2": null,
-              "reagent1": "CC(=O)O[BH-](OC(C)=O)OC(C)=O.[Na+]",
-              "reagent2": null,
-              "score": -2.6074
-            },
-            {
-              "rank": "top-2",
-              "catalyst": null,
-              "solvent1": "CO",
-              "solvent2": null,
-              "reagent1": "CC(=O)O",
-              "reagent2": "[BH3-]C#N.[Na+]",
-              "score": -3.2039
-            },
-            {
-              "rank": "top-3",
-              "catalyst": null,
-              "solvent1": "ClCCl",
-              "solvent2": null,
-              "reagent1": "CC(=O)O",
-              "reagent2": "CC(=O)O[BH-](OC(C)=O)OC(C)=O.[Na+]",
-              "score": -3.2863
-            }
-          ]
-        },
-        {
-          "step_no": 3,
-          "rxn_smiles": "CCN1CCN(Cc2ccc(N)nc2)CC1.Clc1ncc(F)c(-c2cc(F)c3nc(C)n(C(C)C)c3c2)n1>>CCN1CCN(Cc2ccc(Nc3ncc(F)c(-c4cc(F)c5nc(C)n(C(C)C)c5c4)n3)nc2)CC1",
-          "reactants": [
-            "CCN1CCN(Cc2ccc(N)nc2)CC1",
-            "Clc1ncc(F)c(-c2cc(F)c3nc(C)n(C(C)C)c3c2)n1"
-          ],
-          "product": "CCN1CCN(Cc2ccc(Nc3ncc(F)c(-c4cc(F)c5nc(C)n(C(C)C)c5c4)n3)nc2)CC1",
+          "product": "O=Cc1ccc(Nc2ncc(F)c(-c3cc(F)c4nc(C)n(C(C)C)c4c3)n2)nc1",
           "reaction_class": {
             "name": "친핵성 방향족 치환(SNAr) — Buchwald–Hartwig 아민화와 경쟁",
             "key": "snar",
@@ -422,13 +315,13 @@
                 "notes": "생성물이 동일하여 SNAr와 Pd 촉매 Buchwald–Hartwig 아민화를 구조만으로 구분할 수 없습니다. 두 경로 모두 보고서에 제시하고, 산출율은 Buchwald–Hartwig 모델로 예측하되 전제 조건을 명시합니다."
               },
               "domain": "buchwald_hartwig",
-              "predicted_yield": 80.5,
+              "predicted_yield": 79.0,
               "source": "DRFP + XGBoost (자체 학습 모델, Buchwald-Hartwig)",
               "input_format": "학습 형식 재현 — 아릴할라이드·아민·Pd촉매·리간드·염기·첨가제 포함",
               "condition_screen": {
                 "n_conditions": 12,
-                "best_yield": 80.5,
-                "median_yield": 50.0,
+                "best_yield": 79.0,
+                "median_yield": 49.2,
                 "worst_yield": 27.1,
                 "best_ligand": "CC(C)C(C=C(C(C)C)C=C1C(C)C)=C1C2=C(P(C(C)(C)C)C(C)(C)C)C(OC)=CC=C2OC",
                 "best_base": "CN1CCCN2C1=NCCC2",
@@ -436,45 +329,152 @@
               },
               "identified": {
                 "aryl_halide": "Clc1ncc(F)c(-c2cc(F)c3nc(C)n(C(C)C)c3c2)n1",
-                "amine": "CCN1CCN(Cc2ccc(N)nc2)CC1"
+                "amine": "O=Cc1ccc(N)nc1"
               },
-              "runtime_s": 0.27
+              "runtime_s": 1.01
             },
             "error": null,
-            "runtime_s": 0.27,
+            "runtime_s": 1.01,
             "log": []
           },
-          "figure": "route_1/step_03.png",
+          "figure": "route_1/step_02.png",
           "template_metadata": {
-            "note": "3단계: 두 조각을 C-N 결합으로 잇는 수렴 단계. 피리미딘 C2 염소가 고리 질소의 ortho 위치에 있어 SNAr가 가능하며, 문헌 공정에서는 Pd 촉매 Buchwald-Hartwig 아민화도 함께 검토되었다."
+            "note": "2단계 (Buchwald-Hartwig 아민화): 비아릴 중간체(ABEM-003)와 6-아미노니코틴알데하이드(ABEM-004)의 Pd 촉매 C-N 결합 형성으로 알데하이드 중간체(ABEM-005)를 얻는다. 피리미딘 2번 위치가 고리 질소의 ortho에 해당하여 SNAr 경로도 경쟁적으로 가능하다."
           },
           "conditions_parrot": [
             {
               "rank": "top-1",
               "catalyst": null,
-              "solvent1": "CC(C)O",
+              "solvent1": "CN(C)C=O",
               "solvent2": null,
-              "reagent1": "Cl",
+              "reagent1": "[H-].[Na+]",
               "reagent2": null,
-              "score": -1.7119
+              "score": -2.2199
             },
             {
               "rank": "top-2",
               "catalyst": null,
-              "solvent1": "CCCCO",
+              "solvent1": "C1COCCO1",
               "solvent2": null,
-              "reagent1": "Cl",
-              "reagent2": null,
-              "score": -2.0769
+              "reagent1": "CC1(C)c2cccc(P(c3ccccc3)c3ccccc3)c2Oc2c(P(c3ccccc3)c3ccccc3)cccc21",
+              "reagent2": "O=C([O-])[O-].[Cs+].[Cs+]",
+              "score": -2.3994
             },
             {
               "rank": "top-3",
               "catalyst": null,
-              "solvent1": "CO",
-              "solvent2": "ClCCl",
-              "reagent1": null,
+              "solvent1": "C1CCOC1",
+              "solvent2": null,
+              "reagent1": "[H-].[Na+]",
               "reagent2": null,
-              "score": -2.3304
+              "score": -3.2948
+            }
+          ]
+        },
+        {
+          "step_no": 3,
+          "rxn_smiles": "O=Cc1ccc(Nc2ncc(F)c(-c3cc(F)c4nc(C)n(C(C)C)c4c3)n2)nc1.CCN1CCNCC1>>CCN1CCN(Cc2ccc(Nc3ncc(F)c(-c4cc(F)c5nc(C)n(C(C)C)c5c4)n3)nc2)CC1",
+          "reactants": [
+            "O=Cc1ccc(Nc2ncc(F)c(-c3cc(F)c4nc(C)n(C(C)C)c4c3)n2)nc1",
+            "CCN1CCNCC1"
+          ],
+          "product": "CCN1CCN(Cc2ccc(Nc3ncc(F)c(-c4cc(F)c5nc(C)n(C(C)C)c5c4)n3)nc2)CC1",
+          "reaction_class": {
+            "name": "환원적 아민화",
+            "key": "reductive_amination",
+            "confidence": "high",
+            "yield_model_domain": "out_of_domain",
+            "evidence": [
+              "알데하이드 + 아민"
+            ],
+            "alternatives": [],
+            "notes": ""
+          },
+          "conditions": {
+            "stage": "conditions",
+            "backend": "rule_based_fallback",
+            "status": "fallback",
+            "data": {
+              "conditions": {
+                "catalyst": "-",
+                "ligand": "-",
+                "base": "아세트산 (촉매량)",
+                "solvent": "DCE, 메탄올 또는 THF",
+                "temperature_c": "0–25",
+                "atmosphere": "대기",
+                "basis": "NaBH(OAc)3 / NaBH3CN 환원적 아민화 표준 조건"
+              },
+              "reaction_class": {
+                "name": "환원적 아민화",
+                "key": "reductive_amination",
+                "confidence": "high",
+                "yield_model_domain": "out_of_domain",
+                "evidence": [
+                  "알데하이드 + 아민"
+                ],
+                "alternatives": [],
+                "notes": ""
+              }
+            },
+            "error": "PARROT_CMD 환경변수가 설정되지 않아 조건 예측 모델을 호출하지 않았습니다. 문헌 표준 조건표로 대체했습니다.",
+            "runtime_s": 0.0,
+            "log": []
+          },
+          "yield": {
+            "stage": "yield",
+            "backend": "rxn_yields",
+            "status": "skipped",
+            "data": {
+              "reaction_class": {
+                "name": "환원적 아민화",
+                "key": "reductive_amination",
+                "confidence": "high",
+                "yield_model_domain": "out_of_domain",
+                "evidence": [
+                  "알데하이드 + 아민"
+                ],
+                "alternatives": [],
+                "notes": ""
+              },
+              "domain": "out_of_domain",
+              "predicted_yield": null,
+              "reason": "학습 도메인(Buchwald–Hartwig / Suzuki–Miyaura) 밖의 반응"
+            },
+            "error": "이 단계는 산출율 모델의 학습 도메인에 속하지 않아 예측을 수행하지 않았습니다.",
+            "runtime_s": 0.0,
+            "log": []
+          },
+          "figure": "route_1/step_03.png",
+          "template_metadata": {
+            "note": "3단계 (환원적 아민화): 알데하이드 중간체(ABEM-005)와 N-에틸피페라진(ABEM-006). 문헌에서는 Leuckart-Wallach 조건을 사용하며, 반응 중 생성되는 물을 트라이메틸 오쏘폼에이트로 제거하여 반응을 완결시킨 것이 핵심이다."
+          },
+          "conditions_parrot": [
+            {
+              "rank": "top-1",
+              "catalyst": null,
+              "solvent1": "ClCCl",
+              "solvent2": null,
+              "reagent1": "CC(=O)O",
+              "reagent2": "CC(=O)O[BH-](OC(C)=O)OC(C)=O.[Na+]",
+              "score": -1.7626
+            },
+            {
+              "rank": "top-2",
+              "catalyst": null,
+              "solvent1": "ClCCl",
+              "solvent2": null,
+              "reagent1": "CC(=O)O[BH-](OC(C)=O)OC(C)=O.[Na+]",
+              "reagent2": null,
+              "score": -2.0101
+            },
+            {
+              "rank": "top-3",
+              "catalyst": null,
+              "solvent1": "C1CCOC1",
+              "solvent2": null,
+              "reagent1": "CC(=O)O",
+              "reagent2": "CC(=O)O[BH-](OC(C)=O)OC(C)=O.[Na+]",
+              "score": -2.6489
             }
           ]
         }
@@ -490,7 +490,7 @@
         ]
       },
       "overall_yield_estimate": {
-        "value_percent": 16.42,
+        "value_percent": 16.12,
         "basis": "산출율 예측에 성공한 2개 단계의 곱",
         "caveat": "도메인 밖 단계가 제외되었으므로 실제 총 수율의 상한에 해당합니다."
       },

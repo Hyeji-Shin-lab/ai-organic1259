@@ -1,0 +1,259 @@
+{
+  "n": 12,
+  "note": "좌표는 MOPAC PM7 최적화 구조. SASA 는 원자별 용매 접근 가능 표면적.",
+  "records": [
+    {
+      "file": "mol_01",
+      "smiles": "Cc1ccc(N)nc1",
+      "roles": [
+        "reactant"
+      ],
+      "reaction_class": "친핵성 방향족 치환(SNAr) — Buchwald–Hartwig 아민화와 경쟁",
+      "predicted_yield": 80.5,
+      "n_atoms": 16,
+      "pdb": "dsv/mol_01.pdb",
+      "sdf": "dsv/mol_01.sdf"
+    },
+    {
+      "file": "mol_02",
+      "smiles": "Clc1ncc(F)c(Cl)n1",
+      "roles": [
+        "reactant"
+      ],
+      "reaction_class": "Suzuki–Miyaura 크로스 커플링",
+      "predicted_yield": 20.4,
+      "n_atoms": 10,
+      "pdb": "dsv/mol_02.pdb",
+      "sdf": "dsv/mol_02.sdf",
+      "reaction_site": {
+        "label": "C-Cl",
+        "role": "친전자체 (할로젠 이탈)",
+        "carbon_atom_number": 2
+      },
+      "accessibility": {
+        "sasa_reaction_carbon": 6.991,
+        "sasa_leaving_group": 19.841,
+        "heavy_atoms_within_4A": 5,
+        "heavy_atoms_within_6A": 5,
+        "nearest_nonbonded_heavy_A": 2.292
+      }
+    },
+    {
+      "file": "mol_03",
+      "smiles": "Brc1ccccc1-c1nnn[nH]1",
+      "roles": [
+        "reactant"
+      ],
+      "reaction_class": "Suzuki–Miyaura 크로스 커플링",
+      "predicted_yield": 13.9,
+      "n_atoms": 17,
+      "pdb": "dsv/mol_03.pdb",
+      "sdf": "dsv/mol_03.sdf",
+      "reaction_site": {
+        "label": "C-Br",
+        "role": "친전자체 (할로젠 이탈)",
+        "carbon_atom_number": 2
+      },
+      "accessibility": {
+        "sasa_reaction_carbon": 8.17,
+        "sasa_leaving_group": 19.369,
+        "heavy_atoms_within_4A": 6,
+        "heavy_atoms_within_6A": 8,
+        "nearest_nonbonded_heavy_A": 2.398
+      }
+    },
+    {
+      "file": "mol_04",
+      "smiles": "CCN1CCN(Cc2ccc(N)nc2)CC1",
+      "roles": [
+        "reactant"
+      ],
+      "reaction_class": "친핵성 방향족 치환(SNAr) — Buchwald–Hartwig 아민화와 경쟁",
+      "predicted_yield": 80.5,
+      "n_atoms": 36,
+      "pdb": "dsv/mol_04.pdb",
+      "sdf": "dsv/mol_04.sdf"
+    },
+    {
+      "file": "mol_05",
+      "smiles": "OB(O)c1ccccc1-c1nnn[nH]1",
+      "roles": [
+        "reactant"
+      ],
+      "reaction_class": "Suzuki–Miyaura 크로스 커플링",
+      "predicted_yield": 14.2,
+      "n_atoms": 21,
+      "pdb": "dsv/mol_05.pdb",
+      "sdf": "dsv/mol_05.sdf",
+      "reaction_site": {
+        "label": "C-B",
+        "role": "붕소 친핵체 (Suzuki 커플링)",
+        "carbon_atom_number": 4
+      },
+      "accessibility": {
+        "sasa_reaction_carbon": 6.663,
+        "sasa_leaving_group": 5.119,
+        "heavy_atoms_within_4A": 8,
+        "heavy_atoms_within_6A": 10,
+        "nearest_nonbonded_heavy_A": 2.415
+      }
+    },
+    {
+      "file": "mol_06",
+      "smiles": "CCN1CCN(Cc2ccc(Br)nc2)CC1",
+      "roles": [
+        "reactant"
+      ],
+      "reaction_class": "친핵성 방향족 치환(SNAr) — Buchwald–Hartwig 아민화와 경쟁",
+      "predicted_yield": 86.8,
+      "n_atoms": 34,
+      "pdb": "dsv/mol_06.pdb",
+      "sdf": "dsv/mol_06.sdf",
+      "reaction_site": {
+        "label": "C-Br",
+        "role": "친전자체 (할로젠 이탈)",
+        "carbon_atom_number": 11
+      },
+      "accessibility": {
+        "sasa_reaction_carbon": 7.791,
+        "sasa_leaving_group": 20.612,
+        "heavy_atoms_within_4A": 3,
+        "heavy_atoms_within_6A": 6,
+        "nearest_nonbonded_heavy_A": 2.297
+      }
+    },
+    {
+      "file": "mol_07",
+      "smiles": "CCCCc1nc(Cl)c(CO)n1Cc1ccc(Br)cc1",
+      "roles": [
+        "reactant"
+      ],
+      "reaction_class": "Suzuki–Miyaura 크로스 커플링",
+      "predicted_yield": 14.2,
+      "n_atoms": 38,
+      "pdb": "dsv/mol_07.pdb",
+      "sdf": "dsv/mol_07.sdf",
+      "reaction_site": {
+        "label": "C-Br",
+        "role": "친전자체 (할로젠 이탈)",
+        "carbon_atom_number": 17
+      },
+      "accessibility": {
+        "sasa_reaction_carbon": 8.193,
+        "sasa_leaving_group": 20.71,
+        "heavy_atoms_within_4A": 3,
+        "heavy_atoms_within_6A": 9,
+        "nearest_nonbonded_heavy_A": 2.394
+      }
+    },
+    {
+      "file": "mol_08",
+      "smiles": "CCCCc1nc(Cl)c(CO)n1Cc1ccc(B(O)O)cc1",
+      "roles": [
+        "reactant"
+      ],
+      "reaction_class": "Suzuki–Miyaura 크로스 커플링",
+      "predicted_yield": 13.9,
+      "n_atoms": 42,
+      "pdb": "dsv/mol_08.pdb",
+      "sdf": "dsv/mol_08.sdf",
+      "reaction_site": {
+        "label": "C-B",
+        "role": "붕소 친핵체 (Suzuki 커플링)",
+        "carbon_atom_number": 17
+      },
+      "accessibility": {
+        "sasa_reaction_carbon": 6.356,
+        "sasa_leaving_group": 6.479,
+        "heavy_atoms_within_4A": 5,
+        "heavy_atoms_within_6A": 15,
+        "nearest_nonbonded_heavy_A": 2.409
+      }
+    },
+    {
+      "file": "mol_09",
+      "smiles": "Cc1nc2c(F)cc(-c3nc(Cl)ncc3F)cc2[nH]1",
+      "roles": [
+        "reactant"
+      ],
+      "reaction_class": "친핵성 방향족 치환(SNAr) — Buchwald–Hartwig 아민화와 경쟁",
+      "predicted_yield": 80.5,
+      "n_atoms": 26,
+      "pdb": "dsv/mol_09.pdb",
+      "sdf": "dsv/mol_09.sdf",
+      "reaction_site": {
+        "label": "C-Cl",
+        "role": "친전자체 (할로젠 이탈)",
+        "carbon_atom_number": 11
+      },
+      "accessibility": {
+        "sasa_reaction_carbon": 6.925,
+        "sasa_leaving_group": 19.844,
+        "heavy_atoms_within_4A": 5,
+        "heavy_atoms_within_6A": 9,
+        "nearest_nonbonded_heavy_A": 2.296
+      }
+    },
+    {
+      "file": "mol_10",
+      "smiles": "Cc1nc2c(F)cc(-c3nc(N)ncc3F)cc2n1C(C)C",
+      "roles": [
+        "reactant"
+      ],
+      "reaction_class": "친핵성 방향족 치환(SNAr) — Buchwald–Hartwig 아민화와 경쟁",
+      "predicted_yield": 86.8,
+      "n_atoms": 37,
+      "pdb": "dsv/mol_10.pdb",
+      "sdf": "dsv/mol_10.sdf"
+    },
+    {
+      "file": "mol_11",
+      "smiles": "Clc1ncc(F)c(-c2cc(F)c3nc(C)n(C(C)C)c3c2)n1",
+      "roles": [
+        "product",
+        "reactant"
+      ],
+      "reaction_class": "Suzuki–Miyaura 크로스 커플링",
+      "predicted_yield": 20.4,
+      "n_atoms": 35,
+      "pdb": "dsv/mol_11.pdb",
+      "sdf": "dsv/mol_11.sdf",
+      "reaction_site": {
+        "label": "C-Cl",
+        "role": "친전자체 (할로젠 이탈)",
+        "carbon_atom_number": 2
+      },
+      "accessibility": {
+        "sasa_reaction_carbon": 6.994,
+        "sasa_leaving_group": 19.869,
+        "heavy_atoms_within_4A": 5,
+        "heavy_atoms_within_6A": 9,
+        "nearest_nonbonded_heavy_A": 2.296
+      }
+    },
+    {
+      "file": "mol_12",
+      "smiles": "CC1(C)OB(c2cc(F)c3nc(C)n(C(C)C)c3c2)OC1(C)C",
+      "roles": [
+        "reactant"
+      ],
+      "reaction_class": "Suzuki–Miyaura 크로스 커플링",
+      "predicted_yield": 20.4,
+      "n_atoms": 47,
+      "pdb": "dsv/mol_12.pdb",
+      "sdf": "dsv/mol_12.sdf",
+      "reaction_site": {
+        "label": "C-B",
+        "role": "붕소 친핵체 (Suzuki 커플링)",
+        "carbon_atom_number": 6
+      },
+      "accessibility": {
+        "sasa_reaction_carbon": 6.682,
+        "sasa_leaving_group": 6.661,
+        "heavy_atoms_within_4A": 9,
+        "heavy_atoms_within_6A": 18,
+        "nearest_nonbonded_heavy_A": 2.376
+      }
+    }
+  ]
+}

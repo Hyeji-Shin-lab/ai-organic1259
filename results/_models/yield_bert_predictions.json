@@ -64,15 +64,15 @@
     {
       "target": "abemaciclib-literature",
       "route_id": 1,
-      "step_no": 3,
+      "step_no": 2,
       "domain": "buchwald_hartwig",
       "reaction_class": "친핵성 방향족 치환(SNAr) — Buchwald–Hartwig 아민화와 경쟁",
       "n_conditions": 12,
-      "yield_bert_best": 13.1,
-      "yield_bert_median": 6.0,
-      "yield_bert_worst": 2.7,
-      "drfp_xgboost_best": 80.5,
-      "difference": -67.4,
+      "yield_bert_best": 15.2,
+      "yield_bert_median": 6.9,
+      "yield_bert_worst": 1.5,
+      "drfp_xgboost_best": 79.0,
+      "difference": -63.8,
       "note": "두 모델 모두 동일한 조건 격자에서 최고값을 비교"
     },
     {
@@ -118,6 +118,6 @@
       "note": "두 모델 모두 동일한 조건 격자에서 최고값을 비교"
     }
   ],
-  "mean_abs_difference": 44.56,
+  "mean_abs_difference": 44.11,
   "max_abs_difference": 76.5
 }

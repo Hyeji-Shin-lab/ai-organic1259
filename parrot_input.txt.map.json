@@ -198,26 +198,26 @@
     ]
   },
   {
-    "rxn_smiles": "O=Cc1ccc(N)nc1.CCN1CCNCC1>>CCN1CCN(Cc2ccc(N)nc2)CC1",
+    "rxn_smiles": "Clc1ncc(F)c(-c2cc(F)c3nc(C)n(C(C)C)c3c2)n1.O=Cc1ccc(N)nc1>>O=Cc1ccc(Nc2ncc(F)c(-c3cc(F)c4nc(C)n(C(C)C)c4c3)n2)nc1",
     "occurrences": [
       {
         "target": "abemaciclib-literature",
         "route_id": 1,
         "step_no": 2,
-        "reaction_class": "환원적 아민화",
-        "yield_model_domain": "out_of_domain"
+        "reaction_class": "친핵성 방향족 치환(SNAr) — Buchwald–Hartwig 아민화와 경쟁",
+        "yield_model_domain": "buchwald_hartwig"
       }
     ]
   },
   {
-    "rxn_smiles": "CCN1CCN(Cc2ccc(N)nc2)CC1.Clc1ncc(F)c(-c2cc(F)c3nc(C)n(C(C)C)c3c2)n1>>CCN1CCN(Cc2ccc(Nc3ncc(F)c(-c4cc(F)c5nc(C)n(C(C)C)c5c4)n3)nc2)CC1",
+    "rxn_smiles": "O=Cc1ccc(Nc2ncc(F)c(-c3cc(F)c4nc(C)n(C(C)C)c4c3)n2)nc1.CCN1CCNCC1>>CCN1CCN(Cc2ccc(Nc3ncc(F)c(-c4cc(F)c5nc(C)n(C(C)C)c5c4)n3)nc2)CC1",
     "occurrences": [
       {
         "target": "abemaciclib-literature",
         "route_id": 1,
         "step_no": 3,
-        "reaction_class": "친핵성 방향족 치환(SNAr) — Buchwald–Hartwig 아민화와 경쟁",
-        "yield_model_domain": "buchwald_hartwig"
+        "reaction_class": "환원적 아민화",
+        "yield_model_domain": "out_of_domain"
       }
     ]
   },

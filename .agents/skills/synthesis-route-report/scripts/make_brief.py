@@ -58,11 +58,24 @@ OUTLINE = """## 목차와 분량 배분 (총 16~20쪽 목표, 상한 20쪽)
 5. 산출율 예측 결과 — 2.5쪽. **필수.** 단계별 예측값, 도메인 적용률,
    총수율 추정과 그 해석상 한계, 병목 단계 식별.
 6. 종합 결론 — 2쪽. **필수.** 각 절의 요약 반복이 아니라 통합 판단을 제시.
+   **자료 5(단계별 통합 표)를 반드시 싣고**, 네 모델이 같은 방향을 가리키는
+   지점과 어긋나는 지점을 짚을 것.
    권장 경로와 그 근거, 예상되는 실험적 병목, 실험 착수 시 우선 확인 사항,
    세 모델 결과가 일치하거나 충돌하는 지점.
-7. AI 모델의 성능 및 한계점 — 3.5쪽. **필수.** 아래 실패 기록을 근거로 구체적으로.
+7. AI 모델의 성능 및 한계점 — 3.5쪽. **필수.**
+   **자료 10(문헌 실측값과의 대조)을 반드시 포함한다.** 모델 예측을 실제
+   보고된 수율·조건과 나란히 놓고 정량적으로 평가할 것.
+   아래 자료 11(실행 환경과 재현 과정)의 내용을 반드시 포함한다.
+   모델 정확도뿐 아니라 **공개 모델을 현재 환경에서 재현할 때의 장벽**
+   (환경 노후화, 가중치 배포, 라이브러리 세대 차이)을 구체적으로 다룬다. 아래 실패 기록을 근거로 구체적으로.
    실패 물질과 성공 물질의 구조적 차이를 표로 대비할 것.
-8. 사용 모델 정보 — 0.5쪽. 아래 표 그대로 수록.
+8. 추가 분석 — 2.5쪽. 아래 자료를 사용한다.
+   - 산출율 모델 두 종(Yield-BERT, DRFP+XGBoost)의 예측 비교와 해석
+   - MOPAC PM7 반경험적 양자 계산 결과(부분 전하, HOMO/LUMO)와
+     데이터 기반 예측의 연결
+   - Discovery Studio Visualizer 를 이용한 반응 자리의 3차원 접근성 분석
+     (전자적 요인과 입체적 요인을 함께 논할 것, 그림 2장 포함)
+9. 사용 모델 정보 — 0.5쪽. 아래 표 그대로 수록.
 """
 
 MODELS_TABLE = """## 사용 모델 정보 (이 표를 보고서에 그대로 수록할 것)
@@ -76,10 +89,15 @@ MODELS_TABLE = """## 사용 모델 정보 (이 표를 보고서에 그대로 수
 | 산출율 | rxn_yields (Yield-BERT) | https://github.com/rxn4chemistry/rxn_yields |
 | 산출율 | DRFP + XGBoost | https://github.com/reymond-group/drfp |
 
-산출율 예측은 DRFP + XGBoost를 사용하였다. Parrot은 코드와 실행 환경이
-준비되어 있었으나 학습된 가중치 파일이 배포되지 않아 사용하지 못하였고,
-합성 조건은 반응 유형별 문헌 표준 조건표와 산출율 모델 기반 조건 스크리닝으로
-대체하였다. 이 사실을 한계점 절에 기록할 것.
+세 범주 모두 실제로 모델을 실행하였다.
+
+- 합성 경로: AiZynthFinder (Synthex 는 미실행)
+- 합성 조건: Parrot (ASKCOS context_recommender 는 미실행)
+- 산출율: DRFP + XGBoost 와 rxn_yields(Yield-BERT) 두 종을 모두 실행하여 비교
+
+추가로 MOPAC PM7 반경험적 양자 계산을 수행하였다.
+미실행 모델(Synthex, ASKCOS)은 한계점 절에 사유와 함께 기록할 것.
+Parrot 은 조건 예측에 실제로 사용하였으므로, 사용하지 못했다고 서술하지 말 것.
 """
 
 
@@ -218,8 +236,299 @@ def build(results_dir: str) -> str:
                  "본 환경에서 재현한 것으로 볼 수 있다.")
         L.append("")
 
+    # --- 단계별 통합 표 (모든 모델 결과를 한 줄에) ---
+    mopac_path = os.path.join(results_dir, "_models", "mopac_analysis.json")
+    dsv_path0 = os.path.join(results_dir, "_models", "dsv_accessibility.json")
+    bert_path0 = os.path.join(results_dir, "_models", "yield_bert_predictions.json")
+
+    def _load(path):
+        if os.path.isfile(path):
+            with open(path, encoding="utf-8") as fh:
+                return json.load(fh)
+        return {}
+
+    mop = _load(mopac_path)
+    dsv = _load(dsv_path0)
+    bert = _load(bert_path0)
+
+    # 분자 파일 -> 단계 태그 연결은 mopac/index.json 에 들어 있다
+    idx_path = os.path.join(os.path.dirname(results_dir), "mopac", "index.json")
+    mol_steps: dict[str, list[str]] = {}
+    if os.path.isfile(idx_path):
+        with open(idx_path, encoding="utf-8") as fh:
+            for it in json.load(fh):
+                mol_steps[it["file"].replace(".mop", "")] = it.get("steps", [])
+
+    by_tag: dict[str, dict] = {}
+
+    def slot(tag):
+        return by_tag.setdefault(tag, {})
+
+    for r in mop.get("records", []):
+        base = r["file"].replace(".out", "")
+        site = r.get("reaction_site")
+        for tag in mol_steps.get(base, []):
+            e = slot(tag)
+            e.setdefault("mopac", []).append({
+                "file": base,
+                "homo": r.get("homo_ev"), "lumo": r.get("lumo_ev"),
+                "gap": r.get("gap_ev"),
+                "site_charge": site["carbon_charge"] if site else None,
+            })
+    for r in dsv.get("records", []):
+        a = r.get("accessibility")
+        if not a:
+            continue
+        for tag in mol_steps.get(r["file"], []):
+            e = slot(tag)
+            e.setdefault("dsv", []).append({
+                "file": r["file"],
+                "label": r["reaction_site"]["label"],
+                "sasa": a["sasa_reaction_carbon"],
+                "near6": a["heavy_atoms_within_6A"],
+            })
+    for r in bert.get("predictions", []):
+        tag = f"{r['target']}_r{r['route_id']}_s{r['step_no']}"
+        slot(tag)["bert"] = r.get("yield_bert_best")
+
+    rows = []
+    for d in docs:
+        for route in d.get("routes", []):
+            for st in route["steps"]:
+                tag = f"{d['_dir']}_r{route['route_id']}_s{st['step_no']}"
+                extra = by_tag.get(tag, {})
+                yd = st["yield"].get("data") or {}
+                cp = st.get("conditions_parrot") or []
+                top = cp[0] if cp else {}
+                cond = ", ".join(x for x in [
+                    top.get("catalyst"), top.get("solvent1"), top.get("reagent1")] if x)
+                mo = extra.get("mopac") or []
+                charges = [m["site_charge"] for m in mo if m.get("site_charge") is not None]
+                lumos = [m["lumo"] for m in mo if m.get("lumo") is not None]
+                dv = extra.get("dsv") or []
+                near = [x["near6"] for x in dv]
+                if not (yd.get("predicted_yield") or cond or charges or near):
+                    continue
+                rows.append({
+                    "target": d["_dir"], "route": route["route_id"],
+                    "step": st["step_no"],
+                    "cls": st["reaction_class"]["name"],
+                    "drfp": yd.get("predicted_yield"),
+                    "bert": extra.get("bert"),
+                    "cond": cond[:48] if cond else None,
+                    "charge": max(charges) if charges else None,
+                    "lumo": min(lumos) if lumos else None,
+                    "near6": max(near) if near else None,
+                })
+
+    if rows:
+        L.append("## 자료 5 — 단계별 통합 표 (모든 모델 결과를 한 줄에)")
+        L.append("")
+        L.append("**이 표가 '각 모델의 추론 결과를 취합한 결론' 절의 핵심 근거다.** "
+                 "같은 반응 단계에 대해 네 종류의 모델이 각각 무엇을 말하는지 나란히 "
+                 "놓은 것이다. 보고서에서는 이 표를 그대로 싣고, 모델들이 "
+                 "일치하는 지점과 어긋나는 지점을 짚어 해석할 것.")
+        L.append("")
+        L.append("| 물질 | 경로 | 단계 | 반응 유형 | 조건 예측(Parrot 1순위) | 수율 DRFP | 수율 BERT | 반응자리 전하 | LUMO(eV) | 6Å 내 원자 |")
+        L.append("|---|---|---|---|---|---|---|---|---|---|")
+        for r in rows:
+            drfp_s = f"{r['drfp']}%" if r["drfp"] is not None else "—"
+            bert_s = f"{r['bert']}%" if r["bert"] is not None else "—"
+            chg_s = f"{r['charge']:+.4f}" if r["charge"] is not None else "—"
+            lumo_s = str(r["lumo"]) if r["lumo"] is not None else "—"
+            near_s = str(r["near6"]) if r["near6"] is not None else "—"
+            L.append(f"| {r['target']} | {r['route']} | {r['step']} | "
+                     f"{r['cls'][:26]} | {r['cond'] or '—'} | {drfp_s} | "
+                     f"{bert_s} | {chg_s} | {lumo_s} | {near_s} |")
+        L.append("")
+        L.append("읽는 법: 전하가 양으로 클수록 그 자리가 친전자성이 크고, LUMO 가 낮을수록 "
+                 "친핵체의 공격을 받기 쉽다. 6 Å 내 원자 수가 많을수록 입체적으로 붐빈다. "
+                 "조건·수율·전자구조·입체구조가 같은 방향을 가리키는 단계와 서로 "
+                 "어긋나는 단계를 구분하여 서술할 것.")
+        L.append("")
+
+    # --- Parrot 조건 예측 ---
+    parrot_path = os.path.join(results_dir, "_models", "parrot_conditions.json")
+    if os.path.isfile(parrot_path):
+        with open(parrot_path, encoding="utf-8") as fh:
+            pdata = json.load(fh)
+        L.append("## 자료 6 — 합성 조건 예측 (Parrot)")
+        L.append("")
+        L.append(f"Parrot(USPTO-Condition 학습 모델)으로 반응 "
+                 f"{pdata.get('n_matched')}건의 조건을 예측하였다. "
+                 "아래는 주요 단계의 상위 예측이다. 촉매·용매·시약은 SMILES로 표기되어 "
+                 "있으므로 보고서에는 화합물 이름으로 바꾸어 서술한다.")
+        L.append("")
+        shown = 0
+        for item in pdata.get("results", []):
+            occ = item["occurrences"][0]
+            if occ["yield_model_domain"] == "out_of_domain" and shown >= 6:
+                continue
+            L.append(f"**{occ['target']} 경로 {occ['route_id']} 단계 {occ['step_no']}** "
+                     f"— {occ['reaction_class']}")
+            L.append("")
+            L.append("| 순위 | 촉매 | 용매1 | 용매2 | 시약1 | 점수 |")
+            L.append("|---|---|---|---|---|---|")
+            for c in item["conditions"]:
+                L.append(f"| {c['rank']} | {c.get('catalyst') or '—'} | "
+                         f"{c.get('solvent1') or '—'} | {c.get('solvent2') or '—'} | "
+                         f"{c.get('reagent1') or '—'} | {c.get('score')} |")
+            L.append("")
+            shown += 1
+            if shown >= 10:
+                break
+        L.append("점수는 로그 확률이므로 0 에 가까울수록 모델이 확신하는 조건이다.")
+        L.append("")
+
+    # --- 산출율 모델 2종 비교 ---
+    bert_path = os.path.join(results_dir, "_models", "yield_bert_predictions.json")
+    if os.path.isfile(bert_path):
+        with open(bert_path, encoding="utf-8") as fh:
+            bdata = json.load(fh)
+        L.append("## 자료 7 — 산출율 모델 두 종의 예측 비교")
+        L.append("")
+        L.append("같은 반응에 대해 동일한 리간드·염기 격자를 적용하여 두 모델로 예측하였다.")
+        L.append("")
+        L.append("| 물질 | 경로 | 단계 | 반응 유형 | 조건 수 | Yield-BERT 최고 | DRFP 최고 | 차이 |")
+        L.append("|---|---|---|---|---|---|---|---|")
+        for r in bdata.get("predictions", []):
+            L.append(f"| {r['target']} | {r['route_id']} | {r['step_no']} | "
+                     f"{r['reaction_class'][:24]} | {r.get('n_conditions', '—')} | "
+                     f"{r.get('yield_bert_best', '—')}% | "
+                     f"{r.get('drfp_xgboost_best', '—')}% | "
+                     f"{r.get('difference', '—')} |")
+        L.append("")
+        if bdata.get("mean_abs_difference") is not None:
+            L.append(f"두 모델의 예측 차이는 평균 {bdata['mean_abs_difference']}%p, "
+                     f"최대 {bdata.get('max_abs_difference')}%p 였다.")
+        L.append("")
+        L.append("해석 지침: 두 모델 모두 고속실험 데이터로 학습되었고 학습 분포 안에서는 "
+                 "R² 0.84~0.95 의 성능을 보인다. 그럼에도 실제 약물 분자에서 이만큼 "
+                 "엇갈린다는 것은, 두 모델 모두 학습 범위를 크게 벗어난 기질에 대해 "
+                 "외삽하고 있음을 뜻한다. 단일 모델의 수율 예측값을 그대로 신뢰해서는 "
+                 "안 된다는 근거로 삼는다.")
+        L.append("")
+
+    # --- MOPAC 양자 계산 ---
+    mopac_path = os.path.join(results_dir, "_models", "mopac_analysis.json")
+    if os.path.isfile(mopac_path):
+        with open(mopac_path, encoding="utf-8") as fh:
+            mdata = json.load(fh)
+        recs = mdata.get("records", [])
+        L.append("## 자료 8 — MOPAC PM7 양자 계산 (추가 분석)")
+        L.append("")
+        L.append(f"반응물과 생성물 {len(recs)}개에 대해 PM7 반경험적 계산을 수행하였다. "
+                 "RDKit 으로 3차원 구조를 만들고 MMFF 로 사전 최적화한 뒤 PM7 로 "
+                 "구조 최적화와 Mulliken 전하 분석을 수행하였다.")
+        L.append("")
+        L.append("| 파일 | 원자 수 | 생성 엔탈피(kcal/mol) | HOMO(eV) | LUMO(eV) | 간격(eV) |")
+        L.append("|---|---|---|---|---|---|")
+        for r in recs:
+            L.append(f"| {r['file']} | {r.get('n_atoms_parsed', '—')} | "
+                     f"{r.get('heat_of_formation_kcal', '—')} | "
+                     f"{r.get('homo_ev', '—')} | {r.get('lumo_ev', '—')} | "
+                     f"{r.get('gap_ev', '—')} |")
+        L.append("")
+        sites = [r for r in recs if r.get("reaction_site")]
+        if sites:
+            L.append("### 반응 자리의 친전자성")
+            L.append("")
+            L.append("아릴 할라이드에서 할로젠이 결합한 탄소의 부분 전하다. "
+                     "값이 클수록 친핵체의 공격을 받기 쉽다.")
+            L.append("")
+            L.append("| 파일 | 할로젠 | 탄소 부분 전하 | LUMO(eV) | 해당 단계 예측 수율 |")
+            L.append("|---|---|---|---|---|")
+            for r in sites:
+                st = r["reaction_site"]
+                L.append(f"| {r['file']} | {st['halogen']} | "
+                         f"{st['carbon_charge']:+.4f} | {r.get('lumo_ev', '—')} | "
+                         f"{r.get('predicted_yield', '—')}% |")
+            L.append("")
+            L.append("해석 지침: 피리미딘 고리의 C2 자리처럼 고리 질소 두 개 사이에 낀 "
+                     "탄소는 부분 전하가 뚜렷하게 양이고 LUMO 가 낮다. 이는 금속 촉매 "
+                     "없이도 친핵성 방향족 치환이 진행될 수 있음을 시사하며, 반응 유형 "
+                     "분류에서 SNAr 와 Buchwald-Hartwig 아민화를 구분하지 못했던 문제에 "
+                     "대한 전자 구조적 근거가 된다. 반대로 일반 아릴 브로마이드는 부분 "
+                     "전하가 0 근처여서 팔라듐 촉매가 필요하다.")
+            L.append("")
+
+    # --- 3차원 접근성 (Discovery Studio) ---
+    dsv_path = os.path.join(results_dir, "_models", "dsv_accessibility.json")
+    if os.path.isfile(dsv_path):
+        with open(dsv_path, encoding="utf-8") as fh:
+            ddata = json.load(fh)
+        sites = [r for r in ddata.get("records", []) if r.get("accessibility")]
+        if sites:
+            L.append("## 자료 9 — 반응 자리의 3차원 접근성 (추가 분석)")
+            L.append("")
+            L.append("MOPAC PM7 로 최적화한 구조를 Discovery Studio Visualizer 로 열어 "
+                     "반응 자리의 입체적 접근성을 분석하였다. 전자적으로 유리해도 주변 "
+                     "치환기가 가로막으면 반응이 진행되지 않으므로, 전하·LUMO 와 함께 "
+                     "보아야 한다.")
+            L.append("")
+            L.append("측정 지표: SASA 는 그 원자가 바깥으로 드러난 표면적이고, "
+                     "6 Å 내 원자 수는 주변이 얼마나 붐비는지를 나타낸다. "
+                     "반응 자리는 반응식과 대조하여 **실제로 소비되는 자리**만 인정하였다 "
+                     "(골격에 구경꾼으로 붙은 할로젠은 제외).")
+            L.append("")
+            L.append("| 파일 | 반응 자리 | 역할 | SASA(Å²) | 4Å 내 | 6Å 내 | 해당 단계 예측 수율 |")
+            L.append("|---|---|---|---|---|---|---|")
+            for r in sorted(sites, key=lambda x: x["accessibility"]["heavy_atoms_within_6A"]):
+                a = r["accessibility"]
+                st = r["reaction_site"]
+                L.append(f"| {r['file']} | {st['label']} | {st['role']} | "
+                         f"{a['sasa_reaction_carbon']} | {a['heavy_atoms_within_4A']} | "
+                         f"{a['heavy_atoms_within_6A']} | "
+                         f"{r.get('predicted_yield', '—')}% |")
+            L.append("")
+            L.append("해석 지침: 붕소 친핵체(C–B)의 반응 자리는 SASA 가 가장 낮고 6 Å 내 "
+                     "원자 수가 가장 많다. 보론산 피나콜 에스터는 붕소 양옆의 산소와 그에 "
+                     "붙은 메틸기가 반응 자리를 덮기 때문이다. Suzuki 커플링 단계의 예측 "
+                     "수율이 일관되게 낮게 나온 것을, 모델의 한계만이 아니라 **기질의 "
+                     "입체 장애**로도 설명할 수 있다.")
+            L.append("")
+            L.append("보고서에 넣을 그림 (경로는 report/ 기준):")
+            L.append("")
+            L.append("- `mol_06.png` — 트인 반응 자리. 브로민이 분자 바깥으로 돌출되어 "
+                     "어느 방향에서도 접근 가능하다 (6 Å 내 6개).")
+            L.append("- `mol_12.png` — 막힌 반응 자리. 붕소가 피나콜 에스터의 산소 두 개 "
+                     "사이에 끼어 있고 메틸기와 아이소프로필기가 위아래를 덮는다 "
+                     "(6 Å 내 18개).")
+            L.append("")
+            L.append("두 그림은 Discovery Studio Visualizer 의 공간 채움 모델로 "
+                     "표시한 것이며, 원자를 반데르발스 반지름대로 그려 입체 장애가 "
+                     "그대로 드러난다.")
+            L.append("")
+
+    # --- 문헌 실측 대조 ---
+    lit_path = os.path.join(results_dir, "_models", "literature_reference.md")
+    if os.path.isfile(lit_path):
+        with open(lit_path, encoding="utf-8") as fh:
+            lit_text = fh.read()
+        body = ["#" + ln if ln.startswith("##") else ln
+                for ln in lit_text.splitlines()[1:]]
+        L.append("## 자료 10 — 문헌 실측값과의 대조 (모델 성능 평가의 핵심 근거)")
+        L.append("")
+        L.extend(body)
+        L.append("")
+
+    # --- 실행 환경 ---
+    env_path = os.path.join(results_dir, "_models", "environment_notes.md")
+    if os.path.isfile(env_path):
+        with open(env_path, encoding="utf-8") as fh:
+            env_text = fh.read()
+        # 제목 줄을 자료 번호에 맞춰 바꾸고 하위 제목을 한 단계 낮춘다
+        lines = env_text.splitlines()
+        body = []
+        for ln in lines[1:]:
+            body.append("#" + ln if ln.startswith("##") else ln)
+        L.append("## 자료 11 — 실행 환경과 재현 과정 (보고서의 실행 환경 절과 한계점 절에 사용)")
+        L.append("")
+        L.extend(body)
+        L.append("")
+
     # --- 실패 기록 ---
-    L.append("## 자료 5 — 실패 및 한계 기록 (한계점 절의 근거)")
+    L.append("## 자료 12 — 실패 및 한계 기록 (한계점 절의 근거)")
     L.append("")
     agg: dict[str, int] = {}
     for d in docs:

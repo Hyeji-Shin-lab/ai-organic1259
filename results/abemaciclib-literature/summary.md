@@ -1,6 +1,6 @@
 # 예측 결과 요약 — abemaciclib-literature
 
-- 생성 시각: 2026-12-14T16:26:09
+- 생성 시각: 2026-12-15T15:05:02
 - 실행 환경: Windows-10-10.0.26300-SP0 / Python 3.11.9
 - 연산 장치: CPU (CUDA 비활성화)
 
@@ -15,21 +15,21 @@
 
 ## 2. 합성 경로 예측
 
-- 사용 모델: 사람 입력 경로 (문헌 보고 수렴형 경로 (사람이 입력 — AI 예측 아님)) (상태: ok, 0.0초)
+- 사용 모델: 사람 입력 경로 (문헌 보고 공정 경로 (사람이 입력 — AI 예측 아님)) (상태: ok, 0.0초)
 
 ### 경로 1 — 3단계
 
 - 출발물질: `CC1(C)OB(c2cc(F)c3nc(C)n(C(C)C)c3c2)OC1(C)C`, `Clc1ncc(F)c(Cl)n1`, `O=Cc1ccc(N)nc1`, `CCN1CCNCC1`
 - 산출율 모델 적용 가능 단계: 2/3 (적용률 67%)
-- 예측 총 수율(적용 가능 단계 기준): 16.42% — 산출율 예측에 성공한 2개 단계의 곱
+- 예측 총 수율(적용 가능 단계 기준): 16.12% — 산출율 예측에 성공한 2개 단계의 곱
   - 주의: 도메인 밖 단계가 제외되었으므로 실제 총 수율의 상한에 해당합니다.
 - 중간체 그림: `route_1/intermediates.png`
 
 | 단계 | 반응 유형 | 신뢰도 | 촉매/리간드 | 염기 | 용매 | 온도(°C) | 예측 수율 | 산출율 모델 |
 |---|---|---|---|---|---|---|---|---|
 | 1 | Suzuki–Miyaura 크로스 커플링 | high | Pd(PPh3)4 또는 Pd(dppf)Cl2 / SPhos / XPhos (전자 부족 기질에서) | K2CO3, Cs2CO3 또는 K3PO4 | 1,4-다이옥세인/물 (4:1) 또는 톨루엔/에탄올/물 | 80–100 | 20.4% | drfp_xgboost:ok |
-| 2 | 환원적 아민화 | high | - / - | 아세트산 (촉매량) | DCE, 메탄올 또는 THF | 0–25 | — | rxn_yields:skipped |
-| 3 | 친핵성 방향족 치환(SNAr) — Buchwald–Hartwig 아민화와 경쟁 | medium | 없음 (금속 비촉매) / - | DIPEA, K2CO3 또는 TsOH 촉매 조건 | DMSO, NMP, 2-프로판올 또는 1,4-다이옥세인 | 80–140 | 80.5% | drfp_xgboost:ok |
+| 2 | 친핵성 방향족 치환(SNAr) — Buchwald–Hartwig 아민화와 경쟁 | medium | 없음 (금속 비촉매) / - | DIPEA, K2CO3 또는 TsOH 촉매 조건 | DMSO, NMP, 2-프로판올 또는 1,4-다이옥세인 | 80–140 | 79.0% | drfp_xgboost:ok |
+| 3 | 환원적 아민화 | high | - / - | 아세트산 (촉매량) | DCE, 메탄올 또는 THF | 0–25 | — | rxn_yields:skipped |
 
 #### 단계 1: Suzuki–Miyaura 크로스 커플링
 
@@ -46,23 +46,10 @@
 - 산출율 예측 출처: drfp_xgboost (상태 ok)
   - 예측 수율: 20.4% (원시 출력 None)
 
-#### 단계 2: 환원적 아민화
+#### 단계 2: 친핵성 방향족 치환(SNAr) — Buchwald–Hartwig 아민화와 경쟁
 
-- 반응식: `O=Cc1ccc(N)nc1.CCN1CCNCC1>>CCN1CCN(Cc2ccc(N)nc2)CC1`
+- 반응식: `Clc1ncc(F)c(-c2cc(F)c3nc(C)n(C(C)C)c3c2)n1.O=Cc1ccc(N)nc1>>O=Cc1ccc(Nc2ncc(F)c(-c3cc(F)c4nc(C)n(C(C)C)c4c3)n2)nc1`
 - 반응식 그림: `route_1/step_02.png`
-- 분류 근거:
-  - 알데하이드 + 아민
-- 조건 예측 출처: rule_based_fallback (상태 fallback)
-  - 사유: PARROT_CMD 환경변수가 설정되지 않아 조건 예측 모델을 호출하지 않았습니다. 문헌 표준 조건표로 대체했습니다.
-  - 조건 근거: NaBH(OAc)3 / NaBH3CN 환원적 아민화 표준 조건
-  - 분위기: 대기
-- 산출율 예측 출처: rxn_yields (상태 skipped)
-  - 사유: 이 단계는 산출율 모델의 학습 도메인에 속하지 않아 예측을 수행하지 않았습니다.
-
-#### 단계 3: 친핵성 방향족 치환(SNAr) — Buchwald–Hartwig 아민화와 경쟁
-
-- 반응식: `CCN1CCN(Cc2ccc(N)nc2)CC1.Clc1ncc(F)c(-c2cc(F)c3nc(C)n(C(C)C)c3c2)n1>>CCN1CCN(Cc2ccc(Nc3ncc(F)c(-c4cc(F)c5nc(C)n(C(C)C)c5c4)n3)nc2)CC1`
-- 반응식 그림: `route_1/step_03.png`
 - 분류 근거:
   - 반응물에 방향족 아민(Ar–NH–) 존재
   - 할로젠화 아릴의 할로젠이 생성물에서 소비됨
@@ -73,7 +60,20 @@
   - 조건 근거: 활성화된 헤테로아릴 할라이드의 친핵성 방향족 치환 표준 조건
   - 분위기: 대기 또는 질소
 - 산출율 예측 출처: drfp_xgboost (상태 ok)
-  - 예측 수율: 80.5% (원시 출력 None)
+  - 예측 수율: 79.0% (원시 출력 None)
+
+#### 단계 3: 환원적 아민화
+
+- 반응식: `O=Cc1ccc(Nc2ncc(F)c(-c3cc(F)c4nc(C)n(C(C)C)c4c3)n2)nc1.CCN1CCNCC1>>CCN1CCN(Cc2ccc(Nc3ncc(F)c(-c4cc(F)c5nc(C)n(C(C)C)c5c4)n3)nc2)CC1`
+- 반응식 그림: `route_1/step_03.png`
+- 분류 근거:
+  - 알데하이드 + 아민
+- 조건 예측 출처: rule_based_fallback (상태 fallback)
+  - 사유: PARROT_CMD 환경변수가 설정되지 않아 조건 예측 모델을 호출하지 않았습니다. 문헌 표준 조건표로 대체했습니다.
+  - 조건 근거: NaBH(OAc)3 / NaBH3CN 환원적 아민화 표준 조건
+  - 분위기: 대기
+- 산출율 예측 출처: rxn_yields (상태 skipped)
+  - 사유: 이 단계는 산출율 모델의 학습 도메인에 속하지 않아 예측을 수행하지 않았습니다.
 
 ## 3. 실행 환경 및 모델 가용성
 

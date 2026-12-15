@@ -579,34 +579,34 @@
       ]
     },
     {
-      "rxn_smiles": "O=Cc1ccc(N)nc1.CCN1CCNCC1>>CCN1CCN(Cc2ccc(N)nc2)CC1",
+      "rxn_smiles": "Clc1ncc(F)c(-c2cc(F)c3nc(C)n(C(C)C)c3c2)n1.O=Cc1ccc(N)nc1>>O=Cc1ccc(Nc2ncc(F)c(-c3cc(F)c4nc(C)n(C(C)C)c4c3)n2)nc1",
       "conditions": [
         {
           "rank": "top-1",
           "catalyst": null,
-          "solvent1": "ClCCl",
+          "solvent1": "CN(C)C=O",
           "solvent2": null,
-          "reagent1": "CC(=O)O[BH-](OC(C)=O)OC(C)=O.[Na+]",
+          "reagent1": "[H-].[Na+]",
           "reagent2": null,
-          "score": -2.6074
+          "score": -2.2199
         },
         {
           "rank": "top-2",
           "catalyst": null,
-          "solvent1": "CO",
+          "solvent1": "C1COCCO1",
           "solvent2": null,
-          "reagent1": "CC(=O)O",
-          "reagent2": "[BH3-]C#N.[Na+]",
-          "score": -3.2039
+          "reagent1": "CC1(C)c2cccc(P(c3ccccc3)c3ccccc3)c2Oc2c(P(c3ccccc3)c3ccccc3)cccc21",
+          "reagent2": "O=C([O-])[O-].[Cs+].[Cs+]",
+          "score": -2.3994
         },
         {
           "rank": "top-3",
           "catalyst": null,
-          "solvent1": "ClCCl",
+          "solvent1": "C1CCOC1",
           "solvent2": null,
-          "reagent1": "CC(=O)O",
-          "reagent2": "CC(=O)O[BH-](OC(C)=O)OC(C)=O.[Na+]",
-          "score": -3.2863
+          "reagent1": "[H-].[Na+]",
+          "reagent2": null,
+          "score": -3.2948
         }
       ],
       "occurrences": [
@@ -614,40 +614,40 @@
           "target": "abemaciclib-literature",
           "route_id": 1,
           "step_no": 2,
-          "reaction_class": "환원적 아민화",
-          "yield_model_domain": "out_of_domain"
+          "reaction_class": "친핵성 방향족 치환(SNAr) — Buchwald–Hartwig 아민화와 경쟁",
+          "yield_model_domain": "buchwald_hartwig"
         }
       ]
     },
     {
-      "rxn_smiles": "CCN1CCN(Cc2ccc(N)nc2)CC1.Clc1ncc(F)c(-c2cc(F)c3nc(C)n(C(C)C)c3c2)n1>>CCN1CCN(Cc2ccc(Nc3ncc(F)c(-c4cc(F)c5nc(C)n(C(C)C)c5c4)n3)nc2)CC1",
+      "rxn_smiles": "O=Cc1ccc(Nc2ncc(F)c(-c3cc(F)c4nc(C)n(C(C)C)c4c3)n2)nc1.CCN1CCNCC1>>CCN1CCN(Cc2ccc(Nc3ncc(F)c(-c4cc(F)c5nc(C)n(C(C)C)c5c4)n3)nc2)CC1",
       "conditions": [
         {
           "rank": "top-1",
           "catalyst": null,
-          "solvent1": "CC(C)O",
+          "solvent1": "ClCCl",
           "solvent2": null,
-          "reagent1": "Cl",
-          "reagent2": null,
-          "score": -1.7119
+          "reagent1": "CC(=O)O",
+          "reagent2": "CC(=O)O[BH-](OC(C)=O)OC(C)=O.[Na+]",
+          "score": -1.7626
         },
         {
           "rank": "top-2",
           "catalyst": null,
-          "solvent1": "CCCCO",
+          "solvent1": "ClCCl",
           "solvent2": null,
-          "reagent1": "Cl",
+          "reagent1": "CC(=O)O[BH-](OC(C)=O)OC(C)=O.[Na+]",
           "reagent2": null,
-          "score": -2.0769
+          "score": -2.0101
         },
         {
           "rank": "top-3",
           "catalyst": null,
-          "solvent1": "CO",
-          "solvent2": "ClCCl",
-          "reagent1": null,
-          "reagent2": null,
-          "score": -2.3304
+          "solvent1": "C1CCOC1",
+          "solvent2": null,
+          "reagent1": "CC(=O)O",
+          "reagent2": "CC(=O)O[BH-](OC(C)=O)OC(C)=O.[Na+]",
+          "score": -2.6489
         }
       ],
       "occurrences": [
@@ -655,8 +655,8 @@
           "target": "abemaciclib-literature",
           "route_id": 1,
           "step_no": 3,
-          "reaction_class": "친핵성 방향족 치환(SNAr) — Buchwald–Hartwig 아민화와 경쟁",
-          "yield_model_domain": "buchwald_hartwig"
+          "reaction_class": "환원적 아민화",
+          "yield_model_domain": "out_of_domain"
         }
       ]
     },
