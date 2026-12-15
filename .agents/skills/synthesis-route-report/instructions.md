@@ -16,8 +16,25 @@ tools: [shell, read, write]
 
 ## 실행 전제
 
-저장소 루트에서 실행한다. 파이썬은 필요한 패키지가 설치된 것을 쓴다
-(아래 예시의 `PY` 를 그 파이썬 실행 파일 경로로 바꾼다).
+저장소 루트에서 실행한다.
+
+**파이썬을 먼저 정해야 한다.** 이 프로젝트는 rdkit, numpy, pandas,
+scikit-learn, xgboost, aizynthfinder 가 설치된 파이썬을 요구하며, 시스템 기본
+`python` 에는 대개 없다. 모르면 그냥 한 번 실행해 보면 된다.
+
+```
+python run_project.py --name aspirin --smiles "CC(=O)Oc1ccccc1C(=O)O"
+```
+
+패키지가 없으면 `run_project.py` 가 **시작하자마자** 멈추고, 이 컴퓨터에서
+조건을 모두 갖춘 파이썬의 경로를 찾아 출력한다. 그 경로를 아래 예시의 `PY`
+자리에 넣는다. 그 전에는 다음 단계로 넘어가지 말 것.
+
+윈도우 PowerShell 에서 따옴표가 포함된 경로를 실행할 때는 맨 앞에 `&` 를 붙인다.
+
+```
+& "C:\...\Scripts\python.exe" run_project.py --name <물질명> --smiles "<SMILES>"
+```
 
 **처음 한 번은 설정 파일을 만들어야 한다.** AiZynthFinder 는 데이터 파일의
 절대 경로를 요구하므로, 컴퓨터마다 설정이 달라진다.

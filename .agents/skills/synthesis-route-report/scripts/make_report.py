@@ -257,21 +257,40 @@ def build(md_path: str, out_path: str, figure_roots: list[str],
         _add_inline(p, line.strip())
         i += 1
 
-    os.makedirs(os.path.dirname(os.path.abspath(out_path)) or ".", exist_ok=True)
-    doc.save(out_path)
-
     stats["figure_count"] = fig_no
     stats["estimated_pages"] = _estimate_pages(lines, fig_no, stats["tables"])
+    stats.update(getattr(_estimate_pages, "last", {}))
     stats["max_pages"] = max_pages
     stats["over_limit"] = stats["estimated_pages"] > max_pages
+
+    os.makedirs(os.path.dirname(os.path.abspath(out_path)) or ".", exist_ok=True)
+    doc.save(out_path)
+    stats["saved"] = True
     return stats
 
 
 def _estimate_pages(lines, figures: int, tables: int) -> int:
-    """대략적인 페이지 수 추정 (제출 전 점검용)."""
-    text_chars = sum(len(l) for l in lines if not l.strip().startswith("!["))
-    # 본문 10.5pt 기준 한 쪽에 대략 1,700자, 그림 한 장은 약 1/3쪽
-    pages = text_chars / 1700 + figures * 0.34 + tables * 0.12
+    """대략적인 페이지 수 추정 (제출 전 점검용).
+
+    실측 보정값이다. 본문 20,650자 + 표 269행 + 그림 3장인 원고가 실제로
+    34쪽이었다. 표는 개수가 아니라 **행 수**로 세야 한다. 표 개수로 세면
+    34쪽짜리를 13쪽으로 잘못 추정한다.
+    """
+    text_chars = 0
+    table_rows = 0
+    for l in lines:
+        t = l.strip()
+        if t.startswith("!["):
+            continue
+        if t.startswith("|"):
+            # 구분선(|---|---|)은 행으로 세지 않는다
+            if not re.fullmatch(r"\|[\s:|-]+\|?", t):
+                table_rows += 1
+            continue
+        text_chars += len(l)
+
+    pages = text_chars / 1700 + figures * 0.34 + table_rows * 0.078
+    _estimate_pages.last = {"text_chars": text_chars, "table_rows": table_rows}
     return max(1, round(pages + 0.5))
 
 
@@ -289,6 +308,33 @@ def main() -> None:
 
     stats = build(args.md, args.out, roots, args.max_pages)
 
+    if stats["over_limit"]:
+        over = stats["estimated_pages"] - stats["max_pages"]
+        rows = stats.get("table_rows", 0)
+        print("=" * 64)
+        print("  분량 초과 — 이대로 제출할 수 없습니다")
+        print("=" * 64)
+        print()
+        print("  예상 분량 : 약 %d쪽" % stats["estimated_pages"])
+        print("  제출 상한 : %d쪽" % stats["max_pages"])
+        print("  줄일 분량 : 약 %d쪽" % over)
+        print()
+        print("  현재 원고 구성")
+        print("    본문 %s자  → 약 %.1f쪽" % (
+            format(stats.get("text_chars", 0), ","), stats.get("text_chars", 0) / 1700))
+        print("    표 %d행      → 약 %.1f쪽" % (rows, rows * 0.078))
+        print("    그림 %d장    → 약 %.1f쪽" % (
+            stats["figure_count"], stats["figure_count"] * 0.34))
+        print()
+        print("  무엇을 줄여야 하는가 (둘 중 하나로 %d쪽을 만들 것)" % over)
+        print("    - 표에서 %d행을 줄인다" % round(over / 0.078))
+        print("    - 또는 본문에서 %s자를 줄인다" % format(round(over * 1700), ","))
+        print("    그림은 줄이지 않는다. 가독성 배점이 걸려 있다.")
+        print()
+        print("  원고(%s)를 줄여 다시 실행하십시오." % args.md)
+        print("  글꼴이나 여백을 줄여서 맞추지 마십시오.")
+        print()
+
     print(f"생성 완료: {args.out}")
     print(f"  제목 {stats['headings']}개 · 그림 {stats['figure_count']}개 · 표 {stats['tables']}개")
     print(f"  예상 분량: 약 {stats['estimated_pages']}쪽 (상한 {stats['max_pages']}쪽)")
@@ -296,8 +342,7 @@ def main() -> None:
         print("  [경고] 찾지 못한 그림:")
         for f in stats["figures_missing"]:
             print(f"    - {f}")
-    if stats["over_limit"]:
-        print("  [경고] 분량이 상한을 넘을 수 있습니다. 본문을 줄이세요.")
+
         sys.exit(2)
 
 

@@ -40,6 +40,99 @@ if not os.path.isdir(SCRIPTS):
         SCRIPTS = alt
 
 
+REQUIRED = ["rdkit", "numpy", "pandas", "sklearn", "xgboost", "aizynthfinder"]
+
+
+def check_environment() -> None:
+    """필요한 패키지가 현재 파이썬에 있는지 먼저 확인한다.
+
+    패키지가 없는 파이썬으로 실행하면 뒤쪽 단계에서 엉뚱한 오류가 줄줄이
+    나므로, 시작하자마자 멈추고 무엇을 해야 하는지 알려준다.
+    """
+    import importlib.util
+
+    missing = [m for m in REQUIRED if importlib.util.find_spec(m) is None]
+    if not missing:
+        return
+
+    print("=" * 60)
+    print("  실행을 멈춥니다 — 이 파이썬에는 필요한 패키지가 없습니다")
+    print("=" * 60)
+    print()
+    print("현재 파이썬 : %s" % sys.executable)
+    print("없는 패키지 : %s" % ", ".join(missing))
+    print()
+
+    # 같은 저장소 안에 쓸 만한 가상환경이 있는지 찾아서 알려준다.
+    found = []
+    root = os.path.dirname(HERE)
+    for base in (HERE, root):
+        if not os.path.isdir(base):
+            continue
+        for dirpath, dirnames, filenames in os.walk(base):
+            depth = dirpath[len(base):].count(os.sep)
+            if depth > 3:
+                dirnames[:] = []
+                continue
+            if "pyvenv.cfg" in filenames:
+                for sub in ("Scripts", "bin"):
+                    for exe in ("python.exe", "python"):
+                        cand = os.path.join(dirpath, sub, exe)
+                        if os.path.isfile(cand) and cand not in found:
+                            found.append(cand)
+                dirnames[:] = []
+
+    # 후보마다 site-packages 를 들여다보고 실제로 패키지가 있는 것만 추천한다.
+    def installed(exe):
+        venv = os.path.dirname(os.path.dirname(exe))
+        names = set()
+        for sub in ("Lib/site-packages", "lib"):
+            d = os.path.join(venv, *sub.split("/"))
+            if not os.path.isdir(d):
+                continue
+            try:
+                entries = os.listdir(d)
+            except OSError:
+                continue
+            for e in entries:
+                if e.startswith("python") and os.path.isdir(os.path.join(d, e)):
+                    sp = os.path.join(d, e, "site-packages")
+                    if os.path.isdir(sp):
+                        try:
+                            entries = entries + os.listdir(sp)
+                        except OSError:
+                            pass
+            names.update(x.lower().split("-")[0] for x in entries)
+        got = []
+        for m in REQUIRED:
+            key = "scikit_learn" if m == "sklearn" else m
+            if m.lower() in names or key.lower() in names:
+                got.append(m)
+        return got
+
+    ranked = sorted(((len(installed(f)), f) for f in found), reverse=True)
+    complete = [f for n, f in ranked if n == len(REQUIRED)]
+
+    if complete:
+        print("필요한 패키지를 모두 갖춘 파이썬:")
+        for f in complete:
+            print("    %s" % f)
+        print()
+        print("아래처럼 그 파이썬으로 실행하십시오.")
+        print('    & "%s" run_project.py --name <물질명> --smiles "<SMILES>"' % complete[0])
+    elif ranked:
+        print("완전히 갖춘 환경을 찾지 못했습니다. 가장 가까운 후보:")
+        for n, f in ranked[:3]:
+            print("    [%d/%d] %s" % (n, len(REQUIRED), f))
+        print()
+        print("env/SETUP.md 를 보고 부족한 패키지를 설치하십시오.")
+    else:
+        print("가상환경을 찾지 못했습니다. env/SETUP.md 를 보고 환경을 먼저 구성하십시오.")
+        print("필요한 패키지: %s" % ", ".join(REQUIRED))
+    print()
+    sys.exit(1)
+
+
 def run(label: str, args: list[str], optional: bool = False) -> tuple[bool, str]:
     print(f"\n{'=' * 60}")
     print(f"  {label}")
@@ -69,6 +162,8 @@ def main() -> None:
     ap.add_argument("--iteration-limit", type=int, default=500)
     ap.add_argument("--skip-yield-training", action="store_true")
     args = ap.parse_args()
+
+    check_environment()
 
     if not args.targets and not (args.name and args.smiles):
         ap.error("--name 과 --smiles 를 함께 주거나 --targets 를 지정하세요.")
@@ -132,10 +227,19 @@ def main() -> None:
     results.append(("통합 요약", ok, err))
 
     # --- 6. 보고서 지시서 ---
+    # 지시서는 기본 결과 폴더일 때만 report/BRIEF.md 에 쓴다.
+    # 테스트용으로 --outdir 을 따로 준 실행이 진짜 지시서를 덮어쓰면 안 된다.
+    if os.path.basename(os.path.normpath(args.outdir)) == "results":
+        brief_out = os.path.join("report", "BRIEF.md")
+    else:
+        brief_out = os.path.join(args.outdir, "BRIEF.md")
+        print("  (결과 폴더가 기본값이 아니므로 지시서를 %s 에 씁니다.\n"
+              "   report/BRIEF.md 는 건드리지 않습니다.)" % brief_out)
+
     ok, err = run("6. 보고서 작성 지시서 생성",
                   [os.path.join(SCRIPTS, "make_brief.py"),
                    "--results", args.outdir,
-                   "--out", os.path.join("report", "BRIEF.md")])
+                   "--out", brief_out])
     results.append(("보고서 지시서", ok, err))
 
     # --- 요약 ---

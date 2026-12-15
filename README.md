@@ -8,6 +8,21 @@
 
 ## 빠른 시작
 
+> **먼저 읽을 것 — 파이썬 선택**
+>
+> 이 프로젝트는 rdkit, numpy, pandas, scikit-learn, xgboost, aizynthfinder 가
+> 설치된 파이썬을 요구한다. 시스템 기본 `python` 으로 실행하면 패키지가 없어
+> 실패한다. 어느 파이썬을 써야 할지 모르면 그냥 실행해 보면 된다.
+> `run_project.py` 가 시작하자마자 환경을 점검하고, 이 컴퓨터에서 **조건을
+> 모두 갖춘 파이썬의 경로를 찾아 알려준 뒤** 멈춘다.
+>
+> ```powershell
+> python run_project.py --name aspirin --smiles "CC(=O)Oc1ccccc1C(=O)O"
+> ```
+>
+> 아래 예시의 `python` 을 그렇게 알아낸 경로로 바꿔 쓴다.
+> PowerShell 에서 따옴표가 포함된 경로를 실행할 때는 맨 앞에 `&` 를 붙인다.
+
 ```bash
 # 1) 환경 확인
 python skill/scripts/adapters.py
