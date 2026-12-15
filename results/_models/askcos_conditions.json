@@ -1,0 +1,2677 @@
+{
+  "n_reactions": 34,
+  "n_succeeded": 34,
+  "n_failed": 0,
+  "source": "ASKCOS context_recommender v2 (GRAPH 우선, 실패 시 FP)",
+  "endpoint": "http://localhost:9901",
+  "failures": [],
+  "results": [
+    {
+      "rxn_smiles": "CC(=O)O.CC(C)Nc1cc(C(O)C(F)=CN(C)C)cc(F)c1N>>Cc1nc2c(F)cc(C(O)C(F)=CN(C)C)cc2n1C(C)C",
+      "conditions": [
+        {
+          "rank": "top-1",
+          "agents": [
+            {
+              "smiles": "CC(=O)O",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "CC(C)Nc1cc(C(O)C(F)=CN(C)C)cc(F)c1N",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "ClCCl",
+              "role": null
+            }
+          ],
+          "temperature_c": 28.6,
+          "score": 0.04574934593833402
+        },
+        {
+          "rank": "top-2",
+          "agents": [
+            {
+              "smiles": "CC(=O)O",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "CC(C)Nc1cc(C(O)C(F)=CN(C)C)cc(F)c1N",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "ClCCl",
+              "role": null
+            },
+            {
+              "smiles": "O=C(O)O[Na]",
+              "role": null
+            }
+          ],
+          "temperature_c": 29.9,
+          "score": 0.026385020816846988
+        },
+        {
+          "rank": "top-3",
+          "agents": [
+            {
+              "smiles": "CC(=O)O",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "CC(C)Nc1cc(C(O)C(F)=CN(C)C)cc(F)c1N",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "C1CCOC1",
+              "role": null
+            }
+          ],
+          "temperature_c": 36.6,
+          "score": 0.00453243708781037
+        }
+      ],
+      "occurrences": [
+        {
+          "target": "abemaciclib",
+          "route_id": 1,
+          "step_no": 1,
+          "reaction_class": "아마이드 커플링",
+          "yield_model_domain": "out_of_domain"
+        },
+        {
+          "target": "abemaciclib",
+          "route_id": 3,
+          "step_no": 2,
+          "reaction_class": "아마이드 커플링",
+          "yield_model_domain": "out_of_domain"
+        }
+      ]
+    },
+    {
+      "rxn_smiles": "Cc1ccc(Br)nc1.O=C1CCC(=O)N1Br>>BrCc1ccc(Br)nc1",
+      "conditions": [
+        {
+          "rank": "top-1",
+          "agents": [
+            {
+              "smiles": "Cc1ccc(Br)nc1",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "O=C1CCC(=O)N1Br",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "ClC(Cl)(Cl)Cl",
+              "role": null
+            }
+          ],
+          "temperature_c": 63.0,
+          "score": 0.006047476547712927
+        },
+        {
+          "rank": "top-2",
+          "agents": [
+            {
+              "smiles": "Cc1ccc(Br)nc1",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "O=C1CCC(=O)N1Br",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "C1CCOC1",
+              "role": null
+            },
+            {
+              "smiles": "[Li]CCCC",
+              "role": null
+            }
+          ],
+          "temperature_c": -45.5,
+          "score": 0.00523608164553958
+        },
+        {
+          "rank": "top-3",
+          "agents": [
+            {
+              "smiles": "Cc1ccc(Br)nc1",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "O=C1CCC(=O)N1Br",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "ClC(Cl)(Cl)Cl",
+              "role": null
+            },
+            {
+              "smiles": "O=C(OOC(=O)c1ccccc1)c1ccccc1",
+              "role": null
+            }
+          ],
+          "temperature_c": 55.2,
+          "score": 0.005174088455424235
+        }
+      ],
+      "occurrences": [
+        {
+          "target": "abemaciclib",
+          "route_id": 1,
+          "step_no": 2,
+          "reaction_class": "기타/미분류",
+          "yield_model_domain": "out_of_domain"
+        },
+        {
+          "target": "abemaciclib",
+          "route_id": 3,
+          "step_no": 3,
+          "reaction_class": "기타/미분류",
+          "yield_model_domain": "out_of_domain"
+        }
+      ]
+    },
+    {
+      "rxn_smiles": "Cc1nc2c(F)cc(C(O)C(F)=CN(C)C)cc2n1C(C)C>>Cc1nc2c(F)cc(C(=O)C(F)=CN(C)C)cc2n1C(C)C",
+      "conditions": [
+        {
+          "rank": "top-1",
+          "agents": [
+            {
+              "smiles": "Cc1nc2c(F)cc(C(O)C(F)=CN(C)C)cc2n1C(C)C",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "ClCCl",
+              "role": null
+            }
+          ],
+          "temperature_c": 28.6,
+          "score": 0.01837394126020797
+        },
+        {
+          "rank": "top-2",
+          "agents": [
+            {
+              "smiles": "Cc1nc2c(F)cc(C(O)C(F)=CN(C)C)cc2n1C(C)C",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "ClCCl",
+              "role": null
+            },
+            {
+              "smiles": "O=C(O)O[Na]",
+              "role": null
+            }
+          ],
+          "temperature_c": 28.2,
+          "score": 0.008304760591015948
+        },
+        {
+          "rank": "top-3",
+          "agents": [
+            {
+              "smiles": "Cc1nc2c(F)cc(C(O)C(F)=CN(C)C)cc2n1C(C)C",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "CC#N",
+              "role": null
+            },
+            {
+              "smiles": "ClCCl",
+              "role": null
+            }
+          ],
+          "temperature_c": 33.8,
+          "score": 0.0053444581577087
+        }
+      ],
+      "occurrences": [
+        {
+          "target": "abemaciclib",
+          "route_id": 1,
+          "step_no": 3,
+          "reaction_class": "Heck 반응",
+          "yield_model_domain": "out_of_domain"
+        },
+        {
+          "target": "abemaciclib",
+          "route_id": 3,
+          "step_no": 4,
+          "reaction_class": "Heck 반응",
+          "yield_model_domain": "out_of_domain"
+        }
+      ]
+    },
+    {
+      "rxn_smiles": "CCN1CCNCC1.BrCc1ccc(Br)nc1>>CCN1CCN(Cc2ccc(Br)nc2)CC1",
+      "conditions": [
+        {
+          "rank": "top-1",
+          "agents": [
+            {
+              "smiles": "CCN1CCNCC1",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "BrCc1ccc(Br)nc1",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "Cc1ccccc1",
+              "role": null
+            }
+          ],
+          "temperature_c": 75.8,
+          "score": 0.043995330327697646
+        },
+        {
+          "rank": "top-2",
+          "agents": [
+            {
+              "smiles": "CCN1CCNCC1",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "BrCc1ccc(Br)nc1",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "CC#N",
+              "role": null
+            }
+          ],
+          "temperature_c": 45.6,
+          "score": 0.011666365086010488
+        },
+        {
+          "rank": "top-3",
+          "agents": [
+            {
+              "smiles": "CCN1CCNCC1",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "BrCc1ccc(Br)nc1",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "O",
+              "role": null
+            },
+            {
+              "smiles": "Cc1ccccc1",
+              "role": null
+            }
+          ],
+          "temperature_c": 70.3,
+          "score": 0.006518772203650893
+        }
+      ],
+      "occurrences": [
+        {
+          "target": "abemaciclib",
+          "route_id": 1,
+          "step_no": 4,
+          "reaction_class": "N-알킬화",
+          "yield_model_domain": "out_of_domain"
+        },
+        {
+          "target": "abemaciclib",
+          "route_id": 3,
+          "step_no": 5,
+          "reaction_class": "N-알킬화",
+          "yield_model_domain": "out_of_domain"
+        }
+      ]
+    },
+    {
+      "rxn_smiles": "N=C(N)N.Cc1nc2c(F)cc(C(=O)C(F)=CN(C)C)cc2n1C(C)C>>Cc1nc2c(F)cc(-c3nc(N)ncc3F)cc2n1C(C)C",
+      "conditions": [
+        {
+          "rank": "top-1",
+          "agents": [
+            {
+              "smiles": "N=C(N)N",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "Cc1nc2c(F)cc(C(=O)C(F)=CN(C)C)cc2n1C(C)C",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "C1CCOC1",
+              "role": null
+            }
+          ],
+          "temperature_c": 42.2,
+          "score": 0.02485722717593397
+        },
+        {
+          "rank": "top-2",
+          "agents": [
+            {
+              "smiles": "N=C(N)N",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "Cc1nc2c(F)cc(C(=O)C(F)=CN(C)C)cc2n1C(C)C",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "ClCCl",
+              "role": null
+            }
+          ],
+          "temperature_c": 56.3,
+          "score": 0.010382363485825885
+        },
+        {
+          "rank": "top-3",
+          "agents": [
+            {
+              "smiles": "N=C(N)N",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "Cc1nc2c(F)cc(C(=O)C(F)=CN(C)C)cc2n1C(C)C",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "C1CCOC1",
+              "role": null
+            },
+            {
+              "smiles": "CCN(C(C)C)C(C)C",
+              "role": null
+            }
+          ],
+          "temperature_c": 48.1,
+          "score": 0.007810659243843193
+        }
+      ],
+      "occurrences": [
+        {
+          "target": "abemaciclib",
+          "route_id": 1,
+          "step_no": 5,
+          "reaction_class": "Heck 반응",
+          "yield_model_domain": "out_of_domain"
+        },
+        {
+          "target": "abemaciclib",
+          "route_id": 3,
+          "step_no": 6,
+          "reaction_class": "Heck 반응",
+          "yield_model_domain": "out_of_domain"
+        }
+      ]
+    },
+    {
+      "rxn_smiles": "O=P(Cl)(Cl)Cl.Cc1nc2c(F)cc(-c3nc(O)ncc3F)cc2[nH]1>>Cc1nc2c(F)cc(-c3nc(Cl)ncc3F)cc2[nH]1",
+      "conditions": [
+        {
+          "rank": "top-1",
+          "agents": [
+            {
+              "smiles": "O=P(Cl)(Cl)Cl",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "Cc1nc2c(F)cc(-c3nc(O)ncc3F)cc2[nH]1",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "C1CCOC1",
+              "role": null
+            }
+          ],
+          "temperature_c": 36.7,
+          "score": 0.03617116499324613
+        },
+        {
+          "rank": "top-2",
+          "agents": [
+            {
+              "smiles": "O=P(Cl)(Cl)Cl",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "Cc1nc2c(F)cc(-c3nc(O)ncc3F)cc2[nH]1",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "ClCCl",
+              "role": null
+            }
+          ],
+          "temperature_c": 72.8,
+          "score": 0.02133156771406708
+        },
+        {
+          "rank": "top-3",
+          "agents": [
+            {
+              "smiles": "O=P(Cl)(Cl)Cl",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "Cc1nc2c(F)cc(-c3nc(O)ncc3F)cc2[nH]1",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "CC#N",
+              "role": null
+            },
+            {
+              "smiles": "c1ccncc1",
+              "role": null
+            },
+            {
+              "smiles": "O=C(O)O[Na]",
+              "role": null
+            }
+          ],
+          "temperature_c": 68.8,
+          "score": 0.015105635399900653
+        }
+      ],
+      "occurrences": [
+        {
+          "target": "abemaciclib",
+          "route_id": 2,
+          "step_no": 1,
+          "reaction_class": "기타/미분류",
+          "yield_model_domain": "out_of_domain"
+        }
+      ]
+    },
+    {
+      "rxn_smiles": "Cc1ccc(N)nc1.Cc1nc2c(F)cc(-c3nc(Cl)ncc3F)cc2[nH]1>>Cc1ccc(Nc2ncc(F)c(-c3cc(F)c4nc(C)[nH]c4c3)n2)nc1",
+      "conditions": [
+        {
+          "rank": "top-1",
+          "agents": [
+            {
+              "smiles": "Cc1ccc(N)nc1",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "Cc1nc2c(F)cc(-c3nc(Cl)ncc3F)cc2[nH]1",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "CO",
+              "role": null
+            }
+          ],
+          "temperature_c": 76.5,
+          "score": 0.007310038866713275
+        },
+        {
+          "rank": "top-2",
+          "agents": [
+            {
+              "smiles": "Cc1ccc(N)nc1",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "Cc1nc2c(F)cc(-c3nc(Cl)ncc3F)cc2[nH]1",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "CO",
+              "role": null
+            },
+            {
+              "smiles": "ClCCl",
+              "role": null
+            }
+          ],
+          "temperature_c": 89.5,
+          "score": 0.005082333998476779
+        },
+        {
+          "rank": "top-3",
+          "agents": [
+            {
+              "smiles": "Cc1ccc(N)nc1",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "Cc1nc2c(F)cc(-c3nc(Cl)ncc3F)cc2[nH]1",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "CC#N",
+              "role": null
+            },
+            {
+              "smiles": "ClCCl",
+              "role": null
+            }
+          ],
+          "temperature_c": 74.1,
+          "score": 0.003899484160919592
+        }
+      ],
+      "occurrences": [
+        {
+          "target": "abemaciclib",
+          "route_id": 2,
+          "step_no": 2,
+          "reaction_class": "친핵성 방향족 치환(SNAr) — Buchwald–Hartwig 아민화와 경쟁",
+          "yield_model_domain": "buchwald_hartwig"
+        }
+      ]
+    },
+    {
+      "rxn_smiles": "O=C1CCC(=O)N1Br.Cc1ccc(Nc2ncc(F)c(-c3cc(F)c4nc(C)[nH]c4c3)n2)nc1>>Cc1nc2c(F)cc(-c3nc(Nc4ccc(CBr)cn4)ncc3F)cc2[nH]1",
+      "conditions": [
+        {
+          "rank": "top-1",
+          "agents": [
+            {
+              "smiles": "O=C1CCC(=O)N1Br",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "Cc1ccc(Nc2ncc(F)c(-c3cc(F)c4nc(C)[nH]c4c3)n2)nc1",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "C1CCOC1",
+              "role": null
+            }
+          ],
+          "temperature_c": 36.3,
+          "score": 0.04445457761308136
+        },
+        {
+          "rank": "top-2",
+          "agents": [
+            {
+              "smiles": "O=C1CCC(=O)N1Br",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "Cc1ccc(Nc2ncc(F)c(-c3cc(F)c4nc(C)[nH]c4c3)n2)nc1",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "CC#N",
+              "role": null
+            }
+          ],
+          "temperature_c": 56.4,
+          "score": 0.01654958644871829
+        },
+        {
+          "rank": "top-3",
+          "agents": [
+            {
+              "smiles": "O=C1CCC(=O)N1Br",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "Cc1ccc(Nc2ncc(F)c(-c3cc(F)c4nc(C)[nH]c4c3)n2)nc1",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "CC#N",
+              "role": null
+            },
+            {
+              "smiles": "O=C(O)O[Na]",
+              "role": null
+            }
+          ],
+          "temperature_c": 47.2,
+          "score": 0.008336188604663886
+        }
+      ],
+      "occurrences": [
+        {
+          "target": "abemaciclib",
+          "route_id": 2,
+          "step_no": 3,
+          "reaction_class": "기타/미분류",
+          "yield_model_domain": "out_of_domain"
+        }
+      ]
+    },
+    {
+      "rxn_smiles": "CC(C)I.Cc1nc2c(F)cc(-c3nc(Nc4ccc(CBr)cn4)ncc3F)cc2[nH]1>>Cc1nc2c(F)cc(-c3nc(Nc4ccc(CBr)cn4)ncc3F)cc2n1C(C)C",
+      "conditions": [
+        {
+          "rank": "top-1",
+          "agents": [
+            {
+              "smiles": "CC(C)I",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "Cc1nc2c(F)cc(-c3nc(Nc4ccc(CBr)cn4)ncc3F)cc2[nH]1",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "CC#N",
+              "role": null
+            }
+          ],
+          "temperature_c": 46.0,
+          "score": 0.0466614130252232
+        },
+        {
+          "rank": "top-2",
+          "agents": [
+            {
+              "smiles": "CC(C)I",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "Cc1nc2c(F)cc(-c3nc(Nc4ccc(CBr)cn4)ncc3F)cc2[nH]1",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "CC#N",
+              "role": null
+            },
+            {
+              "smiles": "O=C(O)O[Na]",
+              "role": null
+            }
+          ],
+          "temperature_c": 43.8,
+          "score": 0.043633517429099156
+        },
+        {
+          "rank": "top-3",
+          "agents": [
+            {
+              "smiles": "CC(C)I",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "Cc1nc2c(F)cc(-c3nc(Nc4ccc(CBr)cn4)ncc3F)cc2[nH]1",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "C1CCOC1",
+              "role": null
+            }
+          ],
+          "temperature_c": 38.4,
+          "score": 0.027774202225735456
+        }
+      ],
+      "occurrences": [
+        {
+          "target": "abemaciclib",
+          "route_id": 2,
+          "step_no": 4,
+          "reaction_class": "N-알킬화",
+          "yield_model_domain": "out_of_domain"
+        }
+      ]
+    },
+    {
+      "rxn_smiles": "CC(C)Nc1cc(C(O)C(F)=CN(C)C)cc(F)c1[N+](=O)[O-]>>CC(C)Nc1cc(C(O)C(F)=CN(C)C)cc(F)c1N",
+      "conditions": [
+        {
+          "rank": "top-1",
+          "agents": [
+            {
+              "smiles": "CC(C)Nc1cc(C(O)C(F)=CN(C)C)cc(F)c1[N+](=O)[O-]",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "ClCCl",
+              "role": null
+            }
+          ],
+          "temperature_c": 9.8,
+          "score": 0.07636221330190285
+        },
+        {
+          "rank": "top-2",
+          "agents": [
+            {
+              "smiles": "CC(C)Nc1cc(C(O)C(F)=CN(C)C)cc(F)c1[N+](=O)[O-]",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "O",
+              "role": null
+            },
+            {
+              "smiles": "CC#N",
+              "role": null
+            }
+          ],
+          "temperature_c": 21.1,
+          "score": 0.02701974635494666
+        },
+        {
+          "rank": "top-3",
+          "agents": [
+            {
+              "smiles": "CC(C)Nc1cc(C(O)C(F)=CN(C)C)cc(F)c1[N+](=O)[O-]",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "O",
+              "role": null
+            },
+            {
+              "smiles": "ClCCl",
+              "role": null
+            }
+          ],
+          "temperature_c": 6.1,
+          "score": 0.015632320597119744
+        }
+      ],
+      "occurrences": [
+        {
+          "target": "abemaciclib",
+          "route_id": 3,
+          "step_no": 1,
+          "reaction_class": "Heck 반응",
+          "yield_model_domain": "out_of_domain"
+        }
+      ]
+    },
+    {
+      "rxn_smiles": "CC1(C)OB(c2cc(F)c3nc(C)n(C(C)C)c3c2)OC1(C)C.Clc1ncc(F)c(Cl)n1>>Clc1ncc(F)c(-c2cc(F)c3nc(C)n(C(C)C)c3c2)n1",
+      "conditions": [
+        {
+          "rank": "top-1",
+          "agents": [
+            {
+              "smiles": "CC1(C)OB(c2cc(F)c3nc(C)n(C(C)C)c3c2)OC1(C)C",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "Clc1ncc(F)c(Cl)n1",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "C1CCOC1",
+              "role": null
+            },
+            {
+              "smiles": "O=C(O)O[Na]",
+              "role": null
+            }
+          ],
+          "temperature_c": 46.5,
+          "score": 0.015752815986526
+        },
+        {
+          "rank": "top-2",
+          "agents": [
+            {
+              "smiles": "CC1(C)OB(c2cc(F)c3nc(C)n(C(C)C)c3c2)OC1(C)C",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "Clc1ncc(F)c(Cl)n1",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "O",
+              "role": null
+            },
+            {
+              "smiles": "C1CCOC1",
+              "role": null
+            },
+            {
+              "smiles": "O=C(O)O[Na]",
+              "role": null
+            }
+          ],
+          "temperature_c": 39.1,
+          "score": 0.011508364208108395
+        },
+        {
+          "rank": "top-3",
+          "agents": [
+            {
+              "smiles": "CC1(C)OB(c2cc(F)c3nc(C)n(C(C)C)c3c2)OC1(C)C",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "Clc1ncc(F)c(Cl)n1",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "O",
+              "role": null
+            },
+            {
+              "smiles": "C1CCOC1",
+              "role": null
+            }
+          ],
+          "temperature_c": 36.1,
+          "score": 0.006881925817843845
+        }
+      ],
+      "occurrences": [
+        {
+          "target": "abemaciclib-literature",
+          "route_id": 1,
+          "step_no": 1,
+          "reaction_class": "Suzuki–Miyaura 크로스 커플링",
+          "yield_model_domain": "suzuki_miyaura"
+        }
+      ]
+    },
+    {
+      "rxn_smiles": "Clc1ncc(F)c(-c2cc(F)c3nc(C)n(C(C)C)c3c2)n1.O=Cc1ccc(N)nc1>>O=Cc1ccc(Nc2ncc(F)c(-c3cc(F)c4nc(C)n(C(C)C)c4c3)n2)nc1",
+      "conditions": [
+        {
+          "rank": "top-1",
+          "agents": [
+            {
+              "smiles": "Clc1ncc(F)c(-c2cc(F)c3nc(C)n(C(C)C)c3c2)n1",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "O=Cc1ccc(N)nc1",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "CC#N",
+              "role": null
+            },
+            {
+              "smiles": "ClCCl",
+              "role": null
+            }
+          ],
+          "temperature_c": 57.3,
+          "score": 0.017755228557633167
+        },
+        {
+          "rank": "top-2",
+          "agents": [
+            {
+              "smiles": "Clc1ncc(F)c(-c2cc(F)c3nc(C)n(C(C)C)c3c2)n1",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "O=Cc1ccc(N)nc1",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "CC#N",
+              "role": null
+            },
+            {
+              "smiles": "ClCCl",
+              "role": null
+            },
+            {
+              "smiles": "O=C(O)O[Na]",
+              "role": null
+            }
+          ],
+          "temperature_c": 53.9,
+          "score": 0.017020160008160975
+        },
+        {
+          "rank": "top-3",
+          "agents": [
+            {
+              "smiles": "Clc1ncc(F)c(-c2cc(F)c3nc(C)n(C(C)C)c3c2)n1",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "O=Cc1ccc(N)nc1",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "CO",
+              "role": null
+            },
+            {
+              "smiles": "ClCCl",
+              "role": null
+            }
+          ],
+          "temperature_c": 70.4,
+          "score": 0.00557872429350572
+        }
+      ],
+      "occurrences": [
+        {
+          "target": "abemaciclib-literature",
+          "route_id": 1,
+          "step_no": 2,
+          "reaction_class": "친핵성 방향족 치환(SNAr) — Buchwald–Hartwig 아민화와 경쟁",
+          "yield_model_domain": "buchwald_hartwig"
+        }
+      ]
+    },
+    {
+      "rxn_smiles": "CCCCc1nc(Cl)c(CO)[nH]1.OB(O)c1ccc(CBr)cc1>>CCCCc1nc(Cl)c(CO)n1Cc1ccc(B(O)O)cc1",
+      "conditions": [
+        {
+          "rank": "top-1",
+          "agents": [
+            {
+              "smiles": "CCCCc1nc(Cl)c(CO)[nH]1",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "OB(O)c1ccc(CBr)cc1",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "c1ccc(P(c2ccccc2)c2ccccc2)cc1",
+              "role": null
+            },
+            {
+              "smiles": "[Pd]",
+              "role": null
+            }
+          ],
+          "temperature_c": 48.0,
+          "score": 0.005657794047753586
+        },
+        {
+          "rank": "top-2",
+          "agents": [
+            {
+              "smiles": "CCCCc1nc(Cl)c(CO)[nH]1",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "OB(O)c1ccc(CBr)cc1",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "O=C(O[Na])O[Na]",
+              "role": null
+            },
+            {
+              "smiles": "c1ccc(P(c2ccccc2)c2ccccc2)cc1",
+              "role": null
+            },
+            {
+              "smiles": "[Pd]",
+              "role": null
+            },
+            {
+              "smiles": "COCCOC",
+              "role": null
+            }
+          ],
+          "temperature_c": 60.6,
+          "score": 0.0017636227891591934
+        },
+        {
+          "rank": "top-3",
+          "agents": [
+            {
+              "smiles": "CCCCc1nc(Cl)c(CO)[nH]1",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "OB(O)c1ccc(CBr)cc1",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "C1COCCO1",
+              "role": null
+            },
+            {
+              "smiles": "O=C(O[Na])O[Na]",
+              "role": null
+            },
+            {
+              "smiles": "c1ccc(P(c2ccccc2)c2ccccc2)cc1",
+              "role": null
+            },
+            {
+              "smiles": "[Pd]",
+              "role": null
+            }
+          ],
+          "temperature_c": 72.8,
+          "score": 0.0015686902366515007
+        }
+      ],
+      "occurrences": [
+        {
+          "target": "losartan",
+          "route_id": 1,
+          "step_no": 1,
+          "reaction_class": "N-알킬화",
+          "yield_model_domain": "out_of_domain"
+        }
+      ]
+    },
+    {
+      "rxn_smiles": "Brc1ccccc1-c1nnn[nH]1.CCCCc1nc(Cl)c(CO)n1Cc1ccc(B(O)O)cc1>>CCCCc1nc(Cl)c(CO)n1Cc1ccc(-c2ccccc2-c2nnn[nH]2)cc1",
+      "conditions": [
+        {
+          "rank": "top-1",
+          "agents": [
+            {
+              "smiles": "Brc1ccccc1-c1nnn[nH]1",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "CCCCc1nc(Cl)c(CO)n1Cc1ccc(B(O)O)cc1",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "CO",
+              "role": null
+            }
+          ],
+          "temperature_c": 55.4,
+          "score": 0.030090992463142285
+        },
+        {
+          "rank": "top-2",
+          "agents": [
+            {
+              "smiles": "Brc1ccccc1-c1nnn[nH]1",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "CCCCc1nc(Cl)c(CO)n1Cc1ccc(B(O)O)cc1",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "CN(C)C=O",
+              "role": null
+            }
+          ],
+          "temperature_c": 67.2,
+          "score": 0.01710241794703904
+        },
+        {
+          "rank": "top-3",
+          "agents": [
+            {
+              "smiles": "Brc1ccccc1-c1nnn[nH]1",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "CCCCc1nc(Cl)c(CO)n1Cc1ccc(B(O)O)cc1",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "CN(C)C=O",
+              "role": null
+            },
+            {
+              "smiles": "O",
+              "role": null
+            }
+          ],
+          "temperature_c": 56.9,
+          "score": 0.009732405526049467
+        }
+      ],
+      "occurrences": [
+        {
+          "target": "losartan",
+          "route_id": 1,
+          "step_no": 2,
+          "reaction_class": "Suzuki–Miyaura 크로스 커플링",
+          "yield_model_domain": "suzuki_miyaura"
+        }
+      ]
+    },
+    {
+      "rxn_smiles": "CCCCc1nc(Cl)c(CO)[nH]1.BrCc1ccc(Br)cc1>>CCCCc1nc(Cl)c(CO)n1Cc1ccc(Br)cc1",
+      "conditions": [
+        {
+          "rank": "top-1",
+          "agents": [
+            {
+              "smiles": "CCCCc1nc(Cl)c(CO)[nH]1",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "BrCc1ccc(Br)cc1",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "C1CCOC1",
+              "role": null
+            },
+            {
+              "smiles": "[Li]CCCC",
+              "role": null
+            }
+          ],
+          "temperature_c": -42.6,
+          "score": 0.016015606764161194
+        },
+        {
+          "rank": "top-2",
+          "agents": [
+            {
+              "smiles": "CCCCc1nc(Cl)c(CO)[nH]1",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "BrCc1ccc(Br)cc1",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "O",
+              "role": null
+            },
+            {
+              "smiles": "C1CCOC1",
+              "role": null
+            },
+            {
+              "smiles": "[NaH]",
+              "role": null
+            }
+          ],
+          "temperature_c": 19.0,
+          "score": 0.004186438033709781
+        },
+        {
+          "rank": "top-3",
+          "agents": [
+            {
+              "smiles": "CCCCc1nc(Cl)c(CO)[nH]1",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "BrCc1ccc(Br)cc1",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "C1CCOC1",
+              "role": null
+            },
+            {
+              "smiles": "[Li]CCCC",
+              "role": null
+            },
+            {
+              "smiles": "CCCCCC",
+              "role": null
+            }
+          ],
+          "temperature_c": -33.6,
+          "score": 0.001887201106778409
+        }
+      ],
+      "occurrences": [
+        {
+          "target": "losartan",
+          "route_id": 2,
+          "step_no": 1,
+          "reaction_class": "N-알킬화",
+          "yield_model_domain": "out_of_domain"
+        }
+      ]
+    },
+    {
+      "rxn_smiles": "OB(O)c1ccccc1-c1nnn[nH]1.CCCCc1nc(Cl)c(CO)n1Cc1ccc(Br)cc1>>CCCCc1nc(Cl)c(CO)n1Cc1ccc(-c2ccccc2-c2nnn[nH]2)cc1",
+      "conditions": [
+        {
+          "rank": "top-1",
+          "agents": [
+            {
+              "smiles": "OB(O)c1ccccc1-c1nnn[nH]1",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "CCCCc1nc(Cl)c(CO)n1Cc1ccc(Br)cc1",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "CO",
+              "role": null
+            }
+          ],
+          "temperature_c": 55.4,
+          "score": 0.03212118517107854
+        },
+        {
+          "rank": "top-2",
+          "agents": [
+            {
+              "smiles": "OB(O)c1ccccc1-c1nnn[nH]1",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "CCCCc1nc(Cl)c(CO)n1Cc1ccc(Br)cc1",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "CN(C)C=O",
+              "role": null
+            }
+          ],
+          "temperature_c": 68.7,
+          "score": 0.016933080089219565
+        },
+        {
+          "rank": "top-3",
+          "agents": [
+            {
+              "smiles": "OB(O)c1ccccc1-c1nnn[nH]1",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "CCCCc1nc(Cl)c(CO)n1Cc1ccc(Br)cc1",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "CN(C)C=O",
+              "role": null
+            },
+            {
+              "smiles": "O",
+              "role": null
+            }
+          ],
+          "temperature_c": 58.0,
+          "score": 0.00944246462511854
+        }
+      ],
+      "occurrences": [
+        {
+          "target": "losartan",
+          "route_id": 2,
+          "step_no": 2,
+          "reaction_class": "Suzuki–Miyaura 크로스 커플링",
+          "yield_model_domain": "suzuki_miyaura"
+        },
+        {
+          "target": "losartan",
+          "route_id": 3,
+          "step_no": 2,
+          "reaction_class": "Suzuki–Miyaura 크로스 커플링",
+          "yield_model_domain": "suzuki_miyaura"
+        }
+      ]
+    },
+    {
+      "rxn_smiles": "OCc1ccc(Br)cc1.CCCCc1nc(Cl)c(CO)[nH]1>>CCCCc1nc(Cl)c(CO)n1Cc1ccc(Br)cc1",
+      "conditions": [
+        {
+          "rank": "top-1",
+          "agents": [
+            {
+              "smiles": "OCc1ccc(Br)cc1",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "CCCCc1nc(Cl)c(CO)[nH]1",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "CCOC(C)=O",
+              "role": null
+            },
+            {
+              "smiles": "CCCCCC",
+              "role": null
+            }
+          ],
+          "temperature_c": 74.8,
+          "score": 0.02885780830157859
+        },
+        {
+          "rank": "top-2",
+          "agents": [
+            {
+              "smiles": "OCc1ccc(Br)cc1",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "CCCCc1nc(Cl)c(CO)[nH]1",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "CCCCCC",
+              "role": null
+            }
+          ],
+          "temperature_c": 72.9,
+          "score": 0.00968404971821435
+        },
+        {
+          "rank": "top-3",
+          "agents": [
+            {
+              "smiles": "OCc1ccc(Br)cc1",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "CCCCc1nc(Cl)c(CO)[nH]1",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "CN(C)C=O",
+              "role": null
+            },
+            {
+              "smiles": "CCOC(C)=O",
+              "role": null
+            },
+            {
+              "smiles": "CCCCCC",
+              "role": null
+            }
+          ],
+          "temperature_c": 62.3,
+          "score": 0.008564404566963118
+        }
+      ],
+      "occurrences": [
+        {
+          "target": "losartan",
+          "route_id": 3,
+          "step_no": 1,
+          "reaction_class": "기타/미분류",
+          "yield_model_domain": "out_of_domain"
+        }
+      ]
+    },
+    {
+      "rxn_smiles": "CCN1CCN(Cc2ccc(Br)nc2)CC1.Cc1nc2c(F)cc(-c3nc(N)ncc3F)cc2n1C(C)C>>CCN1CCN(Cc2ccc(Nc3ncc(F)c(-c4cc(F)c5nc(C)n(C(C)C)c5c4)n3)nc2)CC1",
+      "conditions": [
+        {
+          "rank": "top-1",
+          "agents": [
+            {
+              "smiles": "CCN1CCN(Cc2ccc(Br)nc2)CC1",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "Cc1nc2c(F)cc(-c3nc(N)ncc3F)cc2n1C(C)C",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "C1COCCO1",
+              "role": null
+            },
+            {
+              "smiles": "[Pd]",
+              "role": null
+            },
+            {
+              "smiles": "CC1(C)c2cccc(P(c3ccccc3)c3ccccc3)c2Oc2c(P(c3ccccc3)c3ccccc3)cccc21",
+              "role": null
+            },
+            {
+              "smiles": "O=C(O[Cs])O[Cs]",
+              "role": null
+            }
+          ],
+          "temperature_c": 130.3,
+          "score": 0.059534059058082796
+        },
+        {
+          "rank": "top-2",
+          "agents": [
+            {
+              "smiles": "CCN1CCN(Cc2ccc(Br)nc2)CC1",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "Cc1nc2c(F)cc(-c3nc(N)ncc3F)cc2n1C(C)C",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "C1COCCO1",
+              "role": null
+            },
+            {
+              "smiles": "[Pd]",
+              "role": null
+            },
+            {
+              "smiles": "O=C(O[Cs])O[Cs]",
+              "role": null
+            },
+            {
+              "smiles": "CC(C)c1cc(C(C)C)c(c2ccccc2P(C2CCCCC2)C2CCCCC2)c(C(C)C)c1",
+              "role": null
+            }
+          ],
+          "temperature_c": 127.7,
+          "score": 0.01462812501361525
+        },
+        {
+          "rank": "top-3",
+          "agents": [
+            {
+              "smiles": "CCN1CCN(Cc2ccc(Br)nc2)CC1",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "Cc1nc2c(F)cc(-c3nc(N)ncc3F)cc2n1C(C)C",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "C1COCCO1",
+              "role": null
+            },
+            {
+              "smiles": "[Pd]",
+              "role": null
+            },
+            {
+              "smiles": "O=C(O[Cs])O[Cs]",
+              "role": null
+            },
+            {
+              "smiles": "c1ccc(P(c2ccccc2)c2ccc3ccccc3c2c2c(P(c3ccccc3)c3ccccc3)ccc3ccccc32)cc1",
+              "role": null
+            }
+          ],
+          "temperature_c": 124.8,
+          "score": 0.01248252702981703
+        }
+      ],
+      "model": "FP",
+      "occurrences": [
+        {
+          "target": "abemaciclib",
+          "route_id": 1,
+          "step_no": 6,
+          "reaction_class": "친핵성 방향족 치환(SNAr) — Buchwald–Hartwig 아민화와 경쟁",
+          "yield_model_domain": "buchwald_hartwig"
+        },
+        {
+          "target": "abemaciclib",
+          "route_id": 3,
+          "step_no": 7,
+          "reaction_class": "친핵성 방향족 치환(SNAr) — Buchwald–Hartwig 아민화와 경쟁",
+          "yield_model_domain": "buchwald_hartwig"
+        }
+      ]
+    },
+    {
+      "rxn_smiles": "CCN1CCNCC1.Cc1nc2c(F)cc(-c3nc(Nc4ccc(CBr)cn4)ncc3F)cc2n1C(C)C>>CCN1CCN(Cc2ccc(Nc3ncc(F)c(-c4cc(F)c5nc(C)n(C(C)C)c5c4)n3)nc2)CC1",
+      "conditions": [
+        {
+          "rank": "top-1",
+          "agents": [
+            {
+              "smiles": "CCN1CCNCC1",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "Cc1nc2c(F)cc(-c3nc(Nc4ccc(CBr)cn4)ncc3F)cc2n1C(C)C",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "CN(C)C=O",
+              "role": null
+            },
+            {
+              "smiles": "O=C(O[K])O[K]",
+              "role": null
+            }
+          ],
+          "temperature_c": 58.0,
+          "score": 0.13418266491896244
+        },
+        {
+          "rank": "top-2",
+          "agents": [
+            {
+              "smiles": "CCN1CCNCC1",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "Cc1nc2c(F)cc(-c3nc(Nc4ccc(CBr)cn4)ncc3F)cc2n1C(C)C",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "CN(C)C=O",
+              "role": null
+            },
+            {
+              "smiles": "CCN(C(C)C)C(C)C",
+              "role": null
+            }
+          ],
+          "temperature_c": 58.9,
+          "score": 0.04059151413881278
+        },
+        {
+          "rank": "top-3",
+          "agents": [
+            {
+              "smiles": "CCN1CCNCC1",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "Cc1nc2c(F)cc(-c3nc(Nc4ccc(CBr)cn4)ncc3F)cc2n1C(C)C",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "CN(C)C=O",
+              "role": null
+            }
+          ],
+          "temperature_c": 59.3,
+          "score": 0.03284053324209868
+        }
+      ],
+      "model": "FP",
+      "occurrences": [
+        {
+          "target": "abemaciclib",
+          "route_id": 2,
+          "step_no": 5,
+          "reaction_class": "N-알킬화",
+          "yield_model_domain": "out_of_domain"
+        }
+      ]
+    },
+    {
+      "rxn_smiles": "O=Cc1ccc(Nc2ncc(F)c(-c3cc(F)c4nc(C)n(C(C)C)c4c3)n2)nc1.CCN1CCNCC1>>CCN1CCN(Cc2ccc(Nc3ncc(F)c(-c4cc(F)c5nc(C)n(C(C)C)c5c4)n3)nc2)CC1",
+      "conditions": [
+        {
+          "rank": "top-1",
+          "agents": [
+            {
+              "smiles": "O=Cc1ccc(Nc2ncc(F)c(-c3cc(F)c4nc(C)n(C(C)C)c4c3)n2)nc1",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "CCN1CCNCC1",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "ClCCl",
+              "role": null
+            },
+            {
+              "smiles": "CC(=O)O[BH-](OC(C)=O)OC(C)=O.[Na+]",
+              "role": null
+            },
+            {
+              "smiles": "CC(=O)O",
+              "role": null
+            }
+          ],
+          "temperature_c": 24.1,
+          "score": 0.126979973152606
+        },
+        {
+          "rank": "top-2",
+          "agents": [
+            {
+              "smiles": "O=Cc1ccc(Nc2ncc(F)c(-c3cc(F)c4nc(C)n(C(C)C)c4c3)n2)nc1",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "CCN1CCNCC1",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "ClCCl",
+              "role": null
+            },
+            {
+              "smiles": "CC(=O)O[BH-](OC(C)=O)OC(C)=O.[Na+]",
+              "role": null
+            }
+          ],
+          "temperature_c": 19.1,
+          "score": 0.016817775640681234
+        },
+        {
+          "rank": "top-3",
+          "agents": [
+            {
+              "smiles": "O=Cc1ccc(Nc2ncc(F)c(-c3cc(F)c4nc(C)n(C(C)C)c4c3)n2)nc1",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "CCN1CCNCC1",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "ClCCCl",
+              "role": null
+            },
+            {
+              "smiles": "CC(=O)O[BH-](OC(C)=O)OC(C)=O.[Na+]",
+              "role": null
+            },
+            {
+              "smiles": "CC(=O)O",
+              "role": null
+            }
+          ],
+          "temperature_c": 30.7,
+          "score": 0.008402927624219634
+        }
+      ],
+      "model": "FP",
+      "occurrences": [
+        {
+          "target": "abemaciclib-literature",
+          "route_id": 1,
+          "step_no": 3,
+          "reaction_class": "환원적 아민화",
+          "yield_model_domain": "out_of_domain"
+        }
+      ]
+    },
+    {
+      "rxn_smiles": "O=C(O)c1ccccc1.CC1=C2[C@H](O)C(=O)[C@@]3(C)[C@H]([C@H](O)[C@](O)(C[C@@H]1OC(=O)[C@H](O)[C@@H](NC(=O)c1ccccc1)c1ccccc1)C2(C)C)[C@]1(O)CO[C@@H]1C[C@@H]3O>>CC1=C2[C@H](O)C(=O)[C@@]3(C)[C@H]([C@H](O)[C@](O)(C[C@@H]1OC(=O)[C@H](OC(=O)c1ccccc1)[C@@H](NC(=O)c1ccccc1)c1ccccc1)C2(C)C)[C@]1(O)CO[C@@H]1C[C@@H]3O",
+      "conditions": [
+        {
+          "rank": "top-1",
+          "agents": [
+            {
+              "smiles": "O=C(O)c1ccccc1",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "CC1=C2[C@H](O)C(=O)[C@@]3(C)[C@H]([C@H](O)[C@](O)(C[C@@H]1OC(=O)[C@H](O)[C@@H](NC(=O)c1ccccc1)c1ccccc1)C2(C)C)[C@]1(O)CO[C@@H]1C[C@@H]3O",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "C1CCOC1",
+              "role": null
+            }
+          ],
+          "temperature_c": 19.6,
+          "score": 0.07502736590884629
+        },
+        {
+          "rank": "top-2",
+          "agents": [
+            {
+              "smiles": "O=C(O)c1ccccc1",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "CC1=C2[C@H](O)C(=O)[C@@]3(C)[C@H]([C@H](O)[C@](O)(C[C@@H]1OC(=O)[C@H](O)[C@@H](NC(=O)c1ccccc1)c1ccccc1)C2(C)C)[C@]1(O)CO[C@@H]1C[C@@H]3O",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "C1CCOC1",
+              "role": null
+            },
+            {
+              "smiles": "c1ccc(P(c2ccccc2)c2ccccc2)cc1",
+              "role": null
+            }
+          ],
+          "temperature_c": 20.2,
+          "score": 0.0585474463897211
+        },
+        {
+          "rank": "top-3",
+          "agents": [
+            {
+              "smiles": "O=C(O)c1ccccc1",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "CC1=C2[C@H](O)C(=O)[C@@]3(C)[C@H]([C@H](O)[C@](O)(C[C@@H]1OC(=O)[C@H](O)[C@@H](NC(=O)c1ccccc1)c1ccccc1)C2(C)C)[C@]1(O)CO[C@@H]1C[C@@H]3O",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "C1CCOC1",
+              "role": null
+            },
+            {
+              "smiles": "CN(C)c1ccncc1",
+              "role": null
+            }
+          ],
+          "temperature_c": 21.1,
+          "score": 0.0486772103762873
+        }
+      ],
+      "model": "FP",
+      "occurrences": [
+        {
+          "target": "paclitaxel",
+          "route_id": 1,
+          "step_no": 1,
+          "reaction_class": "카보닐 환원",
+          "yield_model_domain": "out_of_domain"
+        }
+      ]
+    },
+    {
+      "rxn_smiles": "O=C(O)c1ccccc1.CC1=C2[C@H](O)C(=O)[C@@]3(C)[C@H]([C@H](O)[C@](O)(C[C@@H]1OC(=O)[C@H](OC(=O)c1ccccc1)[C@@H](NC(=O)c1ccccc1)c1ccccc1)C2(C)C)[C@]1(O)CO[C@@H]1C[C@@H]3O>>CC1=C2[C@H](O)C(=O)[C@@]3(C)[C@H]([C@H](OC(=O)c4ccccc4)[C@](O)(C[C@@H]1OC(=O)[C@H](OC(=O)c1ccccc1)[C@@H](NC(=O)c1ccccc1)c1ccccc1)C2(C)C)[C@]1(O)CO[C@@H]1C[C@@H]3O",
+      "conditions": [
+        {
+          "rank": "top-1",
+          "agents": [
+            {
+              "smiles": "O=C(O)c1ccccc1",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "CC1=C2[C@H](O)C(=O)[C@@]3(C)[C@H]([C@H](O)[C@](O)(C[C@@H]1OC(=O)[C@H](OC(=O)c1ccccc1)[C@@H](NC(=O)c1ccccc1)c1ccccc1)C2(C)C)[C@]1(O)CO[C@@H]1C[C@@H]3O",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "C1CCOC1",
+              "role": null
+            }
+          ],
+          "temperature_c": 22.8,
+          "score": 0.169004521261094
+        },
+        {
+          "rank": "top-2",
+          "agents": [
+            {
+              "smiles": "O=C(O)c1ccccc1",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "CC1=C2[C@H](O)C(=O)[C@@]3(C)[C@H]([C@H](O)[C@](O)(C[C@@H]1OC(=O)[C@H](OC(=O)c1ccccc1)[C@@H](NC(=O)c1ccccc1)c1ccccc1)C2(C)C)[C@]1(O)CO[C@@H]1C[C@@H]3O",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "C1CCOC1",
+              "role": null
+            },
+            {
+              "smiles": "CN(C)c1ccncc1",
+              "role": null
+            }
+          ],
+          "temperature_c": 23.0,
+          "score": 0.1042280565807726
+        },
+        {
+          "rank": "top-3",
+          "agents": [
+            {
+              "smiles": "O=C(O)c1ccccc1",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "CC1=C2[C@H](O)C(=O)[C@@]3(C)[C@H]([C@H](O)[C@](O)(C[C@@H]1OC(=O)[C@H](OC(=O)c1ccccc1)[C@@H](NC(=O)c1ccccc1)c1ccccc1)C2(C)C)[C@]1(O)CO[C@@H]1C[C@@H]3O",
+              "role": "REACTANT"
+            }
+          ],
+          "temperature_c": 31.5,
+          "score": 0.0713881179690361
+        }
+      ],
+      "model": "FP",
+      "occurrences": [
+        {
+          "target": "paclitaxel",
+          "route_id": 1,
+          "step_no": 2,
+          "reaction_class": "카보닐 환원",
+          "yield_model_domain": "out_of_domain"
+        }
+      ]
+    },
+    {
+      "rxn_smiles": "CC(=O)OC(C)=O.CC1=C2[C@H](O)C(=O)[C@@]3(C)[C@H]([C@H](OC(=O)c4ccccc4)[C@](O)(C[C@@H]1OC(=O)[C@H](OC(=O)c1ccccc1)[C@@H](NC(=O)c1ccccc1)c1ccccc1)C2(C)C)[C@]1(O)CO[C@@H]1C[C@@H]3O>>CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@H](OC(=O)c4ccccc4)[C@@H](NC(=O)c4ccccc4)c4ccccc4)C(C)=C1C3(C)C)[C@]1(O)CO[C@@H]1C[C@@H]2O",
+      "conditions": [
+        {
+          "rank": "top-1",
+          "agents": [
+            {
+              "smiles": "CC(=O)OC(C)=O",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "CC1=C2[C@H](O)C(=O)[C@@]3(C)[C@H]([C@H](OC(=O)c4ccccc4)[C@](O)(C[C@@H]1OC(=O)[C@H](OC(=O)c1ccccc1)[C@@H](NC(=O)c1ccccc1)c1ccccc1)C2(C)C)[C@]1(O)CO[C@@H]1C[C@@H]3O",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "CN(C)c1ccncc1",
+              "role": null
+            }
+          ],
+          "temperature_c": 24.6,
+          "score": 0.3606522618814818
+        },
+        {
+          "rank": "top-2",
+          "agents": [
+            {
+              "smiles": "CC(=O)OC(C)=O",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "CC1=C2[C@H](O)C(=O)[C@@]3(C)[C@H]([C@H](OC(=O)c4ccccc4)[C@](O)(C[C@@H]1OC(=O)[C@H](OC(=O)c1ccccc1)[C@@H](NC(=O)c1ccccc1)c1ccccc1)C2(C)C)[C@]1(O)CO[C@@H]1C[C@@H]3O",
+              "role": "REACTANT"
+            }
+          ],
+          "temperature_c": 25.8,
+          "score": 0.2246190458536148
+        },
+        {
+          "rank": "top-3",
+          "agents": [
+            {
+              "smiles": "CC(=O)OC(C)=O",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "CC1=C2[C@H](O)C(=O)[C@@]3(C)[C@H]([C@H](OC(=O)c4ccccc4)[C@](O)(C[C@@H]1OC(=O)[C@H](OC(=O)c1ccccc1)[C@@H](NC(=O)c1ccccc1)c1ccccc1)C2(C)C)[C@]1(O)CO[C@@H]1C[C@@H]3O",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "C1CCOC1",
+              "role": null
+            },
+            {
+              "smiles": "CN(C)c1ccncc1",
+              "role": null
+            }
+          ],
+          "temperature_c": 16.6,
+          "score": 0.07053412269237201
+        }
+      ],
+      "model": "FP",
+      "occurrences": [
+        {
+          "target": "paclitaxel",
+          "route_id": 1,
+          "step_no": 3,
+          "reaction_class": "카보닐 환원",
+          "yield_model_domain": "out_of_domain"
+        }
+      ]
+    },
+    {
+      "rxn_smiles": "CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@H](OC(=O)c4ccccc4)[C@@H](NC(=O)c4ccccc4)c4ccccc4)C(C)=C1C3(C)C)[C@]1(O)CO[C@@H]1C[C@@H]2O>>CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@H](O)[C@@H](NC(=O)c4ccccc4)c4ccccc4)C(C)=C1C3(C)C)[C@]1(O)CO[C@@H]1C[C@@H]2O",
+      "conditions": [
+        {
+          "rank": "top-1",
+          "agents": [
+            {
+              "smiles": "CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@H](OC(=O)c4ccccc4)[C@@H](NC(=O)c4ccccc4)c4ccccc4)C(C)=C1C3(C)C)[C@]1(O)CO[C@@H]1C[C@@H]2O",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "C1CCOC1",
+              "role": null
+            }
+          ],
+          "temperature_c": 19.7,
+          "score": 0.1782938052817542
+        },
+        {
+          "rank": "top-2",
+          "agents": [
+            {
+              "smiles": "CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@H](OC(=O)c4ccccc4)[C@@H](NC(=O)c4ccccc4)c4ccccc4)C(C)=C1C3(C)C)[C@]1(O)CO[C@@H]1C[C@@H]2O",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "C1CCOC1",
+              "role": null
+            },
+            {
+              "smiles": "[Li]O",
+              "role": null
+            }
+          ],
+          "temperature_c": 22.7,
+          "score": 0.08610871132647326
+        },
+        {
+          "rank": "top-3",
+          "agents": [
+            {
+              "smiles": "CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@H](OC(=O)c4ccccc4)[C@@H](NC(=O)c4ccccc4)c4ccccc4)C(C)=C1C3(C)C)[C@]1(O)CO[C@@H]1C[C@@H]2O",
+              "role": "REACTANT"
+            }
+          ],
+          "temperature_c": 31.9,
+          "score": 0.0803341418504715
+        }
+      ],
+      "model": "FP",
+      "occurrences": [
+        {
+          "target": "paclitaxel",
+          "route_id": 1,
+          "step_no": 4,
+          "reaction_class": "카보닐 환원",
+          "yield_model_domain": "out_of_domain"
+        }
+      ]
+    },
+    {
+      "rxn_smiles": "CC(=O)OC(C)=O.CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@H](O)[C@@H](NC(=O)c4ccccc4)c4ccccc4)C(C)=C1C3(C)C)[C@]1(O)CO[C@@H]1C[C@@H]2O>>CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@H](O)[C@@H](NC(=O)c4ccccc4)c4ccccc4)C(C)=C1C3(C)C)[C@]1(OC(C)=O)CO[C@@H]1C[C@@H]2O",
+      "conditions": [
+        {
+          "rank": "top-1",
+          "agents": [
+            {
+              "smiles": "CC(=O)OC(C)=O",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@H](O)[C@@H](NC(=O)c4ccccc4)c4ccccc4)C(C)=C1C3(C)C)[C@]1(O)CO[C@@H]1C[C@@H]2O",
+              "role": "REACTANT"
+            }
+          ],
+          "temperature_c": 27.9,
+          "score": 0.20225168764591217
+        },
+        {
+          "rank": "top-2",
+          "agents": [
+            {
+              "smiles": "CC(=O)OC(C)=O",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@H](O)[C@@H](NC(=O)c4ccccc4)c4ccccc4)C(C)=C1C3(C)C)[C@]1(O)CO[C@@H]1C[C@@H]2O",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "CN(C)c1ccncc1",
+              "role": null
+            }
+          ],
+          "temperature_c": 25.9,
+          "score": 0.14779795080741742
+        },
+        {
+          "rank": "top-3",
+          "agents": [
+            {
+              "smiles": "CC(=O)OC(C)=O",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@H](O)[C@@H](NC(=O)c4ccccc4)c4ccccc4)C(C)=C1C3(C)C)[C@]1(O)CO[C@@H]1C[C@@H]2O",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "C1CCOC1",
+              "role": null
+            }
+          ],
+          "temperature_c": 20.8,
+          "score": 0.0676086226458299
+        }
+      ],
+      "model": "FP",
+      "occurrences": [
+        {
+          "target": "paclitaxel",
+          "route_id": 1,
+          "step_no": 5,
+          "reaction_class": "카보닐 환원",
+          "yield_model_domain": "out_of_domain"
+        }
+      ]
+    },
+    {
+      "rxn_smiles": "O=C(O)c1ccccc1.CC1=C2[C@H](O)C(=O)[C@@]3(C)[C@H]([C@H](O)[C@](O)(C[C@@H]1OC(=O)[C@H](O)[C@H](c1ccccc1)[N+](=O)[O-])C2(C)C)[C@]1(O)CO[C@@H]1C[C@@H]3O>>CC1=C2[C@H](O)C(=O)[C@@]3(C)[C@H]([C@H](OC(=O)c4ccccc4)[C@](O)(C[C@@H]1OC(=O)[C@H](O)[C@H](c1ccccc1)[N+](=O)[O-])C2(C)C)[C@]1(O)CO[C@@H]1C[C@@H]3O",
+      "conditions": [
+        {
+          "rank": "top-1",
+          "agents": [
+            {
+              "smiles": "O=C(O)c1ccccc1",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "CC1=C2[C@H](O)C(=O)[C@@]3(C)[C@H]([C@H](O)[C@](O)(C[C@@H]1OC(=O)[C@H](O)[C@H](c1ccccc1)[N+](=O)[O-])C2(C)C)[C@]1(O)CO[C@@H]1C[C@@H]3O",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "C1CCOC1",
+              "role": null
+            }
+          ],
+          "temperature_c": 8.7,
+          "score": 0.13910849171598016
+        },
+        {
+          "rank": "top-2",
+          "agents": [
+            {
+              "smiles": "O=C(O)c1ccccc1",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "CC1=C2[C@H](O)C(=O)[C@@]3(C)[C@H]([C@H](O)[C@](O)(C[C@@H]1OC(=O)[C@H](O)[C@H](c1ccccc1)[N+](=O)[O-])C2(C)C)[C@]1(O)CO[C@@H]1C[C@@H]3O",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "O",
+              "role": null
+            },
+            {
+              "smiles": "C1CCOC1",
+              "role": null
+            }
+          ],
+          "temperature_c": 9.0,
+          "score": 0.10329140349820676
+        },
+        {
+          "rank": "top-3",
+          "agents": [
+            {
+              "smiles": "O=C(O)c1ccccc1",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "CC1=C2[C@H](O)C(=O)[C@@]3(C)[C@H]([C@H](O)[C@](O)(C[C@@H]1OC(=O)[C@H](O)[C@H](c1ccccc1)[N+](=O)[O-])C2(C)C)[C@]1(O)CO[C@@H]1C[C@@H]3O",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "C1CCOC1",
+              "role": null
+            },
+            {
+              "smiles": "c1ccc(P(c2ccccc2)c2ccccc2)cc1",
+              "role": null
+            }
+          ],
+          "temperature_c": 6.5,
+          "score": 0.03901933837227391
+        }
+      ],
+      "model": "FP",
+      "occurrences": [
+        {
+          "target": "paclitaxel",
+          "route_id": 2,
+          "step_no": 1,
+          "reaction_class": "카보닐 환원",
+          "yield_model_domain": "out_of_domain"
+        }
+      ]
+    },
+    {
+      "rxn_smiles": "CC(=O)OC(C)=O.CC1=C2[C@H](O)C(=O)[C@@]3(C)[C@H]([C@H](OC(=O)c4ccccc4)[C@](O)(C[C@@H]1OC(=O)[C@H](O)[C@H](c1ccccc1)[N+](=O)[O-])C2(C)C)[C@]1(O)CO[C@@H]1C[C@@H]3O>>CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@H](O)[C@H](c4ccccc4)[N+](=O)[O-])C(C)=C1C3(C)C)[C@]1(O)CO[C@@H]1C[C@@H]2O",
+      "conditions": [
+        {
+          "rank": "top-1",
+          "agents": [
+            {
+              "smiles": "CC(=O)OC(C)=O",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "CC1=C2[C@H](O)C(=O)[C@@]3(C)[C@H]([C@H](OC(=O)c4ccccc4)[C@](O)(C[C@@H]1OC(=O)[C@H](O)[C@H](c1ccccc1)[N+](=O)[O-])C2(C)C)[C@]1(O)CO[C@@H]1C[C@@H]3O",
+              "role": "REACTANT"
+            }
+          ],
+          "temperature_c": 25.6,
+          "score": 0.43472492694854736
+        },
+        {
+          "rank": "top-2",
+          "agents": [
+            {
+              "smiles": "CC(=O)OC(C)=O",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "CC1=C2[C@H](O)C(=O)[C@@]3(C)[C@H]([C@H](OC(=O)c4ccccc4)[C@](O)(C[C@@H]1OC(=O)[C@H](O)[C@H](c1ccccc1)[N+](=O)[O-])C2(C)C)[C@]1(O)CO[C@@H]1C[C@@H]3O",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "C1CCOC1",
+              "role": null
+            }
+          ],
+          "temperature_c": 17.3,
+          "score": 0.12112765622533495
+        },
+        {
+          "rank": "top-3",
+          "agents": [
+            {
+              "smiles": "CC(=O)OC(C)=O",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "CC1=C2[C@H](O)C(=O)[C@@]3(C)[C@H]([C@H](OC(=O)c4ccccc4)[C@](O)(C[C@@H]1OC(=O)[C@H](O)[C@H](c1ccccc1)[N+](=O)[O-])C2(C)C)[C@]1(O)CO[C@@H]1C[C@@H]3O",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "O",
+              "role": null
+            }
+          ],
+          "temperature_c": 27.6,
+          "score": 0.038508061292608975
+        }
+      ],
+      "model": "FP",
+      "occurrences": [
+        {
+          "target": "paclitaxel",
+          "route_id": 2,
+          "step_no": 2,
+          "reaction_class": "카보닐 환원",
+          "yield_model_domain": "out_of_domain"
+        }
+      ]
+    },
+    {
+      "rxn_smiles": "CC(=O)OC(C)=O.CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@H](O)[C@H](c4ccccc4)[N+](=O)[O-])C(C)=C1C3(C)C)[C@]1(O)CO[C@@H]1C[C@@H]2O>>CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@H](O)[C@H](c4ccccc4)[N+](=O)[O-])C(C)=C1C3(C)C)[C@]1(OC(C)=O)CO[C@@H]1C[C@@H]2O",
+      "conditions": [
+        {
+          "rank": "top-1",
+          "agents": [
+            {
+              "smiles": "CC(=O)OC(C)=O",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@H](O)[C@H](c4ccccc4)[N+](=O)[O-])C(C)=C1C3(C)C)[C@]1(O)CO[C@@H]1C[C@@H]2O",
+              "role": "REACTANT"
+            }
+          ],
+          "temperature_c": 16.1,
+          "score": 0.35917729139328003
+        },
+        {
+          "rank": "top-2",
+          "agents": [
+            {
+              "smiles": "CC(=O)OC(C)=O",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@H](O)[C@H](c4ccccc4)[N+](=O)[O-])C(C)=C1C3(C)C)[C@]1(O)CO[C@@H]1C[C@@H]2O",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "CN(C)c1ccncc1",
+              "role": null
+            }
+          ],
+          "temperature_c": 11.4,
+          "score": 0.12143468575223793
+        },
+        {
+          "rank": "top-3",
+          "agents": [
+            {
+              "smiles": "CC(=O)OC(C)=O",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@H](O)[C@H](c4ccccc4)[N+](=O)[O-])C(C)=C1C3(C)C)[C@]1(O)CO[C@@H]1C[C@@H]2O",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "Cc1ccc(S(=O)(=O)O)cc1",
+              "role": null
+            }
+          ],
+          "temperature_c": 19.9,
+          "score": 0.07934912437752617
+        }
+      ],
+      "model": "FP",
+      "occurrences": [
+        {
+          "target": "paclitaxel",
+          "route_id": 2,
+          "step_no": 3,
+          "reaction_class": "카보닐 환원",
+          "yield_model_domain": "out_of_domain"
+        }
+      ]
+    },
+    {
+      "rxn_smiles": "CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@H](O)[C@H](c4ccccc4)[N+](=O)[O-])C(C)=C1C3(C)C)[C@]1(OC(C)=O)CO[C@@H]1C[C@@H]2O>>CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@H](O)[C@@H](N)c4ccccc4)C(C)=C1C3(C)C)[C@]1(OC(C)=O)CO[C@@H]1C[C@@H]2O",
+      "conditions": [
+        {
+          "rank": "top-1",
+          "agents": [
+            {
+              "smiles": "CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@H](O)[C@H](c4ccccc4)[N+](=O)[O-])C(C)=C1C3(C)C)[C@]1(OC(C)=O)CO[C@@H]1C[C@@H]2O",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "C1CCOC1",
+              "role": null
+            }
+          ],
+          "temperature_c": -3.3,
+          "score": 0.12580853047934326
+        },
+        {
+          "rank": "top-2",
+          "agents": [
+            {
+              "smiles": "CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@H](O)[C@H](c4ccccc4)[N+](=O)[O-])C(C)=C1C3(C)C)[C@]1(OC(C)=O)CO[C@@H]1C[C@@H]2O",
+              "role": "REACTANT"
+            }
+          ],
+          "temperature_c": 6.7,
+          "score": 0.12168022990226746
+        },
+        {
+          "rank": "top-3",
+          "agents": [
+            {
+              "smiles": "CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@H](O)[C@H](c4ccccc4)[N+](=O)[O-])C(C)=C1C3(C)C)[C@]1(OC(C)=O)CO[C@@H]1C[C@@H]2O",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "Cc1ccc(S(=O)(=O)O)cc1",
+              "role": null
+            }
+          ],
+          "temperature_c": 11.5,
+          "score": 0.06621609599847256
+        }
+      ],
+      "model": "FP",
+      "occurrences": [
+        {
+          "target": "paclitaxel",
+          "route_id": 2,
+          "step_no": 4,
+          "reaction_class": "기타/미분류",
+          "yield_model_domain": "out_of_domain"
+        }
+      ]
+    },
+    {
+      "rxn_smiles": "O=C(O)c1ccccc1.CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@H](O)[C@@H](N)c4ccccc4)C(C)=C1C3(C)C)[C@]1(OC(C)=O)CO[C@@H]1C[C@@H]2O>>CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@H](O)[C@@H](NC(=O)c4ccccc4)c4ccccc4)C(C)=C1C3(C)C)[C@]1(OC(C)=O)CO[C@@H]1C[C@@H]2O",
+      "conditions": [
+        {
+          "rank": "top-1",
+          "agents": [
+            {
+              "smiles": "O=C(O)c1ccccc1",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@H](O)[C@@H](N)c4ccccc4)C(C)=C1C3(C)C)[C@]1(OC(C)=O)CO[C@@H]1C[C@@H]2O",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "CN(C)C(On1nnc2cccnc21)=[N+](C)C.F[P-](F)(F)(F)(F)F",
+              "role": null
+            },
+            {
+              "smiles": "CCN(C(C)C)C(C)C",
+              "role": null
+            }
+          ],
+          "temperature_c": 26.8,
+          "score": 0.05581635046470301
+        },
+        {
+          "rank": "top-2",
+          "agents": [
+            {
+              "smiles": "O=C(O)c1ccccc1",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@H](O)[C@@H](N)c4ccccc4)C(C)=C1C3(C)C)[C@]1(OC(C)=O)CO[C@@H]1C[C@@H]2O",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "CN(C)C(On1nnc2cccnc21)=[N+](C)C.F[P-](F)(F)(F)(F)F",
+              "role": null
+            },
+            {
+              "smiles": "ClCCl",
+              "role": null
+            },
+            {
+              "smiles": "CCN(C(C)C)C(C)C",
+              "role": null
+            }
+          ],
+          "temperature_c": 22.1,
+          "score": 0.05308725496806147
+        },
+        {
+          "rank": "top-3",
+          "agents": [
+            {
+              "smiles": "O=C(O)c1ccccc1",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@H](O)[C@@H](N)c4ccccc4)C(C)=C1C3(C)C)[C@]1(OC(C)=O)CO[C@@H]1C[C@@H]2O",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "CN(C)C(On1nnc2cccnc21)=[N+](C)C.F[P-](F)(F)(F)(F)F",
+              "role": null
+            },
+            {
+              "smiles": "ClCCl",
+              "role": null
+            }
+          ],
+          "temperature_c": 22.1,
+          "score": 0.03477770548029283
+        }
+      ],
+      "model": "FP",
+      "occurrences": [
+        {
+          "target": "paclitaxel",
+          "route_id": 2,
+          "step_no": 5,
+          "reaction_class": "아마이드 커플링",
+          "yield_model_domain": "out_of_domain"
+        },
+        {
+          "target": "paclitaxel",
+          "route_id": 3,
+          "step_no": 5,
+          "reaction_class": "아마이드 커플링",
+          "yield_model_domain": "out_of_domain"
+        }
+      ]
+    },
+    {
+      "rxn_smiles": "O=C(O)c1ccccc1.CC1=C2[C@H](O)C(=O)[C@@]3(C)[C@H]([C@H](O)[C@](O)(C[C@@H]1OC(=O)[C@@H]1OC(=O)N[C@H]1c1ccccc1)C2(C)C)[C@]1(O)CO[C@@H]1C[C@@H]3O>>CC1=C2[C@H](O)C(=O)[C@@]3(C)[C@H]([C@H](OC(=O)c4ccccc4)[C@](O)(C[C@@H]1OC(=O)[C@@H]1OC(=O)N[C@H]1c1ccccc1)C2(C)C)[C@]1(O)CO[C@@H]1C[C@@H]3O",
+      "conditions": [
+        {
+          "rank": "top-1",
+          "agents": [
+            {
+              "smiles": "O=C(O)c1ccccc1",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "CC1=C2[C@H](O)C(=O)[C@@]3(C)[C@H]([C@H](O)[C@](O)(C[C@@H]1OC(=O)[C@@H]1OC(=O)N[C@H]1c1ccccc1)C2(C)C)[C@]1(O)CO[C@@H]1C[C@@H]3O",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "C1CCOC1",
+              "role": null
+            },
+            {
+              "smiles": "c1ccc(P(c2ccccc2)c2ccccc2)cc1",
+              "role": null
+            }
+          ],
+          "temperature_c": 10.9,
+          "score": 0.1492633382819314
+        },
+        {
+          "rank": "top-2",
+          "agents": [
+            {
+              "smiles": "O=C(O)c1ccccc1",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "CC1=C2[C@H](O)C(=O)[C@@]3(C)[C@H]([C@H](O)[C@](O)(C[C@@H]1OC(=O)[C@@H]1OC(=O)N[C@H]1c1ccccc1)C2(C)C)[C@]1(O)CO[C@@H]1C[C@@H]3O",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "C1CCOC1",
+              "role": null
+            },
+            {
+              "smiles": "O=C(n1ccnc1)n1ccnc1",
+              "role": null
+            }
+          ],
+          "temperature_c": 15.1,
+          "score": 0.10318308544211947
+        },
+        {
+          "rank": "top-3",
+          "agents": [
+            {
+              "smiles": "O=C(O)c1ccccc1",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "CC1=C2[C@H](O)C(=O)[C@@]3(C)[C@H]([C@H](O)[C@](O)(C[C@@H]1OC(=O)[C@@H]1OC(=O)N[C@H]1c1ccccc1)C2(C)C)[C@]1(O)CO[C@@H]1C[C@@H]3O",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "C1CCOC1",
+              "role": null
+            }
+          ],
+          "temperature_c": 11.4,
+          "score": 0.09620612383220362
+        }
+      ],
+      "model": "FP",
+      "occurrences": [
+        {
+          "target": "paclitaxel",
+          "route_id": 3,
+          "step_no": 1,
+          "reaction_class": "카보닐 환원",
+          "yield_model_domain": "out_of_domain"
+        }
+      ]
+    },
+    {
+      "rxn_smiles": "CC(=O)OC(C)=O.CC1=C2[C@H](O)C(=O)[C@@]3(C)[C@H]([C@H](OC(=O)c4ccccc4)[C@](O)(C[C@@H]1OC(=O)[C@@H]1OC(=O)N[C@H]1c1ccccc1)C2(C)C)[C@]1(O)CO[C@@H]1C[C@@H]3O>>CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@@H]4OC(=O)N[C@H]4c4ccccc4)C(C)=C1C3(C)C)[C@]1(O)CO[C@@H]1C[C@@H]2O",
+      "conditions": [
+        {
+          "rank": "top-1",
+          "agents": [
+            {
+              "smiles": "CC(=O)OC(C)=O",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "CC1=C2[C@H](O)C(=O)[C@@]3(C)[C@H]([C@H](OC(=O)c4ccccc4)[C@](O)(C[C@@H]1OC(=O)[C@@H]1OC(=O)N[C@H]1c1ccccc1)C2(C)C)[C@]1(O)CO[C@@H]1C[C@@H]3O",
+              "role": "REACTANT"
+            }
+          ],
+          "temperature_c": 20.2,
+          "score": 0.2289750725030899
+        },
+        {
+          "rank": "top-2",
+          "agents": [
+            {
+              "smiles": "CC(=O)OC(C)=O",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "CC1=C2[C@H](O)C(=O)[C@@]3(C)[C@H]([C@H](OC(=O)c4ccccc4)[C@](O)(C[C@@H]1OC(=O)[C@@H]1OC(=O)N[C@H]1c1ccccc1)C2(C)C)[C@]1(O)CO[C@@H]1C[C@@H]3O",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "CN(C)c1ccncc1",
+              "role": null
+            }
+          ],
+          "temperature_c": 17.8,
+          "score": 0.10325687253304139
+        },
+        {
+          "rank": "top-3",
+          "agents": [
+            {
+              "smiles": "CC(=O)OC(C)=O",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "CC1=C2[C@H](O)C(=O)[C@@]3(C)[C@H]([C@H](OC(=O)c4ccccc4)[C@](O)(C[C@@H]1OC(=O)[C@@H]1OC(=O)N[C@H]1c1ccccc1)C2(C)C)[C@]1(O)CO[C@@H]1C[C@@H]3O",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "C1CCOC1",
+              "role": null
+            }
+          ],
+          "temperature_c": 8.2,
+          "score": 0.08110934643753565
+        }
+      ],
+      "model": "FP",
+      "occurrences": [
+        {
+          "target": "paclitaxel",
+          "route_id": 3,
+          "step_no": 2,
+          "reaction_class": "카보닐 환원",
+          "yield_model_domain": "out_of_domain"
+        }
+      ]
+    },
+    {
+      "rxn_smiles": "CC(=O)OC(C)=O.CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@@H]4OC(=O)N[C@H]4c4ccccc4)C(C)=C1C3(C)C)[C@]1(O)CO[C@@H]1C[C@@H]2O>>CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@@H]4OC(=O)N[C@H]4c4ccccc4)C(C)=C1C3(C)C)[C@]1(OC(C)=O)CO[C@@H]1C[C@@H]2O",
+      "conditions": [
+        {
+          "rank": "top-1",
+          "agents": [
+            {
+              "smiles": "CC(=O)OC(C)=O",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@@H]4OC(=O)N[C@H]4c4ccccc4)C(C)=C1C3(C)C)[C@]1(O)CO[C@@H]1C[C@@H]2O",
+              "role": "REACTANT"
+            }
+          ],
+          "temperature_c": 19.5,
+          "score": 0.35913899540901184
+        },
+        {
+          "rank": "top-2",
+          "agents": [
+            {
+              "smiles": "CC(=O)OC(C)=O",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@@H]4OC(=O)N[C@H]4c4ccccc4)C(C)=C1C3(C)C)[C@]1(O)CO[C@@H]1C[C@@H]2O",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "CN(C)c1ccncc1",
+              "role": null
+            }
+          ],
+          "temperature_c": 15.0,
+          "score": 0.0855792712674468
+        },
+        {
+          "rank": "top-3",
+          "agents": [
+            {
+              "smiles": "CC(=O)OC(C)=O",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@@H]4OC(=O)N[C@H]4c4ccccc4)C(C)=C1C3(C)C)[C@]1(O)CO[C@@H]1C[C@@H]2O",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "ClCCl",
+              "role": null
+            }
+          ],
+          "temperature_c": 10.8,
+          "score": 0.07324698943174557
+        }
+      ],
+      "model": "FP",
+      "occurrences": [
+        {
+          "target": "paclitaxel",
+          "route_id": 3,
+          "step_no": 3,
+          "reaction_class": "카보닐 환원",
+          "yield_model_domain": "out_of_domain"
+        }
+      ]
+    },
+    {
+      "rxn_smiles": "CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@@H]4OC(=O)N[C@H]4c4ccccc4)C(C)=C1C3(C)C)[C@]1(OC(C)=O)CO[C@@H]1C[C@@H]2O>>CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@H](O)[C@@H](N)c4ccccc4)C(C)=C1C3(C)C)[C@]1(OC(C)=O)CO[C@@H]1C[C@@H]2O",
+      "conditions": [
+        {
+          "rank": "top-1",
+          "agents": [
+            {
+              "smiles": "CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@@H]4OC(=O)N[C@H]4c4ccccc4)C(C)=C1C3(C)C)[C@]1(OC(C)=O)CO[C@@H]1C[C@@H]2O",
+              "role": "REACTANT"
+            }
+          ],
+          "temperature_c": 11.1,
+          "score": 0.10234855860471725
+        },
+        {
+          "rank": "top-2",
+          "agents": [
+            {
+              "smiles": "CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@@H]4OC(=O)N[C@H]4c4ccccc4)C(C)=C1C3(C)C)[C@]1(OC(C)=O)CO[C@@H]1C[C@@H]2O",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "C1CCOC1",
+              "role": null
+            }
+          ],
+          "temperature_c": 0.5,
+          "score": 0.059294288876508006
+        },
+        {
+          "rank": "top-3",
+          "agents": [
+            {
+              "smiles": "CC(=O)O[C@@H]1C(=O)[C@@]2(C)[C@H]([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@@H]4OC(=O)N[C@H]4c4ccccc4)C(C)=C1C3(C)C)[C@]1(OC(C)=O)CO[C@@H]1C[C@@H]2O",
+              "role": "REACTANT"
+            },
+            {
+              "smiles": "O",
+              "role": null
+            },
+            {
+              "smiles": "C1CCOC1",
+              "role": null
+            }
+          ],
+          "temperature_c": 3.7,
+          "score": 0.008860058035149262
+        }
+      ],
+      "model": "FP",
+      "occurrences": [
+        {
+          "target": "paclitaxel",
+          "route_id": 3,
+          "step_no": 4,
+          "reaction_class": "카보닐 환원",
+          "yield_model_domain": "out_of_domain"
+        }
+      ]
+    }
+  ]
+}

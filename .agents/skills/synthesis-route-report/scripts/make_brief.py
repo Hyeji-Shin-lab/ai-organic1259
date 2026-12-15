@@ -50,16 +50,16 @@ OUTLINE = """## 분량 설계 — 모든 내용을 20쪽 안에 담는다
 
 | 절 | 본문 글자 | 표 행 | 그림 | 분량 |
 |---|---|---|---|---|
-| 1. 서론 | 1,200 | 0 | 0 | 0.7쪽 |
+| 1. 서론 | 1,000 | 0 | 0 | 0.6쪽 |
 | 2. 대상 물질 선정 | 1,800 | 6 | 3 | 2.6쪽 |
 | 3. 합성 경로 예측 결과 | 2,800 | 14 | 6 | 4.8쪽 |
-| 4. 합성 조건 예측 결과 | 1,800 | 14 | 0 | 2.2쪽 |
+| 4. 합성 조건 예측 결과 | 2,000 | 16 | 0 | 2.4쪽 |
 | 5. 산출율 예측 결과 | 1,800 | 12 | 0 | 2.0쪽 |
 | 6. 종합 결론 | 2,000 | 12 | 0 | 2.1쪽 |
 | 7. AI 모델의 성능 및 한계점 | 2,200 | 10 | 0 | 2.1쪽 |
 | 8. 추가 분석 | 1,400 | 8 | 2 | 2.1쪽 |
 | 9. 사용 모델 정보 | 0 | 9 | 0 | 0.7쪽 |
-| **합계** | **15,000자** | **85행** | **11장** | **19.3쪽** |
+| **합계** | **15,000자** | **87행** | **11장** | **19.4쪽** |
 
 **이 표의 숫자를 지키면 20쪽을 넘지 않는다.** 한 절을 넘겨 쓰면 다른 절에서
 그만큼 덜어야 한다. 절을 통째로 빼지 말 것. 아홉 절 모두 필수다.
@@ -96,6 +96,36 @@ OUTLINE = """## 분량 설계 — 모든 내용을 20쪽 안에 담는다
 반복되었다. 캡션만 읽어도 무엇을 보여주는 그림인지 알 수 있어야 한다.
 예: "그림 2. 로사르탄의 구조. 테트라졸 고리가 산성 작용기이다."
 
+
+## 내부 이름을 본문에 쓰지 말 것
+
+`mol_01`, `아베마시클립-literature`, `abemaciclib_r1_s6`, `경로1 단계6` 같은
+표기는 이 프로젝트의 **파일 이름과 내부 식별자**다. 화학 용어가 아니며
+보고서를 읽는 사람에게는 아무 의미가 없다. 지난 원고에서 19번 나왔다.
+
+본문에서는 그 물질이나 단계를 **화학적으로** 가리켜야 한다.
+
+| 쓰지 말 것 | 이렇게 쓸 것 |
+|---|---|
+| mol_12의 SASA가 낮다 | 보론산 피나콜 에스터의 반응 자리 SASA가 낮다 |
+| 아베마시클립-literature 경로 1 단계 1 | 문헌 경로의 Suzuki 커플링 단계 |
+| 경로 2 단계 2에서 | AI 예측 경로 2의 SNAr 단계에서 |
+
+표 안에서 행을 구별하기 위해 식별자가 꼭 필요하면 쓸 수 있으나, 그때도
+`mol_12 (보론산 에스터)` 처럼 **무엇인지 함께 적는다.**
+
+표기를 섞지 말 것. `literature` 와 `리터러처` 가 한 원고에 같이 나왔다.
+한국어 보고서이므로 **"문헌 경로"** 로 통일한다.
+
+## 수치를 제시할 때는 표를 반드시 그릴 것
+
+지난 원고 7.1절은 "1단계 Suzuki 커플링 — 문헌 실측:" 과 "우리 예측과의 대조:"
+라고 소제목만 쓰고 **그 아래 표를 빠뜨렸다.** 해석 문장만 남아 근거가 사라졌다.
+
+대조·비교를 말하는 곳에는 반드시 표가 있어야 한다. 특히 **문헌 실측값과
+예측값의 대조표**는 이 보고서에서 모델 성능을 평가하는 유일한 정량적 근거이므로
+생략할 수 없다. 자료의 표를 그대로 옮기되 행 수만 맞추면 된다.
+
 ## 절 제목 규칙
 
 절 제목에 **"자료 5", "자료 10" 같은 번호를 쓰지 말 것.** 그것은 이 지시서
@@ -109,14 +139,22 @@ OUTLINE = """## 분량 설계 — 모든 내용을 20쪽 안에 담는다
 1. **서론** — 역합성 계획의 개념, AI 예측이 필요한 이유, 세 예측 과제
    (경로·조건·산출율)의 관계, 보고서 구성.
 2. **대상 물질 선정** — 각 물질의 약리학적 의의를 짧게 밝히고, 왜 이
-   물질인가를 산출율 모델의 학습 도메인과 연결해 논한다. 난이도 3단
-   설계(메인·대조군·실패사례)의 의도를 분명히 밝힌다.
+   물질인가를 산출율 모델의 학습 도메인과 연결해 논한다.
+   마지막 소절에서 **3단 설계의 의도**를 쓰되, 세 물질의 역할을 나열하는
+   것으로 끝내지 말 것. 지난 원고는 "메인·대조군·실패사례이다"라고
+   라벨만 붙이고 끝났다. **왜 세 개가 필요했는지**를 써야 한다. 즉
+   한 물질만 다루면 모델이 잘한 것인지 그 물질이 쉬웠던 것인지 구별할 수
+   없고, 난이도가 다른 세 물질을 같은 파이프라인에 넣어야 성공과 실패를
+   가르는 요인(재고 내 출발물질 확보, 입체중심 수)을 짚어낼 수 있다는
+   점을 논한다.
 3. **합성 경로 예측 결과** — 메인 물질의 AI 예측 경로와 문헌 수렴형 경로를
    대조한다. 대조군과 실패 사례는 각각 짧게 다룬다. 반응 유형 분류는 위의
    "나열하지 말고 묶는다"를 따른다.
-4. **합성 조건 예측 결과** — 조건 출처를 표에 명시한다. 조건 스크리닝
-   결과를 표로 제시하고 화학적으로 해석한다. 경로마다 표를 따로 만들지
-   말고 하나로 합친다.
+4. **합성 조건 예측 결과** — **조건 예측 모델 두 종(Parrot, ASKCOS)을 모두
+   실행하였으므로 둘을 대조한다.** 두 모델이 같은 용매를 제시한 경우와
+   엇갈린 경우를 표 하나로 보이고, ASKCOS 만 제공하는 **반응 온도** 예측도
+   함께 싣는다. 조건 스크리닝 결과도 표로 제시하고 화학적으로 해석한다.
+   경로마다 표를 따로 만들지 말 것.
 5. **산출율 예측 결과** — 단계별 예측값, 도메인 적용률, 총수율 추정과 그
    해석상 한계, 병목 단계 식별.
 6. **종합 결론** — 각 절의 요약 반복이 아니라 통합 판단을 제시한다.
@@ -148,11 +186,13 @@ MODELS_TABLE = """## 사용 모델 정보 (이 표를 보고서에 그대로 수
 | 합성 경로 | AiZynthFinder | https://github.com/MolecularAI/aizynthfinder |
 | 합성 경로(보조) | Synthex | https://github.com/schwallergroup/synthex/tree/submission |
 | 합성 조건 | Parrot | https://github.com/wangxr0526/Parrot |
-| 합성 조건(보조) | ASKCOS context_recommender | https://gitlab.com/mlpds_mit/askcosv2/context_recommender |
+| 합성 조건 | ASKCOS context_recommender v2 | https://gitlab.com/mlpds_mit/askcosv2/context_recommender |
 | 산출율 | rxn_yields (Yield-BERT) | https://github.com/rxn4chemistry/rxn_yields |
 | 산출율 | DRFP + XGBoost | https://github.com/reymond-group/drfp |
 
-세 범주 모두 실제로 모델을 실행하였다.
+세 범주 모두 실제로 모델을 실행하였다. 합성 조건과 산출율은 각각 두 종을
+모두 실행하여 서로 대조하였다. 합성 경로의 보조 모델인 Synthex 는 실행하지
+못하였으며, 그 사유는 한계점 절에 기록한다.
 
 - 합성 경로: AiZynthFinder (Synthex 는 미실행)
 - 합성 조건: Parrot (ASKCOS context_recommender 는 미실행)
@@ -443,12 +483,24 @@ def build(results_dir: str) -> str:
         L.append("점수는 로그 확률이므로 0 에 가까울수록 모델이 확신하는 조건이다.")
         L.append("")
 
+    # --- ASKCOS 조건 예측 ---
+    ak_path = os.path.join(results_dir, "_models", "askcos_notes.md")
+    if os.path.isfile(ak_path):
+        with open(ak_path, encoding="utf-8") as fh:
+            ak_text = fh.read()
+        body = ["#" + ln if ln.startswith("##") else ln
+                for ln in ak_text.splitlines()[1:]]
+        L.append("## 자료 7 — 합성 조건 예측 (ASKCOS) 과 Parrot 과의 대조")
+        L.append("")
+        L.extend(body)
+        L.append("")
+
     # --- 산출율 모델 2종 비교 ---
     bert_path = os.path.join(results_dir, "_models", "yield_bert_predictions.json")
     if os.path.isfile(bert_path):
         with open(bert_path, encoding="utf-8") as fh:
             bdata = json.load(fh)
-        L.append("## 자료 7 — 산출율 모델 두 종의 예측 비교")
+        L.append("## 자료 8 — 산출율 모델 두 종의 예측 비교")
         L.append("")
         L.append("같은 반응에 대해 동일한 리간드·염기 격자를 적용하여 두 모델로 예측하였다.")
         L.append("")
@@ -478,7 +530,7 @@ def build(results_dir: str) -> str:
         with open(mopac_path, encoding="utf-8") as fh:
             mdata = json.load(fh)
         recs = mdata.get("records", [])
-        L.append("## 자료 8 — MOPAC PM7 양자 계산 (추가 분석)")
+        L.append("## 자료 9 — MOPAC PM7 양자 계산 (추가 분석)")
         L.append("")
         L.append(f"반응물과 생성물 {len(recs)}개에 대해 PM7 반경험적 계산을 수행하였다. "
                  "RDKit 으로 3차원 구조를 만들고 MMFF 로 사전 최적화한 뒤 PM7 로 "
@@ -522,7 +574,7 @@ def build(results_dir: str) -> str:
             ddata = json.load(fh)
         sites = [r for r in ddata.get("records", []) if r.get("accessibility")]
         if sites:
-            L.append("## 자료 9 — 반응 자리의 3차원 접근성 (추가 분석)")
+            L.append("## 자료 10 — 반응 자리의 3차원 접근성 (추가 분석)")
             L.append("")
             L.append("MOPAC PM7 로 최적화한 구조를 Discovery Studio Visualizer 로 열어 "
                      "반응 자리의 입체적 접근성을 분석하였다. 전자적으로 유리해도 주변 "
@@ -570,7 +622,7 @@ def build(results_dir: str) -> str:
             lit_text = fh.read()
         body = ["#" + ln if ln.startswith("##") else ln
                 for ln in lit_text.splitlines()[1:]]
-        L.append("## 자료 10 — 문헌 실측값과의 대조 (모델 성능 평가의 핵심 근거)")
+        L.append("## 자료 11 — 문헌 실측값과의 대조 (모델 성능 평가의 핵심 근거)")
         L.append("")
         L.extend(body)
         L.append("")
@@ -582,7 +634,7 @@ def build(results_dir: str) -> str:
             epi_text = fh.read()
         body = ["#" + ln if ln.startswith("##") else ln
                 for ln in epi_text.splitlines()[1:]]
-        L.append("## 자료 11 — EPI Suite 물성 기반 물질 상태 분석 (추가 분석)")
+        L.append("## 자료 12 — EPI Suite 물성 기반 물질 상태 분석 (추가 분석)")
         L.append("")
         L.extend(body)
         L.append("")
@@ -597,13 +649,13 @@ def build(results_dir: str) -> str:
         body = []
         for ln in lines[1:]:
             body.append("#" + ln if ln.startswith("##") else ln)
-        L.append("## 자료 12 — 실행 환경과 재현 과정 (보고서의 실행 환경 절과 한계점 절에 사용)")
+        L.append("## 자료 13 — 실행 환경과 재현 과정 (보고서의 실행 환경 절과 한계점 절에 사용)")
         L.append("")
         L.extend(body)
         L.append("")
 
     # --- 실패 기록 ---
-    L.append("## 자료 13 — 실패 및 한계 기록 (한계점 절의 근거)")
+    L.append("## 자료 14 — 실패 및 한계 기록 (한계점 절의 근거)")
     L.append("")
     agg: dict[str, int] = {}
     for d in docs:
@@ -638,17 +690,26 @@ def build(results_dir: str) -> str:
 
     L.append("## 작성 후 할 일")
     L.append("")
-    L.append("`report/report.md` 작성이 끝나면 다음 명령으로 docx를 만든다.")
+    L.append("`report/report.md` 작성이 끝나면 docx 로 변환한다. 저장소 루트에서 실행한다.")
     L.append("")
     L.append("```")
-    L.append('"C:\\Users\\DS\\ai-organic1259\\repos\\aizynthfinder\\.venv311\\Scripts\\python.exe" '
-             ".agents\\skills\\synthesis-route-report\\scripts\\make_report.py "
-             "--md report\\report.md --out \"report\\보고서.docx\" "
-             "--figures-root results --max-pages 20")
+    L.append("<파이썬> skill/scripts/make_report.py --md report/report.md \\")
+    L.append('    --out "report/보고서.docx" \\')
+    L.append("    --figures-root results --figures-root report \\")
+    L.append("    --max-pages 20")
     L.append("```")
     L.append("")
-    L.append("그림 경고가 나오면 경로를 고쳐 다시 생성한다. "
-             "분량 초과 경고가 나오면 본문을 줄인다.")
+    L.append("`<파이썬>` 은 python-docx 가 설치된 파이썬이다. 어느 것인지 모르면")
+    L.append("`python skill/scripts/make_report.py --help` 를 먼저 실행해 보고,")
+    L.append("`ModuleNotFoundError: No module named 'docx'` 가 나면")
+    L.append("`python -m pip install python-docx` 로 설치한다.")
+    L.append("")
+    L.append("`--figures-root` 를 **두 번** 지정해야 한다. 구조식은 `results/` 에,")
+    L.append("3차원 캡처는 `report/` 에 있다.")
+    L.append("")
+    L.append("실행하면 그림 수·표 수·예상 분량이 출력된다. **20쪽을 넘으면 표 행부터")
+    L.append("줄이고 다시 변환한다. 20쪽 이하가 될 때까지 반복한다.** 그림 경고가")
+    L.append("나오면 경로를 고쳐 다시 생성한다.")
 
     return "\n".join(L)
 

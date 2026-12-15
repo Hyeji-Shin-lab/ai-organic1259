@@ -12,6 +12,10 @@
     "solvent_smiles": "CN1CCCC1=O",
     "solvent_name": "N-메틸-2-피롤리돈",
     "reflux_c": 202,
+    "askcos_temp_c": 76.5,
+    "reaction_temp_c": 76.5,
+    "temp_source": "ASKCOS 예측",
+    "condition_conflict": false,
     "state": "액체(용융)",
     "flags": []
   },
@@ -28,6 +32,10 @@
     "solvent_smiles": "C1COCCO1",
     "solvent_name": "1,4-다이옥세인",
     "reflux_c": 101,
+    "askcos_temp_c": 46.5,
+    "reaction_temp_c": 46.5,
+    "temp_source": "ASKCOS 예측",
+    "condition_conflict": false,
     "state": "액체(용융)",
     "flags": [
       "상온 증기압 0.537 mmHg 로 휘발성이 큼 — 가열 시 손실 가능"
@@ -46,9 +54,13 @@
     "solvent_smiles": "C1COCCO1",
     "solvent_name": "1,4-다이옥세인",
     "reflux_c": 101,
+    "askcos_temp_c": 55.4,
+    "reaction_temp_c": 55.4,
+    "temp_source": "ASKCOS 예측",
+    "condition_conflict": false,
     "state": "고체",
     "flags": [
-      "녹는점이 반응 온도보다 41도 높음 — 고체로 존재"
+      "녹는점이 반응 온도보다 87도 높음 — 고체로 존재"
     ]
   },
   {
@@ -64,9 +76,13 @@
     "solvent_smiles": "ClCCl",
     "solvent_name": "다이클로로메테인",
     "reflux_c": 40,
+    "askcos_temp_c": 24.1,
+    "reaction_temp_c": 24.1,
+    "temp_source": "ASKCOS 예측",
+    "condition_conflict": false,
     "state": "고체",
     "flags": [
-      "녹는점이 반응 온도보다 94도 높음 — 고체로 존재"
+      "녹는점이 반응 온도보다 109도 높음 — 용해도에만 의존하는 불균일 반응"
     ]
   },
   {
@@ -82,9 +98,13 @@
     "solvent_smiles": "C1COCCO1",
     "solvent_name": "1,4-다이옥세인",
     "reflux_c": 101,
+    "askcos_temp_c": 55.4,
+    "reaction_temp_c": 55.4,
+    "temp_source": "ASKCOS 예측",
+    "condition_conflict": false,
     "state": "고체",
     "flags": [
-      "녹는점이 반응 온도보다 94도 높음 — 고체로 존재"
+      "녹는점이 반응 온도보다 140도 높음 — 용해도에만 의존하는 불균일 반응"
     ]
   },
   {
@@ -100,9 +120,13 @@
     "solvent_smiles": "C1COCCO1",
     "solvent_name": "1,4-다이옥세인",
     "reflux_c": 101,
+    "askcos_temp_c": 55.4,
+    "reaction_temp_c": 55.4,
+    "temp_source": "ASKCOS 예측",
+    "condition_conflict": false,
     "state": "고체",
     "flags": [
-      "녹는점이 반응 온도보다 94도 높음 — 고체로 존재"
+      "녹는점이 반응 온도보다 140도 높음 — 용해도에만 의존하는 불균일 반응"
     ]
   },
   {
@@ -118,9 +142,13 @@
     "solvent_smiles": "CO",
     "solvent_name": "메탄올",
     "reflux_c": 65,
-    "state": "고체",
+    "askcos_temp_c": 130.3,
+    "reaction_temp_c": 130.3,
+    "temp_source": "ASKCOS 예측",
+    "condition_conflict": true,
+    "state": "액체(용융)",
     "flags": [
-      "녹는점이 반응 온도보다 58도 높음 — 고체로 존재"
+      "조건 모델 상충 — Parrot 용매(메탄올, 끓는점 65도)로는 ASKCOS 예측 온도 130도에 상압 도달 불가. 밀폐 가열이거나 둘 중 하나가 틀림"
     ]
   },
   {
@@ -136,9 +164,13 @@
     "solvent_smiles": "CO",
     "solvent_name": "메탄올",
     "reflux_c": 65,
-    "state": "고체",
+    "askcos_temp_c": 130.3,
+    "reaction_temp_c": 130.3,
+    "temp_source": "ASKCOS 예측",
+    "condition_conflict": true,
+    "state": "액체(용융)",
     "flags": [
-      "녹는점이 반응 온도보다 58도 높음 — 고체로 존재"
+      "조건 모델 상충 — Parrot 용매(메탄올, 끓는점 65도)로는 ASKCOS 예측 온도 130도에 상압 도달 불가. 밀폐 가열이거나 둘 중 하나가 틀림"
     ]
   },
   {
@@ -154,9 +186,13 @@
     "solvent_smiles": "C1COCCO1",
     "solvent_name": "1,4-다이옥세인",
     "reflux_c": 101,
+    "askcos_temp_c": 55.4,
+    "reaction_temp_c": 55.4,
+    "temp_source": "ASKCOS 예측",
+    "condition_conflict": false,
     "state": "고체",
     "flags": [
-      "녹는점이 반응 온도보다 98도 높음 — 고체로 존재"
+      "녹는점이 반응 온도보다 143도 높음 — 용해도에만 의존하는 불균일 반응"
     ]
   },
   {
@@ -172,9 +208,13 @@
     "solvent_smiles": "C1COCCO1",
     "solvent_name": "1,4-다이옥세인",
     "reflux_c": 101,
+    "askcos_temp_c": 55.4,
+    "reaction_temp_c": 55.4,
+    "temp_source": "ASKCOS 예측",
+    "condition_conflict": false,
     "state": "고체",
     "flags": [
-      "녹는점이 반응 온도보다 98도 높음 — 고체로 존재"
+      "녹는점이 반응 온도보다 143도 높음 — 용해도에만 의존하는 불균일 반응"
     ]
   },
   {
@@ -190,9 +230,13 @@
     "solvent_smiles": "C1COCCO1",
     "solvent_name": "1,4-다이옥세인",
     "reflux_c": 101,
+    "askcos_temp_c": 55.4,
+    "reaction_temp_c": 55.4,
+    "temp_source": "ASKCOS 예측",
+    "condition_conflict": false,
     "state": "고체",
     "flags": [
-      "녹는점이 반응 온도보다 142도 높음 — 용해도에만 의존하는 불균일 반응"
+      "녹는점이 반응 온도보다 188도 높음 — 용해도에만 의존하는 불균일 반응"
     ]
   },
   {
@@ -208,8 +252,14 @@
     "solvent_smiles": "CN1CCCC1=O",
     "solvent_name": "N-메틸-2-피롤리돈",
     "reflux_c": 202,
-    "state": "액체(용융)",
-    "flags": []
+    "askcos_temp_c": 76.5,
+    "reaction_temp_c": 76.5,
+    "temp_source": "ASKCOS 예측",
+    "condition_conflict": false,
+    "state": "고체",
+    "flags": [
+      "녹는점이 반응 온도보다 121도 높음 — 용해도에만 의존하는 불균일 반응"
+    ]
   },
   {
     "molecule": "mol_10",
@@ -224,9 +274,14 @@
     "solvent_smiles": "CO",
     "solvent_name": "메탄올",
     "reflux_c": 65,
+    "askcos_temp_c": 130.3,
+    "reaction_temp_c": 130.3,
+    "temp_source": "ASKCOS 예측",
+    "condition_conflict": true,
     "state": "고체",
     "flags": [
-      "녹는점이 반응 온도보다 138도 높음 — 용해도에만 의존하는 불균일 반응"
+      "녹는점이 반응 온도보다 73도 높음 — 고체로 존재",
+      "조건 모델 상충 — Parrot 용매(메탄올, 끓는점 65도)로는 ASKCOS 예측 온도 130도에 상압 도달 불가. 밀폐 가열이거나 둘 중 하나가 틀림"
     ]
   },
   {
@@ -242,9 +297,14 @@
     "solvent_smiles": "CO",
     "solvent_name": "메탄올",
     "reflux_c": 65,
+    "askcos_temp_c": 130.3,
+    "reaction_temp_c": 130.3,
+    "temp_source": "ASKCOS 예측",
+    "condition_conflict": true,
     "state": "고체",
     "flags": [
-      "녹는점이 반응 온도보다 138도 높음 — 용해도에만 의존하는 불균일 반응"
+      "녹는점이 반응 온도보다 73도 높음 — 고체로 존재",
+      "조건 모델 상충 — Parrot 용매(메탄올, 끓는점 65도)로는 ASKCOS 예측 온도 130도에 상압 도달 불가. 밀폐 가열이거나 둘 중 하나가 틀림"
     ]
   },
   {
@@ -260,9 +320,13 @@
     "solvent_smiles": "C1COCCO1",
     "solvent_name": "1,4-다이옥세인",
     "reflux_c": 101,
+    "askcos_temp_c": 46.5,
+    "reaction_temp_c": 46.5,
+    "temp_source": "ASKCOS 예측",
+    "condition_conflict": false,
     "state": "고체",
     "flags": [
-      "녹는점이 반응 온도보다 91도 높음 — 고체로 존재"
+      "녹는점이 반응 온도보다 146도 높음 — 용해도에만 의존하는 불균일 반응"
     ]
   },
   {
@@ -278,9 +342,13 @@
     "solvent_smiles": "ClCCl",
     "solvent_name": "다이클로로메테인",
     "reflux_c": 40,
+    "askcos_temp_c": 24.1,
+    "reaction_temp_c": 24.1,
+    "temp_source": "ASKCOS 예측",
+    "condition_conflict": false,
     "state": "고체",
     "flags": [
-      "녹는점이 반응 온도보다 152도 높음 — 용해도에만 의존하는 불균일 반응"
+      "녹는점이 반응 온도보다 168도 높음 — 용해도에만 의존하는 불균일 반응"
     ]
   },
   {
@@ -296,9 +364,13 @@
     "solvent_smiles": "C1COCCO1",
     "solvent_name": "1,4-다이옥세인",
     "reflux_c": 101,
+    "askcos_temp_c": 46.5,
+    "reaction_temp_c": 46.5,
+    "temp_source": "ASKCOS 예측",
+    "condition_conflict": false,
     "state": "고체",
     "flags": [
-      "녹는점이 반응 온도보다 67도 높음 — 고체로 존재"
+      "녹는점이 반응 온도보다 121도 높음 — 용해도에만 의존하는 불균일 반응"
     ]
   }
 ]

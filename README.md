@@ -6,6 +6,70 @@
 
 ---
 
+## 이 저장소를 받은 분께 — 재현 방법
+
+이 저장소는 **두 가지 수준으로 재현**할 수 있다. 하는 일이 다르므로 구분한다.
+
+### A. 보고서 재현 — 내려받고 바로 된다
+
+예측 결과가 모두 저장소에 포함되어 있으므로(`results/`, `mopac/`, `dsv/`,
+`episuite/`), 모델을 설치하지 않아도 보고서를 다시 만들 수 있다.
+공지의 "skill을 읽고 solar pro4가 report를 작성" 에 해당한다.
+
+```
+git clone https://github.com/Hyeji-Shin-lab/ai-organic1259.git
+cd ai-organic1259/final-project
+opencode
+```
+
+opencode 창에서:
+
+```
+synthesis-route-report 스킬로 보고서를 작성해줘.
+```
+
+스킬이 `report/BRIEF.md` 를 읽고 `report/report.md` 를 쓴 뒤 docx 로 변환한다.
+변환에는 python-docx 만 있으면 된다. 없으면 다음을 먼저 실행한다.
+
+```
+python -m pip install python-docx
+```
+
+**반드시 `final-project` 폴더에서 opencode 를 실행해야 한다.** 그 위치여야
+`.agents/skills/synthesis-route-report` 가 스킬로 인식된다. 한 단계 위
+(`ai-organic1259`)에서 실행하면 스킬이 보이지 않는다.
+
+### B. 새 물질 예측 — 모델 설치가 필요하다
+
+처음 보는 물질로 경로·조건·산출율을 새로 예측하려면 예측 모델들이 있어야
+한다. 모델 가중치와 데이터는 용량이 커서 이 저장소에 포함하지 않았다.
+`env/SETUP.md` 를 보고 환경을 구성한 뒤:
+
+```
+python run_project.py --name <물질명> --smiles "<SMILES>"
+```
+
+파이썬에 패키지가 없으면 `run_project.py` 가 시작하자마자 멈추고, 이 컴퓨터
+에서 조건을 갖춘 파이썬 경로를 찾아 알려준다.
+
+필요한 외부 구성은 다음과 같다.
+
+| 구성 | 용도 | 비고 |
+|---|---|---|
+| AiZynthFinder + 공개 데이터(약 775MB) | 합성 경로 | `download_public_data` 로 내려받음 |
+| Python 3.8 별도 환경 | Parrot 조건 예측 | Parrot 은 구세대 라이브러리를 요구 |
+| Docker | ASKCOS 조건 예측 | 컨테이너로 서비스를 띄워 HTTP 질의 |
+| MOPAC v23 | 양자 계산 | 선택 |
+| EPI Suite 4.11 | 물성 추정 | 선택, 윈도우 전용 |
+| Discovery Studio Visualizer | 3차원 구조 확인 | 선택 |
+
+### 재현성 검증 기록
+
+처음 보는 물질(아스피린)로 A 가 아닌 B 경로 전체를 실행해 동작을 확인하였다.
+그 결과가 `results_test/` 에 남아 있다. 6단계가 모두 성공하였다.
+
+---
+
 ## 빠른 시작
 
 > **먼저 읽을 것 — 파이썬 선택**
