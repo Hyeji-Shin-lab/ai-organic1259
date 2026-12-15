@@ -1,0 +1,308 @@
+[
+  {
+    "smiles": "Cc1ccc(N)nc1",
+    "formula": "C6 H8 N2",
+    "bp_est": 213.3,
+    "mp_est": 33.24,
+    "vp_mmhg": 0.0278,
+    "vp_pa": 3.71,
+    "mp_exp": 76.5,
+    "bp_exp": 227.0,
+    "logkow_est": 1.08,
+    "logkow_exp": 1.02,
+    "mol_wt": 108.14,
+    "bp_method": "Adapted Stein & Brown method",
+    "mp_method": "Mean or Weighted MP",
+    "input_smiles": "Cc1ccc(N)nc1",
+    "name": "mol_01",
+    "roles": [
+      "reactant"
+    ],
+    "steps": [
+      "abemaciclib_r2_s2"
+    ],
+    "reaction_class": "친핵성 방향족 치환(SNAr) — Buchwald–Hartwig 아민화와 경쟁",
+    "predicted_yield": 80.5
+  },
+  {
+    "smiles": "CLc1ncc(F)c(CL)n1",
+    "formula": "C4 H1 CL2 F1 N2",
+    "bp_est": 189.33,
+    "mp_est": 26.83,
+    "vp_mmhg": 0.537,
+    "vp_pa": 71.6,
+    "mp_exp": null,
+    "bp_exp": null,
+    "logkow_est": 1.43,
+    "logkow_exp": null,
+    "mol_wt": 166.97,
+    "bp_method": "Adapted Stein & Brown method",
+    "mp_method": "Mean or Weighted MP",
+    "input_smiles": "Clc1ncc(F)c(Cl)n1",
+    "name": "mol_02",
+    "roles": [
+      "reactant"
+    ],
+    "steps": [
+      "abemaciclib-literature_r1_s1"
+    ],
+    "reaction_class": "Suzuki–Miyaura 크로스 커플링",
+    "predicted_yield": 20.4
+  },
+  {
+    "smiles": "Brc2ccccc2c1nnnn1",
+    "formula": "C7 H5 Br1 N4",
+    "bp_est": 366.64,
+    "mp_est": 142.32,
+    "vp_mmhg": 3.45e-06,
+    "vp_pa": 0.00046,
+    "mp_exp": null,
+    "bp_exp": null,
+    "logkow_est": 1.07,
+    "logkow_exp": null,
+    "mol_wt": 225.05,
+    "bp_method": "Adapted Stein & Brown method",
+    "mp_method": "Mean or Weighted MP",
+    "input_smiles": "Brc1ccccc1-c1nnn[nH]1",
+    "name": "mol_03",
+    "roles": [
+      "reactant"
+    ],
+    "steps": [
+      "losartan_r1_s2"
+    ],
+    "reaction_class": "Suzuki–Miyaura 크로스 커플링",
+    "predicted_yield": 13.9
+  },
+  {
+    "smiles": "CCN1CCN(Cc2ccc(N)nc2)CC1",
+    "formula": "C12 H20 N4",
+    "bp_est": 351.39,
+    "mp_est": 133.51,
+    "vp_mmhg": 9.96e-06,
+    "vp_pa": 0.00133,
+    "mp_exp": null,
+    "bp_exp": null,
+    "logkow_est": 0.0,
+    "logkow_exp": null,
+    "mol_wt": 220.32,
+    "bp_method": "Adapted Stein & Brown method",
+    "mp_method": "Mean or Weighted MP",
+    "input_smiles": "CCN1CCN(Cc2ccc(N)nc2)CC1",
+    "name": "mol_04",
+    "roles": [
+      "reactant"
+    ],
+    "steps": [
+      "abemaciclib-literature_r1_s3"
+    ],
+    "reaction_class": "친핵성 방향족 치환(SNAr) — Buchwald–Hartwig 아민화와 경쟁",
+    "predicted_yield": 80.5
+  },
+  {
+    "smiles": "OB(O)c2ccccc2c1nnnn1",
+    "formula": "C7 H7 N4 O2 B1",
+    "bp_est": 462.79,
+    "mp_est": 195.22,
+    "vp_mmhg": 1.45e-11,
+    "vp_pa": 1.93e-09,
+    "mp_exp": null,
+    "bp_exp": null,
+    "logkow_est": -0.12,
+    "logkow_exp": null,
+    "mol_wt": 189.97,
+    "bp_method": "Adapted Stein & Brown method",
+    "mp_method": "Mean or Weighted MP",
+    "input_smiles": "OB(O)c1ccccc1-c1nnn[nH]1",
+    "name": "mol_05",
+    "roles": [
+      "reactant"
+    ],
+    "steps": [
+      "losartan_r2_s2",
+      "losartan_r3_s2"
+    ],
+    "reaction_class": "Suzuki–Miyaura 크로스 커플링",
+    "predicted_yield": 14.2
+  },
+  {
+    "smiles": "CCN1CCN(Cc2ccc(Br)nc2)CC1",
+    "formula": "C12 H18 Br1 N3",
+    "bp_est": 339.35,
+    "mp_est": 123.2,
+    "vp_mmhg": 2.49e-05,
+    "vp_pa": 0.00331,
+    "mp_exp": null,
+    "bp_exp": null,
+    "logkow_est": 1.17,
+    "logkow_exp": null,
+    "mol_wt": 284.2,
+    "bp_method": "Adapted Stein & Brown method",
+    "mp_method": "Mean or Weighted MP",
+    "input_smiles": "CCN1CCN(Cc2ccc(Br)nc2)CC1",
+    "name": "mol_06",
+    "roles": [
+      "reactant"
+    ],
+    "steps": [
+      "abemaciclib_r1_s6",
+      "abemaciclib_r3_s7"
+    ],
+    "reaction_class": "친핵성 방향족 치환(SNAr) — Buchwald–Hartwig 아민화와 경쟁",
+    "predicted_yield": 86.8
+  },
+  {
+    "smiles": "CCCCc2nc(CL)c(CO)n2Cc1ccc(Br)cc1",
+    "formula": "C15 H18 Br1 CL1 N2 O1",
+    "bp_est": 469.97,
+    "mp_est": 198.57,
+    "vp_mmhg": 2.26e-11,
+    "vp_pa": 3.01e-09,
+    "mp_exp": null,
+    "bp_exp": null,
+    "logkow_est": 4.95,
+    "logkow_exp": null,
+    "mol_wt": 357.68,
+    "bp_method": "Adapted Stein & Brown method",
+    "mp_method": "Mean or Weighted MP",
+    "input_smiles": "CCCCc1nc(Cl)c(CO)n1Cc1ccc(Br)cc1",
+    "name": "mol_07",
+    "roles": [
+      "reactant"
+    ],
+    "steps": [
+      "losartan_r2_s2",
+      "losartan_r3_s2"
+    ],
+    "reaction_class": "Suzuki–Miyaura 크로스 커플링",
+    "predicted_yield": 14.2
+  },
+  {
+    "smiles": "CCCCc2nc(CL)c(CO)n2Cc1ccc(B(O)O)cc1",
+    "formula": "C15 H20 CL1 N2 O3 B1",
+    "bp_est": 566.12,
+    "mp_est": 243.49,
+    "vp_mmhg": 5.22e-16,
+    "vp_pa": 6.96e-14,
+    "mp_exp": null,
+    "bp_exp": null,
+    "logkow_est": 3.76,
+    "logkow_exp": null,
+    "mol_wt": 322.6,
+    "bp_method": "Adapted Stein & Brown method",
+    "mp_method": "Mean or Weighted MP",
+    "input_smiles": "CCCCc1nc(Cl)c(CO)n1Cc1ccc(B(O)O)cc1",
+    "name": "mol_08",
+    "roles": [
+      "reactant"
+    ],
+    "steps": [
+      "losartan_r1_s2"
+    ],
+    "reaction_class": "Suzuki–Miyaura 크로스 커플링",
+    "predicted_yield": 13.9
+  },
+  {
+    "smiles": "Cc1nc2c(F)cc(c3nc(CL)ncc3F)cc2n1",
+    "formula": "C12 H7 CL1 F2 N4",
+    "bp_est": 467.71,
+    "mp_est": 197.52,
+    "vp_mmhg": 2.71e-09,
+    "vp_pa": 3.62e-07,
+    "mp_exp": null,
+    "bp_exp": null,
+    "logkow_est": 2.54,
+    "logkow_exp": null,
+    "mol_wt": 280.67,
+    "bp_method": "Adapted Stein & Brown method",
+    "mp_method": "Mean or Weighted MP",
+    "input_smiles": "Cc1nc2c(F)cc(-c3nc(Cl)ncc3F)cc2[nH]1",
+    "name": "mol_09",
+    "roles": [
+      "reactant"
+    ],
+    "steps": [
+      "abemaciclib_r2_s2"
+    ],
+    "reaction_class": "친핵성 방향족 치환(SNAr) — Buchwald–Hartwig 아민화와 경쟁",
+    "predicted_yield": 80.5
+  },
+  {
+    "smiles": "Cc1nc2c(F)cc(c3nc(N)ncc3F)cc2n1C(C)C",
+    "formula": "C15 H15 F2 N5",
+    "bp_est": 480.01,
+    "mp_est": 203.26,
+    "vp_mmhg": 1.14e-09,
+    "vp_pa": 1.52e-07,
+    "mp_exp": null,
+    "bp_exp": null,
+    "logkow_est": 3.29,
+    "logkow_exp": null,
+    "mol_wt": 303.32,
+    "bp_method": "Adapted Stein & Brown method",
+    "mp_method": "Mean or Weighted MP",
+    "input_smiles": "Cc1nc2c(F)cc(-c3nc(N)ncc3F)cc2n1C(C)C",
+    "name": "mol_10",
+    "roles": [
+      "reactant"
+    ],
+    "steps": [
+      "abemaciclib_r1_s6",
+      "abemaciclib_r3_s7"
+    ],
+    "reaction_class": "친핵성 방향족 치환(SNAr) — Buchwald–Hartwig 아민화와 경쟁",
+    "predicted_yield": 86.8
+  },
+  {
+    "smiles": "CLc1ncc(F)c(c2cc(F)c3nc(C)n(C(C)C)c3c2)n1",
+    "formula": "C15 H13 CL1 F2 N4",
+    "bp_est": 456.13,
+    "mp_est": 192.11,
+    "vp_mmhg": 6.11e-09,
+    "vp_pa": 8.14e-07,
+    "mp_exp": null,
+    "bp_exp": null,
+    "logkow_est": 3.99,
+    "logkow_exp": null,
+    "mol_wt": 322.75,
+    "bp_method": "Adapted Stein & Brown method",
+    "mp_method": "Mean or Weighted MP",
+    "input_smiles": "Clc1ncc(F)c(-c2cc(F)c3nc(C)n(C(C)C)c3c2)n1",
+    "name": "mol_11",
+    "roles": [
+      "product",
+      "reactant"
+    ],
+    "steps": [
+      "abemaciclib-literature_r1_s1",
+      "abemaciclib-literature_r1_s3"
+    ],
+    "reaction_class": "Suzuki–Miyaura 크로스 커플링",
+    "predicted_yield": 20.4
+  },
+  {
+    "smiles": "CC1(C)OB(c2cc(F)c3nc(C)n(C(C)C)c3c2)OC1(C)C",
+    "formula": "C17 H24 F1 N2 O2 B1",
+    "bp_est": 416.92,
+    "mp_est": 167.84,
+    "vp_mmhg": 1.08e-07,
+    "vp_pa": 1.44e-05,
+    "mp_exp": null,
+    "bp_exp": null,
+    "logkow_est": 3.65,
+    "logkow_exp": null,
+    "mol_wt": 318.2,
+    "bp_method": "Adapted Stein & Brown method",
+    "mp_method": "Mean or Weighted MP",
+    "input_smiles": "CC1(C)OB(c2cc(F)c3nc(C)n(C(C)C)c3c2)OC1(C)C",
+    "name": "mol_12",
+    "roles": [
+      "reactant"
+    ],
+    "steps": [
+      "abemaciclib-literature_r1_s1"
+    ],
+    "reaction_class": "Suzuki–Miyaura 크로스 커플링",
+    "predicted_yield": 20.4
+  }
+]

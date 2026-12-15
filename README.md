@@ -24,7 +24,29 @@ python skill/scripts/pipeline.py --name abemaciclib \
 # 4) 통합 요약 생성
 python skill/scripts/collect_findings.py --results results
 
-# 5) 보고서 변환 (본문 마크다운 작성 후)
+# 5) 합성 조건 예측 (Parrot — 별도 Python 3.8 환경)
+python skill/scripts/make_parrot_input.py --results results
+python tools/parrot_run_cpu.py --config configs/config_inference_use_uspto.yaml
+python skill/scripts/merge_parrot.py --results results
+
+# 6) 추가 분석 — 양자 계산 (MOPAC PM7)
+python skill/scripts/make_mopac.py --results results --outdir mopac
+#   생성된 mopac/*.mop 를 MOPAC 으로 실행한 뒤
+python skill/scripts/parse_mopac.py --mopac-dir mopac
+
+# 7) 추가 분석 — 3차원 접근성 (Discovery Studio Visualizer)
+python skill/scripts/make_dsv.py --mopac-dir mopac --results results --outdir dsv
+#   dsv/*.pdb 를 DSV 에서 열어 CPK(공간채움) 모형으로 확인
+
+# 8) 추가 분석 — 물성·물질 상태 (EPI Suite)
+#   episuite/episuite_input.txt 를 EPI Suite 배치 모드로 실행한 뒤
+python skill/scripts/parse_episuite.py --out-file episuite/EPIBAT01.OUT
+python skill/scripts/analyze_state.py
+
+# 9) 보고서 작성용 자료 생성 -> report/BRIEF.md
+python skill/scripts/make_brief.py --results results --out report/BRIEF.md
+
+# 10) 보고서 변환 (본문 마크다운 작성 후)
 python skill/scripts/make_report.py --md report/report.md \
     --out "report/보고서.docx" --figures-root results --max-pages 20
 ```
@@ -48,15 +70,30 @@ final-project/
 │       ├── adapters.py           # 예측 모델 래퍼 (실패해도 기록 후 계속 진행)
 │       ├── pipeline.py           # 오케스트레이터 (CPU 전용)
 │       ├── yield_drfp.py         # DRFP+XGBoost 산출율 모델 학습·예측
+│       ├── yield_bert.py         # Yield-BERT 산출율 예측 (동일 조건 격자)
+│       ├── validate_yield_models.py  # 산출율 모델 검증
 │       ├── refresh_yields.py     # 경로 재탐색 없이 분석만 갱신
+│       ├── make_parrot_input.py  # Parrot 입력 반응 SMILES 추출
+│       ├── merge_parrot.py       # Parrot 조건 예측을 단계에 병합 (정규 SMILES 대조)
+│       ├── make_mopac.py         # MOPAC PM7 입력(.mop) 생성
+│       ├── parse_mopac.py        # 생성열·HOMO/LUMO·부분전하 파싱
+│       ├── make_dsv.py           # PM7 최적화 좌표로 .pdb/.sdf 생성 + SASA 계산
+│       ├── parse_episuite.py     # EPI Suite 배치 출력 파싱 (원자 수 대조 검증)
+│       ├── analyze_state.py      # 물성 + 예측 용매로 반응 중 물질 상태 판정
 │       ├── collect_findings.py   # 결과 통합 요약 생성
+│       ├── make_brief.py         # 보고서 작성용 단일 자료 파일 생성
 │       ├── make_report.py        # 마크다운 + 그림 -> docx
 │       └── selftest.py           # 모델 없이 배선 검증
 ├── env/                          # 환경 구성 안내
 ├── targets/                      # 대상 물질 및 비교용 문헌 경로
+├── tools/                        # Parrot 설치·CPU 실행 보조 스크립트
 ├── results/                      # 예측 결과 (자동 생성)
-│   └── FINDINGS.md               # 전체 통합 요약
-└── report/                       # 최종 보고서
+│   ├── FINDINGS.md               # 전체 통합 요약
+│   └── _models/                  # 모델별 원자료 + 문헌 대조 + 환경 기록
+├── mopac/                        # MOPAC PM7 입력·출력 (12종)
+├── dsv/                          # Discovery Studio 용 3차원 구조 (.pdb/.sdf)
+├── episuite/                     # EPI Suite 입력 SMILES 및 배치 출력
+└── report/                       # 보고서 자료(BRIEF.md)와 최종 보고서
 ```
 
 ---
@@ -111,6 +148,16 @@ C–N 커플링으로 잘못 분류되기 때문이다.
 | 산출율 | rxn_yields (Yield-BERT) | https://github.com/rxn4chemistry/rxn_yields |
 | 산출율 | DRFP + XGBoost | https://github.com/reymond-group/drfp |
 
+### 추가 분석 도구
+
+공지의 추가 점수 항목에 대응하여 아래 도구를 함께 사용하였다.
+
+| 분석 | 도구 | 버전 / 모듈 | 출처 |
+|---|---|---|---|
+| 양자 계산 (부분전하, HOMO/LUMO) | MOPAC | v23.2.5, PM7 | https://github.com/openmopac/mopac |
+| 3차원 구조·반응자리 접근성 | Discovery Studio Visualizer + RDKit | DSV 2025, rdFreeSASA | https://www.3ds.com/products/biovia/discovery-studio |
+| 물성 추정 (녹는점·끓는점·증기압) | EPI Suite | v4.11 + 2017 업데이트, MPBPWIN v1.43 | https://www.epa.gov/tsca-screening-tools/epi-suitetm-estimation-program-interface |
+
 ---
 
 ## 대상 물질과 결과
@@ -131,3 +178,55 @@ AI 예측 경로와 문헌 경로를 같은 파이프라인으로 분석하여 �
 |---|---|---|---|---|
 | Buchwald–Hartwig | 3,955 | 1,187 | 0.953 | 3.91% |
 | Suzuki–Miyaura | 5,760 | 1,728 | 0.843 | 7.63% |
+
+---
+
+## 추가 분석 결과
+
+예측 모델 세 종(경로·조건·산출율) 외에, 예측 결과를 물리·화학적으로 검증하기
+위해 아래 세 가지 분석을 수행하였다. 자료는 `results/_models/` 에 있다.
+
+### MOPAC PM7 양자 계산 — 12종, 전부 정상 종료
+
+반응 자리의 부분 전하와 LUMO 에너지를 계산하여, 데이터 기반 예측이 전자적으로
+타당한지 확인하였다. 피리미딘 C2 탄소는 부분 전하 +0.289, LUMO 약 −1.5 eV 로
+친전자성이 뚜렷한 반면, 아릴 브로마이드 탄소는 −0.016 에 그쳤다. 즉 모델이
+SNAr 로 분류한 자리가 실제로 친핵체의 공격을 받기 쉬운 자리임이 뒷받침된다.
+
+- 자료: `results/_models/mopac_analysis.json`, 입출력: `mopac/`
+
+### 3차원 접근성 — 반응 자리가 가려진 정도와 산출율의 대응
+
+PM7 으로 최적화된 좌표를 써서 반응 자리의 용매접근표면적(SASA)과 6 Å 이내
+이웃 원자 수를 계산하고, Discovery Studio Visualizer 의 공간채움 모형으로
+눈으로도 확인하였다. 붕소 반응 자리는 SASA 6.36–6.68, 이웃 원자 15–18개로
+가장 막혀 있었고 해당 Suzuki 단계의 예측 산출율이 낮았다. 반대로 가장 노출된
+C–Br 자리(SASA 7.79, 이웃 6개)는 예측 산출율 86.8% 로 가장 높았다.
+
+- 자료: `results/_models/dsv_accessibility.json`, 구조: `dsv/`, 캡처: `report/mol_06.png`, `report/mol_12.png`
+
+### EPI Suite 물성 기반 물질 상태 분석
+
+녹는점·끓는점·증기압을 추정한 뒤, Parrot 이 제시한 용매의 환류 온도와 대조하여
+각 물질이 반응 중 고체인지 액체인지, 기화 위험이 있는지 판정하였다.
+
+- 단계–분자 조합 17건 중 **14건이 반응 온도에서 고체**다(녹는점이 환류 온도보다
+  평균 65.7도 높음). 즉 대부분의 단계가 용해도에 의존하는 불균일계다.
+- 문헌 Suzuki 단계의 친전자체는 증기압 0.537 mmHg 로 12종 중 가장 크며,
+  2위의 19배다. **휘발성 반응물과 고체 반응물을 함께 가열하는 조합**으로,
+  문헌 실측 수율이 66% 에 그친 것과 연결지어 해석할 수 있다.
+- 녹는점–환류온도 차와 산출율 예측값의 상관계수는 **r = −0.200** 으로 무상관이다.
+  산출율 모델은 반응 SMILES 만 입력받으므로 물질의 상태를 원리적으로 알 수 없다.
+  따라서 이 분석은 산출율 예측을 중복 검증하는 것이 아니라 **보완**한다.
+
+- 자료: `results/_models/episuite_properties.json`, `results/_models/episuite_state_analysis.json`,
+  해설: `results/_models/episuite_notes.md`
+
+### 문헌 실측값과의 대조
+
+모델 성능을 평가하려면 정답이 필요하므로, 아베마시클립 문헌 공정의 보고된
+조건과 수율을 조사하여 예측과 대조하였다. 조건 예측(Parrot)은 염기가 정확히
+일치하고 촉매·용매도 같은 계열이었으나, 산출율 예측은 실측 66% 를 20.4% 와
+0.0% 로 크게 과소평가하였다.
+
+- 자료: `results/_models/literature_reference.md`

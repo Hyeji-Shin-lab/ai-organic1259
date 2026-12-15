@@ -1,0 +1,12 @@
+Cc1ccc(N)nc1
+Clc1ncc(F)c(Cl)n1
+Brc1ccccc1-c1nnn[nH]1
+CCN1CCN(Cc2ccc(N)nc2)CC1
+OB(O)c1ccccc1-c1nnn[nH]1
+CCN1CCN(Cc2ccc(Br)nc2)CC1
+CCCCc1nc(Cl)c(CO)n1Cc1ccc(Br)cc1
+CCCCc1nc(Cl)c(CO)n1Cc1ccc(B(O)O)cc1
+Cc1nc2c(F)cc(-c3nc(Cl)ncc3F)cc2[nH]1
+Cc1nc2c(F)cc(-c3nc(N)ncc3F)cc2n1C(C)C
+Clc1ncc(F)c(-c2cc(F)c3nc(C)n(C(C)C)c3c2)n1
+CC1(C)OB(c2cc(F)c3nc(C)n(C(C)C)c3c2)OC1(C)C

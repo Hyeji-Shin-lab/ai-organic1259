@@ -65,7 +65,7 @@ OUTLINE = """## 목차와 분량 배분 (총 16~20쪽 목표, 상한 20쪽)
 7. AI 모델의 성능 및 한계점 — 3.5쪽. **필수.**
    **자료 10(문헌 실측값과의 대조)을 반드시 포함한다.** 모델 예측을 실제
    보고된 수율·조건과 나란히 놓고 정량적으로 평가할 것.
-   아래 자료 11(실행 환경과 재현 과정)의 내용을 반드시 포함한다.
+   아래 자료 12(실행 환경과 재현 과정)의 내용을 반드시 포함한다.
    모델 정확도뿐 아니라 **공개 모델을 현재 환경에서 재현할 때의 장벽**
    (환경 노후화, 가중치 배포, 라이브러리 세대 차이)을 구체적으로 다룬다. 아래 실패 기록을 근거로 구체적으로.
    실패 물질과 성공 물질의 구조적 차이를 표로 대비할 것.
@@ -74,6 +74,9 @@ OUTLINE = """## 목차와 분량 배분 (총 16~20쪽 목표, 상한 20쪽)
    - MOPAC PM7 반경험적 양자 계산 결과(부분 전하, HOMO/LUMO)와
      데이터 기반 예측의 연결
    - Discovery Studio Visualizer 를 이용한 반응 자리의 3차원 접근성 분석
+   - EPI Suite 물성 추정에 근거한 반응 중 물질 상태 분석(자료 11). 특히
+     문헌 Suzuki 단계의 휘발성 반응물 문제와, 물성이 수율 모델과 무상관인
+     독립 정보라는 점을 다룰 것.
      (전자적 요인과 입체적 요인을 함께 논할 것, 그림 2장 포함)
 9. 사용 모델 정보 — 0.5쪽. 아래 표 그대로 수록.
 """
@@ -512,6 +515,18 @@ def build(results_dir: str) -> str:
         L.extend(body)
         L.append("")
 
+    # --- EPI Suite 물성/상태 ---
+    epi_path = os.path.join(results_dir, "_models", "episuite_notes.md")
+    if os.path.isfile(epi_path):
+        with open(epi_path, encoding="utf-8") as fh:
+            epi_text = fh.read()
+        body = ["#" + ln if ln.startswith("##") else ln
+                for ln in epi_text.splitlines()[1:]]
+        L.append("## 자료 11 — EPI Suite 물성 기반 물질 상태 분석 (추가 분석)")
+        L.append("")
+        L.extend(body)
+        L.append("")
+
     # --- 실행 환경 ---
     env_path = os.path.join(results_dir, "_models", "environment_notes.md")
     if os.path.isfile(env_path):
@@ -522,13 +537,13 @@ def build(results_dir: str) -> str:
         body = []
         for ln in lines[1:]:
             body.append("#" + ln if ln.startswith("##") else ln)
-        L.append("## 자료 11 — 실행 환경과 재현 과정 (보고서의 실행 환경 절과 한계점 절에 사용)")
+        L.append("## 자료 12 — 실행 환경과 재현 과정 (보고서의 실행 환경 절과 한계점 절에 사용)")
         L.append("")
         L.extend(body)
         L.append("")
 
     # --- 실패 기록 ---
-    L.append("## 자료 12 — 실패 및 한계 기록 (한계점 절의 근거)")
+    L.append("## 자료 13 — 실패 및 한계 기록 (한계점 절의 근거)")
     L.append("")
     agg: dict[str, int] = {}
     for d in docs:

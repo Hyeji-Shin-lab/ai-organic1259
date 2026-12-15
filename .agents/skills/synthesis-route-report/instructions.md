@@ -59,7 +59,8 @@ tools: [shell, read, write]
 
 `report/BRIEF.md` 를 처음부터 끝까지 읽는다. 그 파일 하나에
 목차, 절별 목표 분량, 문체 규칙, 모든 수치, 그림 경로, 반응 분류 근거,
-조건 예측 결과, 양자 계산 결과, 한계점 근거가 모두 들어 있다.
+조건 예측 결과, 양자 계산 결과, 3차원 접근성, 물질 상태 분석,
+문헌 실측값과의 대조, 한계점 근거가 모두 들어 있다.
 **다른 파일을 더 읽을 필요가 없다.**
 
 그 내용을 바탕으로 `report/report.md` 에 한국어 보고서를 쓴다.
@@ -114,6 +115,41 @@ cd mopac && for %f in (*.mop) do mopac %f
     --out results/_models/mopac_analysis.json
 ```
 
+### 3차원 접근성 (Discovery Studio Visualizer)
+
+MOPAC 으로 최적화된 좌표를 써서 반응 자리의 용매접근표면적과 주변 혼잡도를
+계산하고, 사람이 눈으로 확인할 3차원 구조 파일을 만든다.
+
+```bash
+%PY% skill/scripts/make_dsv.py --mopac-dir mopac --results results --outdir dsv
+```
+
+`dsv/*.pdb` 를 Discovery Studio Visualizer 에서 열고 CPK(공간채움) 모형으로
+바꾸어 반응 자리가 가려진 정도를 캡처한다. 결과 수치는
+`results/_models/dsv_accessibility.json` 에 저장된다.
+
+### 물성 및 물질 상태 (EPI Suite)
+
+반응 온도에서 물질이 고체로 남는지, 기화로 손실될 위험이 있는지 판정한다.
+
+```bash
+%PY% skill/scripts/make_episuite_input.py --results results
+```
+
+생성된 `episuite/episuite_input.txt` 를 EPI Suite 에서 실행한다.
+**Batch Mode → Batch File Input Using SMILE Strings → StringFormat →
+입력 파일 선택 → Summary Output → Start Batch.**
+결과 파일(`EPIBAT01.OUT`)을 `episuite/` 로 옮긴 뒤:
+
+```bash
+%PY% skill/scripts/parse_episuite.py --out-file episuite/EPIBAT01.OUT
+%PY% skill/scripts/analyze_state.py
+```
+
+EPI Suite 는 입력 SMILES 를 자기 표기로 바꿔 출력하므로(`Cl`→`CL`, 결합기호
+제거, 고리번호 재배정) 문자열로 대조하면 안 된다. 파서가 입력 순서로 연결하고
+분자식 원자 수로 검증한다. 검증에 실패하면 결과를 저장하지 않고 중단한다.
+
 선택 단계를 수행한 뒤에는 **지시서를 다시 만들어야** 그 결과가 반영된다.
 
 ```bash
@@ -138,4 +174,11 @@ cd mopac && for %f in (*.mop) do mopac %f
 | `results/<물질명>/route_N/step_XX.png` | 단계별 반응식 그림 |
 | `results/<물질명>/summary.md` | 물질별 상세 자료 |
 | `results/FINDINGS.md` | 전체 통합 요약 |
+| `results/_models/parrot_conditions.json` | 합성 조건 예측 결과 |
+| `results/_models/mopac_analysis.json` | 양자 계산 결과 (부분전하, HOMO/LUMO) |
+| `results/_models/dsv_accessibility.json` | 반응 자리 3차원 접근성 |
+| `results/_models/episuite_properties.json` | 녹는점·끓는점·증기압 추정값 |
+| `results/_models/episuite_state_analysis.json` | 반응 중 물질 상태 판정 |
+| `results/_models/literature_reference.md` | 문헌 실측 조건·수율과의 대조 |
+| `report/BRIEF.md` | **보고서 작성용 단일 자료 파일** |
 | `report/보고서.docx` | 최종 보고서 |

@@ -66,3 +66,19 @@ AI 기반 합성 예측의 실제 장벽은 모델의 예측 정확도만이 아
 **다른 연구자가 같은 결과를 재현하는 데 드는 비용이 크다.**
 본 프로젝트에서는 모델별 환경 분리, 버전 고정 목록 작성, 설정 파일 자동 생성
 스크립트 도입으로 이 문제에 대응하였다.
+
+## EPI Suite 4.11 (물성 추정)
+
+- 설치: US EPA 배포본 `episetup_v411_3.exe` (70.4 MB) 를 풀면 `epiwebsetup.msi` 와
+  `setup.exe` 가 나오고, `setup.exe` 로 설치한다. 기본 경로 `C:\EPISUITE41`.
+- 업데이트: `epi_2017_july19_update_files.zip` (18.2 MB, 40개 파일) 을 설치 폴더에
+  덮어쓴다. 적용 여부는 zip 항목과 설치 폴더 파일의 **크기 대조**로 확인한다
+  (40/40 일치 확인). 파일 날짜는 zip 내부 날짜가 보존되므로 판단 기준이 되지 않는다.
+- 실행: `C:\EPISUITE41\epiweb1.exe` → Batch Mode → Batch File Input Using
+  SMILE Strings → StringFormat → 입력 파일 선택 → Summary Output → Start Batch.
+- 걸린 문제: 첫 다운로드를 PowerShell `Invoke-WebRequest` 로 받았을 때 70.4 MB
+  파일이 12.6 MB 에서 잘렸는데도 오류 없이 종료되었다. `curl.exe -L --retry 3`
+  으로 다시 받아 해결하였다. **받은 파일의 크기를 반드시 확인할 것.**
+- 파싱 시 주의: EPI Suite 는 입력 SMILES 를 자기 표기로 바꿔 출력한다
+  (`Cl` → `CL`, 결합 기호 제거, 고리 번호 재배정). 문자열로 대조하면 12건 중
+  8건이 어긋나므로, 입력 순서로 연결하고 분자식 원자 수로 검증해야 한다.

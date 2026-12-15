@@ -111,9 +111,19 @@ CPU 전용으로 동작하며 GPU를 점유하지 않는다.
 
 ### Step 6 — 보고서 원고 작성
 
-`results/FINDINGS.md`와 각 물질의 `summary.md`를 **모두 읽고**
-`report/report.md`에 마크다운으로 작성한다. 목차는 `skill/references/report_outline.md`,
-문체는 아래 4절을 따른다.
+먼저 작성용 자료 파일을 만든다.
+
+```
+%PY% skill\scripts\make_brief.py --results results --out report\BRIEF.md
+```
+
+`report/BRIEF.md` 를 처음부터 끝까지 읽고 `report/report.md` 에 마크다운으로
+작성한다. 그 파일 하나에 목차, 절별 목표 분량, 문체 규칙, 모든 수치, 그림 경로,
+조건·산출율·양자계산·3차원·물성 결과, 문헌 대조, 한계점 근거가 모두 들어 있다.
+**다른 파일을 더 읽을 필요가 없다.**
+
+선택 단계(Parrot, Yield-BERT, MOPAC, DSV, EPI Suite)를 추가로 수행했다면
+`make_brief.py` 를 **다시 실행해야** 그 결과가 자료에 반영된다.
 
 그림은 `results/` 기준 상대 경로로 넣는다.
 
@@ -145,7 +155,15 @@ CPU 전용으로 동작하며 GPU를 점유하지 않는다.
 4. **산출율 결과** — 단계별 예측값, 도메인 밖이라 예측하지 않은 단계, 총수율 추정.
 5. **종합 결론** — 세 예측을 취합한 합성 실험 결론. 권장 경로, 병목 단계, 주의점.
 6. **AI 모델의 성능 및 한계점** — `FINDINGS.md`의 실패 기록을 근거로 구체적으로.
-7. **사용 모델 정보** — 6절 표를 수록.
+7. **추가 분석** — 수행한 것만 쓴다. 각각 예측 결과와 **연결지어** 해석한다.
+   - MOPAC PM7 양자 계산: 반응 자리의 부분 전하·LUMO 가 반응 유형 분류를
+     뒷받침하는지.
+   - 3차원 접근성: 반응 자리가 가려진 정도와 예측 산출율의 대응.
+   - EPI Suite 물성: 반응 온도에서 물질이 고체인지, 기화 위험이 있는지.
+     물성은 산출율 모델이 보지 못하는 **독립 정보**임을 분명히 한다
+     (산출율 모델은 반응 SMILES 만 입력받는다).
+   - 문헌 실측값과의 대조: 조건·수율 예측을 보고된 값과 정량 비교.
+8. **사용 모델 정보** — 6절의 두 표를 모두 수록한다.
 
 ---
 
@@ -192,6 +210,15 @@ CPU 전용으로 동작하며 GPU를 점유하지 않는다.
 | 합성 조건(보조) | ASKCOS context_recommender | https://gitlab.com/mlpds_mit/askcosv2/context_recommender | 비교용 조건 추천 |
 | 산출율 | rxn_yields (Yield-BERT) | https://github.com/rxn4chemistry/rxn_yields | 반응 SMILES 기반 수율 회귀 |
 | 산출율 | DRFP + XGBoost | https://github.com/reymond-group/drfp | 차분 반응 지문 기반 수율 회귀 (이 스킬의 기본 산출율 모델) |
+
+예측 결과를 물리·화학적으로 검증하기 위해 아래 도구를 함께 사용하였다.
+보고서의 추가 분석 절에서 이 표도 수록한다.
+
+| 분석 | 도구 | 버전 / 모듈 | 출처 |
+|---|---|---|---|
+| 양자 계산 (부분전하, HOMO/LUMO) | MOPAC | v23.2.5, PM7 | https://github.com/openmopac/mopac |
+| 3차원 접근성 | Discovery Studio Visualizer + RDKit | DSV 2025, rdFreeSASA | https://www.3ds.com/products/biovia/discovery-studio |
+| 물성 추정 (녹는점·끓는점·증기압) | EPI Suite | v4.11 + 2017 업데이트, MPBPWIN v1.43 | https://www.epa.gov/tsca-screening-tools/epi-suitetm-estimation-program-interface |
 
 ---
 
