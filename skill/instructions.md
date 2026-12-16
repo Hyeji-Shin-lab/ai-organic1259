@@ -98,6 +98,22 @@ python run_project.py --name aspirin --smiles "CC(=O)Oc1ccccc1C(=O)O"
 %PY% skill/scripts/make_brief.py --results results --out report/BRIEF.md
 ```
 
+#### 합성 예측에 사용한 모델
+
+공지가 지정한 모델이다. 예측은 모두 실행이 끝나 결과가 저장소에 들어 있다.
+
+| 예측 과제 | 모델 | 저장소 | 실행 |
+|---|---|---|---|
+| 합성 경로 | AiZynthFinder | https://github.com/MolecularAI/aizynthfinder | 완료 |
+| 합성 경로 | Synthex | https://github.com/schwallergroup/synthex/tree/submission | 설치만 (자료 16) |
+| 합성 조건 | ASKCOS context_recommender v2 | https://gitlab.com/mlpds_mit/askcosv2/context_recommender | 완료 |
+| 합성 조건 | Parrot | https://github.com/wangxr0526/Parrot | 완료 |
+| 산출율 | rxn_yields (Yield-BERT) | https://github.com/rxn4chemistry/rxn_yields | 완료 |
+| 산출율 | DRFP + XGBoost | https://github.com/reymond-group/drfp | 완료 |
+
+추가 분석 도구: MOPAC 23.2.5 (PM7), EPI Suite 4.11, Discovery Studio
+Visualizer 2025, RDKit.
+
 #### 규칙이 서로 부딪힐 때의 우선순위
 
 아래 순서를 지킨다. 위의 것이 항상 이긴다.
