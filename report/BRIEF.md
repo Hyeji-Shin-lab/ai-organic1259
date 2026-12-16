@@ -1210,11 +1210,12 @@ Parrot 과 ASKCOS 를 나중에 실행하여 **같은 단계들을 모두 덮어
 못하였으며, 그 사유는 한계점 절에 기록한다.
 
 - 합성 경로: AiZynthFinder (Synthex 는 미실행)
-- 합성 조건: Parrot (ASKCOS context_recommender 는 미실행)
+- 합성 조건: Parrot 과 ASKCOS context_recommender v2 두 종을 모두 실행하여 대조
 - 산출율: DRFP + XGBoost 와 rxn_yields(Yield-BERT) 두 종을 모두 실행하여 비교
 
 추가로 MOPAC PM7 반경험적 양자 계산을 수행하였다.
-미실행 모델(Synthex, ASKCOS)은 한계점 절에 사유와 함께 기록할 것.
+미실행 모델은 Synthex 하나뿐이다. 한계점 절에 사유와 함께 기록할 것.
+**ASKCOS 를 미실행으로 쓰지 말 것.** 34개 반응 전부에 조건을 제시하였다(자료 7).
 Parrot 은 조건 예측에 실제로 사용하였으므로, 사용하지 못했다고 서술하지 말 것.
 
 ## 작성 후 할 일

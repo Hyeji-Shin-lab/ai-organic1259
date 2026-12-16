@@ -376,8 +376,72 @@ INVISIBLE = dict.fromkeys(map(ord, "\u00ad\u200b\u200c\u200d\ufeff\u2060"), None
 MANUAL_CAPTION = re.compile(r"^\s*\*{0,2}\s*(그림|표)\s*\d+\s*[.:·]\s*.*?\*{0,2}\s*$")
 
 
+MOL_TAG = re.compile(r"\s*\(\s*mol_\d+\s*\)")
+CELL_PATH = re.compile(r"^[\w./\\-]+\.(png|jpg|jpeg|svg)$", re.I)
+
+
+def strip_internal(line):
+    """보고서에 나가면 안 되는 내부 표기를 지운다.
+
+    - 분자 이름 뒤에 붙은 (mol_07) 같은 내부 식별자
+    - 표 칸에 그대로 들어간 그림 파일 경로
+
+    자료에는 어느 분자인지 알 수 있도록 식별자를 병기해 두었으나,
+    보고서 본문에 그대로 나가면 안 된다. 지시만으로는 막히지 않아
+    (추론 강도를 올리면 그대로 옮겨 적는다) 여기서 결정론적으로 지운다.
+    """
+    return MOL_TAG.sub("", line)
+
+
+def _cells(line):
+    raw = line.strip()
+    if raw.startswith("|"):
+        raw = raw[1:]
+    if raw.endswith("|"):
+        raw = raw[:-1]
+    return raw.split("|")
+
+
+def _is_path(text):
+    return bool(CELL_PATH.match(text.strip().strip("`").strip()))
+
+
+def drop_path_columns(lines):
+    """표에서 그림 파일 경로만 들어 있는 열을 통째로 지운다.
+
+    자료에는 어느 그림을 어디에 넣을지 알 수 있도록 경로를 적어 두었으나,
+    보고서 표에 경로가 그대로 실리면 안 된다. 추론 강도를 올리면 자료의
+    표를 열까지 그대로 옮겨 적으므로 여기서 결정론적으로 지운다.
+    """
+    out, i = [], 0
+    while i < len(lines):
+        if not lines[i].lstrip().startswith("|"):
+            out.append(lines[i]); i += 1; continue
+        j = i
+        while j < len(lines) and lines[j].lstrip().startswith("|"):
+            j += 1
+        block = lines[i:j]
+        rows = [_cells(b) for b in block]
+        width = max(len(r) for r in rows)
+        body = [r for n, r in enumerate(rows) if n >= 2]   # 머리글·구분선 제외
+        drop = set()
+        for col in range(width):
+            vals = [r[col].strip() for r in body if col < len(r) and r[col].strip()]
+            if vals and all(_is_path(v) for v in vals):
+                drop.add(col)
+        if drop:
+            for r in rows:
+                keep = [c for n, c in enumerate(r) if n not in drop]
+                out.append("| " + " | ".join(x.strip() for x in keep) + " |")
+        else:
+            out.extend(block)
+        i = j
+    return out
+
+
 def clean_lines(lines):
     """보이지 않는 문자를 지우고, 손으로 쓴 캡션 문단을 걷어낸다."""
+    lines = drop_path_columns([strip_internal(ln) for ln in lines])
     out, dropped = [], 0
     for i, line in enumerate(lines):
         line = line.translate(INVISIBLE)
