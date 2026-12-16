@@ -380,6 +380,54 @@ MOL_TAG = re.compile(r"\s*\(\s*mol_\d+\s*\)")
 CELL_PATH = re.compile(r"^[\w./\\-]+\.(png|jpg|jpeg|svg)$", re.I)
 
 
+TYPO_FIXES = {"ASKOOS": "ASKCOS", "ASKCOS v2에는": "ASKCOS v2에는",
+              "CKD4": "CDK4", "택ane": "택산"}
+GUIDE_RE = re.compile(
+    r"(쓰지 않는다|쓰지 말 것|쓰지 마라"
+    r"|서술하지 않는다|서술하지 말 것|서술하지 마라"
+    r"|단정하지 않는다|단정하지 말 것|단정하지 마라"
+    r"|적지 않는다|적지 말 것|옮겨 적지"
+    r"|작성자에게"
+    r"|쓸 수 있는 것은.{0,40}사실뿐이다)"
+)
+GUIDE_LEAD = re.compile(
+    r"^\s*(해석할 때 쓸 사실은 다음과 같다\.?"
+    r"|이 결과에서 확인된 것은 다음 네 가지다\.?"
+    r"|반드시 함께 적을 한계\s*[:：]"
+    r"|이 비교에는 다음 한계가 있다\.?)\s*"
+)
+SENT = re.compile(r"(?<=[.!?])\s+|(?<=다\.)\s*")
+
+
+def drop_guidance(lines):
+    """자료의 작성 안내문이 본문에 베껴진 경우 문장 단위로 걷어낸다.
+
+    안내문은 보고서의 내용이 아니라 작성자에게 주는 말이다. 지시만으로는
+    막히지 않는다. 추론 강도를 올리면 명령문을 평서문으로 바꾸어
+    ("쓰지 말 것" -> "쓰지 않는다") 본문에 섞어 넣으므로 두 형태를 모두 본다.
+    표와 그림 줄은 건드리지 않는다.
+    """
+    out, dropped = [], 0
+    for ln in lines:
+        raw = ln.strip()
+        if not raw or raw.startswith(("|", "#", "![", "```", ">")):
+            out.append(ln); continue
+        text = GUIDE_LEAD.sub("", ln)
+        if text != ln:
+            dropped += 1
+        parts = [x for x in SENT.split(text) if x is not None]
+        keep = [x for x in parts if not GUIDE_RE.search(x)]
+        dropped += len(parts) - len(keep)
+        joined = " ".join(p.strip() for p in keep if p.strip())
+        if joined:
+            out.append(joined)
+        elif not parts:
+            out.append(ln)
+    if dropped:
+        print(f"  (자료의 작성 안내문이 섞인 문장 {dropped}개를 자동으로 제거했습니다)")
+    return out
+
+
 def strip_internal(line):
     """보고서에 나가면 안 되는 내부 표기를 지운다.
 
@@ -390,6 +438,9 @@ def strip_internal(line):
     보고서 본문에 그대로 나가면 안 된다. 지시만으로는 막히지 않아
     (추론 강도를 올리면 그대로 옮겨 적는다) 여기서 결정론적으로 지운다.
     """
+    for bad, good in TYPO_FIXES.items():
+        if bad != good:
+            line = line.replace(bad, good)
     return MOL_TAG.sub("", line)
 
 
@@ -441,7 +492,7 @@ def drop_path_columns(lines):
 
 def clean_lines(lines):
     """보이지 않는 문자를 지우고, 손으로 쓴 캡션 문단을 걷어낸다."""
-    lines = drop_path_columns([strip_internal(ln) for ln in lines])
+    lines = drop_guidance(drop_path_columns([strip_internal(ln) for ln in lines]))
     out, dropped = [], 0
     for i, line in enumerate(lines):
         line = line.translate(INVISIBLE)
