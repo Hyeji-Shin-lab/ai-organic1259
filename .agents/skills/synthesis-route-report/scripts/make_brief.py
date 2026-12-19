@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import os
 
 STYLE = """## 문체 규칙 (반드시 지킬 것)
@@ -514,6 +515,35 @@ def chem_name(smiles):
 _LABELS = None
 
 
+def _write_figure_target(total):
+    """변환기(make_report.py)가 읽을 그림 목표를 남긴다."""
+    try:
+        os.makedirs("report", exist_ok=True)
+        with open(os.path.join("report", "figure_target.txt"), "w",
+                  encoding="utf-8") as fh:
+            fh.write(str(total))
+    except OSError:
+        pass
+
+def figure_plan():
+    """실제로 쓸 수 있는 그림이 몇 장인지 센다.
+
+    그림 목표를 11장으로 고정해 두면, 다른 물질로 돌릴 때 있지도 않은
+    그림을 채우라고 요구하게 된다. 그래서 results/ 에 실제로 있는 그림만
+    세어 목표를 정한다. 현재 자료에서는 11장이 나온다.
+    """
+    import glob
+    targets = [d for d in glob.glob(os.path.join("results", "*", "target.png"))
+               if "-literature" not in d]
+    lit = glob.glob(os.path.join("results", "*-literature", "route_*", "step_*.png"))
+    other = [f for f in glob.glob(os.path.join("results", "*", "route_*", "step_*.png"))
+             if "-literature" not in f]
+    three_d = glob.glob(os.path.join("results", "mol_*.png"))
+    n_t, n_l = len(targets), min(3, len(lit))
+    n_o, n_3 = min(3, len(other)), min(2, len(three_d))
+    return {"targets": n_t, "literature": n_l, "route": n_o, "three_d": n_3,
+            "total": n_t + n_l + n_o + n_3}
+
 def say(name):
     """mol_NN 같은 내부 식별자를 보고서에 쓸 수 있는 화학적 표현으로 바꾼다."""
     global _LABELS
@@ -526,7 +556,12 @@ def say(name):
             _LABELS = {}
     key = str(name).replace(".mop", "").replace(".out", "").replace(".png", "")
     v = _LABELS.get(key)
-    return ("%s (%s)" % (v["label"], key)) if v else name
+    if v:
+        return "%s (%s)" % (v["label"], key)
+    # 이름표가 없는 분자. mol_07 같은 내부 식별자를 그대로 내보내면 보고서에
+    # 그대로 실린다. 사람이 읽을 수 있는 순번으로 바꾼다.
+    m = re.match(r"^mol_0*(\d+)$", key)
+    return ("중간체 %s" % m.group(1)) if m else name
 
 
 def build(results_dir: str) -> str:
@@ -536,7 +571,21 @@ def build(results_dir: str) -> str:
     L.append("이 파일 하나만 읽고 `report/report.md`를 작성한다.")
     L.append("아래 수치는 예측 파이프라인이 실제로 산출한 값이다. 그대로 사용한다.")
     L.append("")
-    L.append(OUTLINE)
+    fp = figure_plan()
+    outline = OUTLINE
+    if fp["total"] != 11:
+        outline = (outline
+                   .replace("| **11장** |", "| **%d장** |" % fp["total"])
+                   .replace("③ 그림 11장", "③ 그림 %d장" % fp["total"])
+                   .replace("## 그림 11장의 배치", "## 그림 %d장의 배치" % fp["total"]))
+        outline += (
+            "\n> 이번 실행에서 실제로 쓸 수 있는 그림은 **%d장**이다"
+            " (대상 물질 %d, 문헌 경로 %d, 예측 경로 %d, 3차원 %d).\n"
+            "> 위 배치표에 적힌 그림 중 **없는 것은 넣지 않는다.**"
+            " 없는 그림을 지어내거나 경로를 추측해 쓰지 마라.\n"
+            % (fp["total"], fp["targets"], fp["literature"], fp["route"], fp["three_d"]))
+    L.append(outline)
+    _write_figure_target(fp["total"])
     L.append(STYLE)
     L.append(RULES)
 
@@ -579,6 +628,15 @@ def build(results_dir: str) -> str:
     # --- 경로별 단계 ---
     # --- 대상 물질의 구조 사실 ---
     sn_path = os.path.join("targets", "structure_notes.json")
+    if not os.path.isfile(sn_path):
+        L.append("### 대상 물질의 구조 정보 — 확인된 자료가 없다")
+        L.append("")
+        L.append("이번 물질에 대해서는 고리 구성·구조 특징·약리 분류를 확인한")
+        L.append("자료가 없다. **따라서 그 세 가지를 보고서에 쓰지 마라.**")
+        L.append("고리 이름(피리미딘, 벤즈이미다졸 등), 표적 단백질, 적응증,")
+        L.append("약효 분류를 추측해서 적으면 환각이 된다. 분자식·분자량·")
+        L.append("입체중심 수처럼 자료에 수치로 있는 것만 쓴다.")
+        L.append("")
     if os.path.isfile(sn_path):
         with open(sn_path, encoding="utf-8") as fh:
             sn = json.load(fh)

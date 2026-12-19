@@ -288,7 +288,11 @@ def build(md_path: str, out_path: str, figure_roots: list[str],
         import datetime
         import shutil
         # 원고가 있는 폴더 기준으로 보관한다(출력 경로는 임시일 수 있다).
-        vdir = os.path.join(os.path.dirname(os.path.abspath(md_path)), "versions")
+        base = os.path.dirname(os.path.abspath(md_path))
+        if os.path.basename(base) == "versions":
+            vdir = base              # 이미 판본 폴더 안이면 더 내려가지 않는다
+        else:
+            vdir = os.path.join(base, "versions")
         os.makedirs(vdir, exist_ok=True)
         stamp = datetime.datetime.now().strftime("%m%d_%H%M")
         tag = "%s_%d쪽_그림%d_표%d행" % (stamp, stats["estimated_pages"],
@@ -377,6 +381,7 @@ MANUAL_CAPTION = re.compile(r"^\s*\*{0,2}\s*(그림|표)\s*\d+\s*[.:·]\s*.*?\*{
 
 
 MOL_TAG = re.compile(r"\s*\(\s*mol_\d+\s*\)")
+BARE_MOL = re.compile(r"\bmol_0*(\d+)\b(?!\s*\.)")
 CELL_PATH = re.compile(r"^[\w./\\-]+\.(png|jpg|jpeg|svg)$", re.I)
 
 
@@ -441,7 +446,11 @@ def strip_internal(line):
     for bad, good in TYPO_FIXES.items():
         if bad != good:
             line = line.replace(bad, good)
-    return MOL_TAG.sub("", line)
+    line = MOL_TAG.sub("", line)
+    # 괄호 없이 홀로 남은 내부 식별자도 지운다. 그림 줄은 건드리지 않는다.
+    if not line.lstrip().startswith("![") and "](" not in line:
+        line = BARE_MOL.sub(lambda m: "중간체 %s" % int(m.group(1)), line)
+    return line
 
 
 def _cells(line):
@@ -489,6 +498,23 @@ def drop_path_columns(lines):
         i = j
     return out
 
+
+def default_min_figures():
+    """그림 목표. make_brief.py 가 남긴 값이 있으면 그것을 쓴다.
+
+    다른 물질로 돌리면 쓸 수 있는 그림 수가 달라진다. 11장으로 고정해 두면
+    있지도 않은 그림을 요구하게 되므로, 자료를 만들 때 센 값을 따른다.
+    """
+    for cand in (os.path.join("report", "figure_target.txt"),
+                 "figure_target.txt"):
+        try:
+            with open(cand, encoding="utf-8") as fh:
+                v = int(fh.read().strip())
+            if 0 < v <= 40:
+                return v
+        except (OSError, ValueError):
+            continue
+    return 11
 
 def clean_lines(lines):
     """보이지 않는 문자를 지우고, 손으로 쓴 캡션 문단을 걷어낸다."""
@@ -585,7 +611,7 @@ def main() -> None:
     ap.add_argument("--max-pages", type=int, default=20)
     ap.add_argument("--check-only", action="store_true",
                     help="docx 를 만들지 않고 분량만 점검한다. 변환 전에 쓰면 빠르다.")
-    ap.add_argument("--min-figures", type=int, default=11,
+    ap.add_argument("--min-figures", type=int, default=default_min_figures(),
                     help="이 수보다 그림이 적으면 경고한다(가독성 배점).")
     args = ap.parse_args()
 
@@ -602,7 +628,7 @@ def main() -> None:
         pt_fallback, fits_any = fit_body_pt(lines, figs, args.max_pages)
         d = getattr(_estimate_pages, "last", {})
         tc, rows = d.get("text_chars", 0), d.get("table_rows", 0)
-        B_TEXT, B_ROWS, B_FIGS = 13000, 120, 11
+        B_TEXT, B_ROWS, B_FIGS = 13000, 120, default_min_figures()
         print("분량 점검 (docx 는 만들지 않음)")
         print("  본문 %s자 / 예산 %s자  %s" % (
             format(tc, ","), format(B_TEXT, ","),
@@ -665,7 +691,7 @@ def main() -> None:
         print()
         # 예산과 대조해 어느 쪽이 넘쳤는지 짚어 준다. 표만 깎아도
         # 줄지 않는 경우가 있으므로, 초과한 항목을 지목해야 한다.
-        B_TEXT, B_ROWS, B_FIGS = 13000, 120, 11
+        B_TEXT, B_ROWS, B_FIGS = 13000, 120, default_min_figures()
         tc = stats.get("text_chars", 0)
         over_text = tc - B_TEXT
         over_rows = rows - B_ROWS
