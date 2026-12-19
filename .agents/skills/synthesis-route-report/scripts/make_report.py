@@ -18,7 +18,7 @@ Solar Pro 4 는 본문을 마크다운으로만 작성하면 된다. 이미지 �
 ------
     python make_report.py --md ../../report/report.md \
         --figures-root ../../results \
-        --out ../../report/보고서.docx --max-pages 20
+        --out ../../report/보고서.docx --max-pages 25
 """
 
 from __future__ import annotations
@@ -38,7 +38,9 @@ from docx.shared import Inches, Pt, RGBColor
 BODY_FONT = "맑은 고딕"
 BODY_PT = 10.5          # 기본 본문 크기(pt). 자동 맞춤 시 줄어든다.
 BODY_SIZE = Pt(BODY_PT)
-FIT_STEPS = [10.5, 10.0, 9.5, 9.0, 8.5, 8.0]   # 20쪽을 넘을 때 차례로 시도할 크기
+# 8pt 까지 내려가면 읽기 어렵다. 담당 교수가 "쪽수를 조금 넘더라도 내용이
+# 빠지지 않고 읽기 좋은 쪽" 을 더 높게 평가한다고 밝혔으므로 9pt 를 하한으로 둔다.
+FIT_STEPS = [10.5, 10.0, 9.5, 9.0]   # 상한을 넘을 때 차례로 시도할 크기
 MAX_IMAGE_WIDTH_IN = 6.0
 MAX_IMAGE_HEIGHT_IN = 3.3
 
@@ -608,7 +610,7 @@ def main() -> None:
     ap.add_argument("--out", required=True, help="출력 .docx 경로")
     ap.add_argument("--figures-root", action="append", default=[],
                     help="그림을 찾을 기준 폴더 (여러 번 지정 가능)")
-    ap.add_argument("--max-pages", type=int, default=20)
+    ap.add_argument("--max-pages", type=int, default=25)
     ap.add_argument("--check-only", action="store_true",
                     help="docx 를 만들지 않고 분량만 점검한다. 변환 전에 쓰면 빠르다.")
     ap.add_argument("--min-figures", type=int, default=default_min_figures(),
