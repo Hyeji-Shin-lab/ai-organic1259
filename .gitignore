@@ -14,3 +14,6 @@ results/_selftest/
 # 편집기 임시 파일
 ~$*
 .DS_Store
+
+# 삭제 권한이 없어 격리해 둔 임시 파일
+report/_to_delete/
