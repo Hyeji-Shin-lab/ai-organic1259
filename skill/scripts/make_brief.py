@@ -50,16 +50,17 @@ OUTLINE = """## 분량 설계 — 모든 내용을 20쪽 안에 담는다
 
 | 절 | 본문 글자 | 표 행 | 그림 | 분량 |
 |---|---|---|---|---|
-| 1. 서론 | 800 | 0 | 0 | 0.5쪽 |
-| 2. 대상 물질 선정 | 1,300 | 10 | 3 | 2.5쪽 |
-| 3. 합성 경로 예측 결과 | 2,200 | 20 | 6 | 4.6쪽 |
-| 4. 합성 조건 예측 결과 | 1,700 | 20 | 0 | 2.3쪽 |
-| 5. 산출율 예측 결과 | 1,500 | 12 | 0 | 1.7쪽 |
-| 6. 종합 결론 | 1,600 | 12 | 0 | 1.7쪽 |
-| 7. AI 모델의 성능 및 한계점 | 1,900 | 12 | 0 | 1.9쪽 |
-| 8. 추가 분석 | 1,100 | 14 | 2 | 2.3쪽 |
-| 9. 하네스별 결과물 비교 | 900 | 10 | 0 | 1.2쪽 |
+| 1. 서론 | 700 | 0 | 0 | 0.4쪽 |
+| 2. 대상 물질 선정 | 1,200 | 10 | 3 | 2.4쪽 |
+| 3. 합성 경로 예측 결과 | 1,900 | 20 | 6 | 4.4쪽 |
+| 4. 합성 조건 예측 결과 | 1,600 | 20 | 0 | 2.2쪽 |
+| 5. 산출율 예측 결과 | 1,400 | 12 | 0 | 1.6쪽 |
+| 6. 종합 결론 | 1,300 | 12 | 0 | 1.6쪽 |
+| 7. AI 모델의 성능 및 한계점 | 1,600 | 12 | 0 | 1.7쪽 |
+| 8. 추가 분석 | 1,000 | 14 | 2 | 2.2쪽 |
+| 9. 하네스별 결과물 비교 | 800 | 10 | 0 | 1.1쪽 |
 | 10. 사용 모델 정보 | 0 | 10 | 0 | 0.7쪽 |
+| 11. 참고 문헌 | 1,500 | 0 | 0 | 0.9쪽 |
 | **합계** | **13,000자** | **120행** | **11장** | **19.4쪽** |
 
 **본문을 예산보다 길게 쓰면 규정을 넘긴다.** 그때 분량을 맞추려고 표를
@@ -282,6 +283,9 @@ OUTLINE = """## 분량 설계 — 모든 내용을 20쪽 안에 담는다
    반드시 함께 적는다.** 어느 하네스가 우수하다는 식으로 단정하지 않는다.
 10. **사용 모델 정보 — 본문 0자, 표 9행** — 아래 표 그대로 수록. 설명 문장을
    붙이지 말고 표만 싣는다.
+11. **참고 문헌 — 본문 1,500자, 표 0행** — 자료 17 의 목록을 번호를 붙여
+   그대로 싣는다. 표로 만들지 말고 번호 목록으로 쓴다. 목록에 없는 문헌을
+   지어내지 않는다. 설명 문장을 붙이지 않는다.
 
 **8절을 부풀리지 말 것.** 8절은 추가 점수 항목이고 3절은 공지가 직접
 요구한 핵심이다. 8절이 커지면 3절의 그림과 표가 밀려난다. **점수가 큰 절을 먼저 채우고 8절은 마지막에 남는 만큼만 쓴다.**
@@ -293,6 +297,70 @@ docx 변환 명령이 예상 쪽수와 내역(본문 몇 자, 표 몇 행, 그�
 다시 변환한다. 글꼴이나 여백을 줄여서 맞추지 않는다.
 """
 
+
+REFERENCES_SECTION = """## 자료 17 — 참고 문헌 (11절에 그대로 수록)
+
+아래 목록을 번호를 붙여 그대로 싣는다. 여기에 없는 문헌을 추가하지 않는다.
+
+**학술 문헌**
+
+1. Genheden, S.; Thakkar, A.; Chadimova, V.; Reymond, J.-L.; Engkvist, O.;
+   Bjerrum, E. AiZynthFinder: a fast, robust and flexible open-source software
+   for retrosynthetic planning. *Journal of Cheminformatics* **2020**, *12*, 70.
+   DOI: 10.1186/s13321-020-00472-1
+2. Saigiridharan, L.; Hassen, A. K.; Lai, H.; Torren-Peraire, P.; Engkvist, O.;
+   Genheden, S. AiZynthFinder 4.0: developments based on learnings from 3 years
+   of industrial application. *Journal of Cheminformatics* **2024**, *16*.
+   DOI: 10.1186/s13321-024-00860-x
+3. Wang, X.; Hsieh, C.-Y.; Yin, X.; Wang, J.; Li, Y.; Deng, Y.; Jiang, D.;
+   Wu, Z.; Du, H.; Chen, H.; Li, Y.; Liu, H.; Wang, Y.; Luo, P.; Hou, T.;
+   Yao, X. Generic Interpretable Reaction Condition Predictions with Open
+   Reaction Condition Datasets and Unsupervised Learning of Reaction Center.
+   *Research* **2023**, *6*, 0231. DOI: 10.34133/research.0231
+4. Gao, H.; Struble, T. J.; Coley, C. W.; Wang, Y.; Green, W. H.; Jensen, K. F.
+   Using Machine Learning To Predict Suitable Conditions for Organic Reactions.
+   *ACS Central Science* **2018**, *4*(11), 1465-1476.
+   DOI: 10.1021/acscentsci.8b00357
+5. Probst, D.; Schwaller, P.; Reymond, J.-L. Reaction classification and yield
+   prediction using the differential reaction fingerprint DRFP.
+   *Digital Discovery* **2022**, *1*(2), 91-97. DOI: 10.1039/d1dd00006c
+6. Schwaller, P.; Vaucher, A. C.; Laino, T.; Reymond, J.-L. Prediction of
+   chemical reaction yields using deep learning. *Machine Learning: Science and
+   Technology* **2021**, *2*(1), 015016. DOI: 10.1088/2632-2153/abc81d
+7. Ahneman, D. T.; Estrada, J. G.; Lin, S.; Dreher, S. D.; Doyle, A. G.
+   Predicting reaction performance in C-N cross-coupling using machine learning.
+   *Science* **2018**, *360*(6385), 186-190. DOI: 10.1126/science.aar5169
+8. Perera, D.; Tucker, J. W.; Brahmbhatt, S.; Helal, C. J.; Chong, A.;
+   Farrell, W.; Richardson, P.; Sach, N. W. A platform for automated
+   nanomole-scale reaction screening and micromole-scale synthesis in flow.
+   *Science* **2018**, *359*(6374), 429-434. DOI: 10.1126/science.aap9112
+9. Stewart, J. J. P. Optimization of parameters for semiempirical methods VI:
+   more modifications to the NDDO approximations and re-optimization of
+   parameters. *Journal of Molecular Modeling* **2013**, *19*(1), 1-32.
+   DOI: 10.1007/s00894-012-1667-x
+10. Sterling, T.; Irwin, J. J. ZINC 15 - Ligand Discovery for Everyone.
+    *Journal of Chemical Information and Modeling* **2015**, *55*(11),
+    2324-2337. DOI: 10.1021/acs.jcim.5b00559
+11. Frederick, M. O.; Kjell, D. P. A synthesis of abemaciclib utilizing a
+    Leuckart-Wallach reaction. *Tetrahedron Letters* **2015**, *56*(7), 949-951.
+12. 아베마시클립 합성 경로 리뷰. *Molecules* **2024**, *29*, 3029 (Scheme 3).
+
+**소프트웨어 및 데이터베이스**
+
+13. AiZynthFinder. https://github.com/MolecularAI/aizynthfinder
+14. Synthex (submission branch).
+    https://github.com/schwallergroup/synthex/tree/submission
+15. ASKCOS context_recommender v2.
+    https://gitlab.com/mlpds_mit/askcosv2/context_recommender
+16. Parrot. https://github.com/wangxr0526/Parrot
+17. rxn_yields (Yield-BERT). https://github.com/rxn4chemistry/rxn_yields
+18. DRFP. https://github.com/reymond-group/drfp
+19. MOPAC 23.2.5. http://openmopac.net
+20. U.S. EPA. EPI Suite 4.11 (2017 업데이트 포함).
+    https://www.epa.gov/tsca-screening-tools
+21. RDKit: Open-source cheminformatics. https://www.rdkit.org
+22. BIOVIA Discovery Studio Visualizer 2025. Dassault Systemes.
+"""
 
 SYNTHEX_SECTION = """## 자료 16 — Synthex 실행 시도 기록 (한계점 절의 근거)
 
@@ -990,6 +1058,7 @@ def build(results_dir: str) -> str:
     # --- 하네스별 결과물 비교 ---
     L.append(HARNESS_SECTION)
     L.append(SYNTHEX_SECTION)
+    L.append(REFERENCES_SECTION)
 
     L.append(MODELS_TABLE)
 
